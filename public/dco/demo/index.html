@@ -4,188 +4,54 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Griffin Product Demo</title>
-<meta name="description" content="Griffin release 1.15.0 on a sample workplace case: the plan, the interviews, the findings, the report an investigator signs, and the audit trail.">
+<title>Griffin demo</title>
+<meta name="description" content="Griffin, running on a sample case. Open the case, read the interviews and the findings, and sign the report.">
 <link rel="icon" type="image/x-icon" href="/favicon.ico">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400..500&display=swap" rel="stylesheet">
 <style>
-/* Griffin's own brand: the deck's type and the product's ground.
-   Charcoal, ink, warm greys. The crest is the only gold. Sentence case throughout. */
-*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-:root {
-    color-scheme: dark;
-    --bg: #0F0E0D; --line: #272523; --line-2: #3D3A36;
-    --ink: #F1EFEA; --grey: #959089; --ghost: #7F7B75;
-    --pad: clamp(1.25rem, 5.5vw, 5rem);
-    --gap: clamp(5.5rem, 12vw, 11rem);
+/* The product runs in the frame below, unchanged. This page adds one line
+   above it, in the product's own type and colours. */
+:root{--bg:#0F0E0D;--hair:#272523;--hair-bright:#3D3A36;--ink:#F1EFEA;--ink-2:#C4C1BA;--ink-3:#959089;
+  --sans:'Seravek','Avenir Next','Gill Sans','Segoe UI',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{display:flex;flex-direction:column;height:100dvh;background:var(--bg);color:var(--ink-3);
+  font:400 13.5px/1.35 var(--sans);-webkit-font-smoothing:antialiased}
+.bar{flex:none;display:flex;align-items:center;justify-content:space-between;gap:20px;
+  min-height:40px;padding:6px 32px;border-bottom:1px solid var(--hair)}
+.bar p[data-done]{color:var(--ink)}
+.bar nav{display:flex;gap:20px;flex:none}
+.bar a{padding:10px 0;color:var(--ink-2);text-decoration:underline;text-underline-offset:3px;
+  text-decoration-color:var(--hair-bright);transition:color .14s ease}
+.bar a:hover{color:var(--ink)}
+.bar a:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.narrow{display:none}
+iframe{flex:1;display:block;width:100%;min-height:0;border:0;background:var(--bg)}
+@media(max-width:760px){
+  .bar{padding:6px 16px;gap:12px}
+  .wide{display:none}.narrow{display:inline}
 }
-html { background: var(--bg); }
-body { background: var(--bg); color: var(--ink); font-family: 'Jost', 'Futura', 'Avenir Next', Arial, sans-serif; font-size: 1.0625rem; line-height: 1.5; -webkit-font-smoothing: antialiased; }
-h1, h2 { font-weight: 500; text-wrap: balance; }
-h1 { font-size: clamp(2.6rem, 6.4vw, 6.25rem); line-height: 1.03; letter-spacing: -0.018em; max-width: 15ch; }
-h2 { font-size: clamp(1.7rem, 3.3vw, 3.25rem); line-height: 1.1; letter-spacing: -0.015em; max-width: 24ch; }
-a { color: inherit; }
-img, video { display: block; width: 100%; height: auto; }
-:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
-.wrap { max-width: calc(1280px + 2 * var(--pad)); margin: 0 auto; padding: 0 var(--pad); }
-
-.top { display: flex; align-items: center; padding-top: 1.75rem; padding-bottom: 1.75rem; }
-.brand { display: inline-flex; align-items: center; gap: 0.85rem; min-height: 44px; text-decoration: none; }
-.brand img { width: 34px; height: 34px; object-fit: contain; }
-.brand b { font-weight: 500; font-size: 1.375rem; letter-spacing: -0.01em; }
-.brand span { color: var(--ghost); }
-
-.hero { padding-top: clamp(3rem, 8vw, 7.5rem); }
-.play { margin-top: clamp(2rem, 4vw, 3.25rem); }
-.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 1.75rem; border: 0; border-radius: 4px; background: var(--ink); color: #141312; font: inherit; font-weight: 500; text-decoration: none; cursor: pointer; transition: background-color 140ms ease, transform 120ms cubic-bezier(0.23, 1, 0.32, 1); }
-.btn:hover { background: #D9D6CF; }
-.btn:active { transform: scale(0.97); }
-.frame { margin-top: clamp(2.5rem, 5vw, 4.5rem); border: 1px solid var(--line); background: #0B0B0A; }
-.frame video { aspect-ratio: 16 / 9; }
-.note { margin-top: 1.25rem; color: var(--ghost); }
-
-.screen { padding-top: var(--gap); }
-.screen a { display: block; margin-top: clamp(2rem, 4.2vw, 4rem); border: 1px solid var(--line); transition: border-color 140ms ease; }
-.screen a:hover { border-color: var(--line-2); }
-
-.recorded { padding-top: var(--gap); }
-.recorded .frame { margin-top: clamp(2rem, 4.2vw, 4rem); }
-
-.end { padding-top: var(--gap); padding-bottom: var(--gap); }
-.end .row { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2rem; margin-top: clamp(2rem, 4vw, 3.25rem); }
-.end .mail { display: inline-flex; align-items: center; min-height: 44px; color: var(--grey); text-decoration: underline; text-decoration-color: var(--line-2); text-underline-offset: 0.3em; transition: color 140ms ease; }
-.end .mail:hover { color: var(--ink); }
-.foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.25rem 2rem; padding-top: 1.5rem; padding-bottom: 2.5rem; border-top: 1px solid var(--line); color: var(--ghost); }
-.foot a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; transition: color 140ms ease; }
-.foot a:hover { color: var(--ink); }
-.foot span { display: inline-flex; align-items: center; min-height: 44px; }
-
-@media (max-width: 700px) {
-    .btn { width: 100%; }
-    .end .row { flex-direction: column; align-items: stretch; gap: 0.5rem; }
-}
-@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-
-<header class="wrap top">
-    <a class="brand" href="/products/griffin/" aria-label="Griffin by Levenhall">
-        <img src="/images/products/griffin-mark.png" alt="">
-        <b>Griffin</b>
-        <span>by Levenhall</span>
-    </a>
-</header>
-
-<main class="wrap">
-    <section class="hero">
-        <h1>One case, from the complaint to a report ready to sign.</h1>
-        <div class="play"><button class="btn" type="button" id="play">Play the walkthrough</button></div>
-        <div class="frame">
-            <video id="walk" controls muted preload="none" poster="videos/walkthrough-poster.jpg" width="1920" height="1080" aria-label="Walkthrough of Griffin release 1.15.0 on a sample case. 72 seconds, no sound.">
-                <source src="videos/griffin-walkthrough-2026-12.mp4" type="video/mp4">
-            </video>
-        </div>
-        <p class="note">Release 1.15.0, December 2026. A sample case: the people and their words are invented.</p>
-    </section>
-
-    <section class="screen">
-        <h2>Every case opens on where it stands and what to do next.</h2>
-        <a href="screens/overview-d.webp" target="_blank" rel="noopener" aria-label="Open this screen at full size">
-            <picture>
-                <source media="(max-width: 700px)" srcset="screens/overview-m.webp" width="780" height="1560">
-                <img src="screens/overview-d.webp" width="2560" height="1600" alt="The Overview screen of a sample case: its status, what was reported, the first findings, and the four people interviewed." loading="lazy" decoding="async">
-            </picture>
-        </a>
-    </section>
-    <section class="screen">
-        <h2>Griffin plans who to ask and what the report must answer.</h2>
-        <a href="screens/plan-d.webp" target="_blank" rel="noopener" aria-label="Open this screen at full size">
-            <picture>
-                <source media="(max-width: 700px)" srcset="screens/plan-m.webp" width="780" height="1560">
-                <img src="screens/plan-d.webp" width="2560" height="1600" alt="The Plan screen: four issues the report must address, each marked resolved or not, and the list of interviews." loading="lazy" decoding="async">
-            </picture>
-        </a>
-    </section>
-    <section class="screen">
-        <h2>Every question and answer, kept in order.</h2>
-        <a href="screens/interviews-d.webp" target="_blank" rel="noopener" aria-label="Open this screen at full size">
-            <picture>
-                <source media="(max-width: 700px)" srcset="screens/interviews-m.webp" width="780" height="1560">
-                <img src="screens/interviews-d.webp" width="2560" height="1600" alt="The Interviews screen: the numbered questions and answers of the first interview, conducted by Griffin by voice." loading="lazy" decoding="async">
-            </picture>
-        </a>
-    </section>
-    <section class="screen">
-        <h2>Every account in a case, side by side.</h2>
-        <a href="screens/findings-d.webp" target="_blank" rel="noopener" aria-label="Open this screen at full size">
-            <picture>
-                <source media="(max-width: 700px)" srcset="screens/findings-m.webp" width="780" height="1560">
-                <img src="screens/findings-d.webp" width="2560" height="1600" alt="The Findings screen: two accounts in conflict set side by side, two accounts that agree, and the transcript on the right." loading="lazy" decoding="async">
-            </picture>
-        </a>
-    </section>
-    <section class="screen">
-        <h2>Every finding names the interview it rests on.</h2>
-        <a href="screens/report-d.webp" target="_blank" rel="noopener" aria-label="Open this screen at full size">
-            <picture>
-                <source media="(max-width: 700px)" srcset="screens/report-m.webp" width="780" height="1560">
-                <img src="screens/report-d.webp" width="2560" height="1600" alt="The Report screen: two findings with source, input, inference and policy, and the panel where the investigator rejects or approves and signs." loading="lazy" decoding="async">
-            </picture>
-        </a>
-    </section>
-    <section class="screen">
-        <h2>Every action on the case, in order, with a tamper check.</h2>
-        <a href="screens/audit-d.webp" target="_blank" rel="noopener" aria-label="Open this screen at full size">
-            <picture>
-                <source media="(max-width: 700px)" srcset="screens/audit-m.webp" width="780" height="1560">
-                <img src="screens/audit-d.webp" width="2560" height="1600" alt="The Audit trail screen: the latest entry with its action, author and hash, a timeline slider, and a passed tamper check." loading="lazy" decoding="async">
-            </picture>
-        </a>
-    </section>
-
-    <section class="recorded">
-        <h2>Recorded: Griffin asks a bakery owner about his deposits.</h2>
-        <div class="frame">
-            <video controls preload="none" poster="videos/excerpt-poster.jpg" width="1280" height="720" aria-label="Recorded video interview, August 2026. One minute thirty seconds, with sound.">
-                <source src="videos/griffin-interview-excerpt-2026-08.mp4" type="video/mp4">
-            </video>
-        </div>
-        <p class="note">August 2026, on the earlier design. 1:30 of a 5:45 call, with nothing cut. The bakery is invented; a person plays its owner and answers live.</p>
-    </section>
-
-    <section class="end">
-        <h2>See Griffin conduct an interview.</h2>
-        <div class="row">
-            <a class="btn" href="https://calendly.com/hgad-levenhall/30min" target="_blank" rel="noopener noreferrer">Request a briefing</a>
-            <a class="mail" href="mailto:adam@levenhall.com">adam@levenhall.com</a>
-        </div>
-    </section>
-</main>
-
-<footer class="wrap">
-    <div class="foot">
-        <span>&copy; 2026 Levenhall LLC</span>
-        <a href="/products/griffin/">Griffin by Levenhall</a>
-    </div>
-</footer>
-
+<div class="bar">
+  <p id="say" role="status"><span class="wide">This is Griffin, running on a sample case. The people and their words are invented. Nothing you do here is saved.</span><span class="narrow">A sample case. Nothing is saved.</span></p>
+  <nav aria-label="Griffin">
+    <a class="wide" href="/products/griffin/">About Griffin</a>
+    <a href="https://calendly.com/hgad-levenhall/30min" target="_blank" rel="noopener noreferrer">Request a briefing</a>
+  </nav>
+</div>
+<iframe src="app/" title="Griffin, running on a sample case"></iframe>
 <script>
-(function () {
-    var b = document.getElementById('play'), v = document.getElementById('walk');
-    if (!b || !v) return;
-    b.addEventListener('click', function () {
-        if (!v.paused) { v.pause(); return; }
-        var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        v.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'center' });
-        var p = v.play(); if (p && p.catch) p.catch(function () {});
-    });
-    v.addEventListener('play', function () { b.textContent = 'Pause'; });
-    v.addEventListener('pause', function () { b.textContent = v.ended ? 'Play it again' : 'Resume the walkthrough'; });
-})();
+// The product tells this page when the sample report is signed, so the line
+// above can say so.
+addEventListener('message', function (e) {
+  if (e.origin !== location.origin || !e.data || e.data.griffinDemo !== 'signed') return;
+  var p = document.getElementById('say');
+  p.textContent = 'You signed the sample report. The signature is on the audit trail.';
+  p.setAttribute('data-done', '');
+});
 </script>
 </body>
 </html>

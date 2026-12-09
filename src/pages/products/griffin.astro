@@ -1,7 +1,8 @@
 ---
-// Griffin's own page, in Griffin's brand: the deck's type on the product's
-// charcoal. It does not use the site's BaseLayout, so none of the Levenhall
-// site styles apply here. Head tags mirror BaseLayout's.
+// Griffin's own page, in the product's design language (the product's
+// DESIGN.md and its own landing page): the same charcoal, the same serif and
+// sans, the same button. It does not use the site's BaseLayout, so none of the
+// Levenhall site styles apply here. Head tags mirror BaseLayout's.
 const title = 'Griffin by Levenhall: AI that conducts investigative interviews';
 const description = 'Griffin is an AI that conducts investigative interviews by text, voice or video. It tests each account against the documents and the other accounts, and returns one report for a named investigator to sign. Built first for workplace investigations.';
 const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? 'https://levenhall.com');
@@ -12,7 +13,7 @@ const steps = [
     { what: 'Plans who to ask', how: 'From the case and its documents, Griffin works out who knows something and what each person should be asked. Your investigator can change the plan.' },
     { what: 'Conducts the interviews', how: 'By text, voice or video, at a time the person chooses. Your investigator can conduct any interview and add it to the case.' },
     { what: 'Tests every account', how: 'Twenty-four specialists work each case. Each account is set against the documents and the other accounts, and every finding names the answer it rests on.' },
-    { what: 'Connects to your case system', how: 'Twenty-six connectors, each built to the vendor’s published interface. Nothing has to be replaced.' },
+    { what: 'Connects to your case system', how: 'Twenty-six connectors, each built to the vendor\u2019s published interface. Nothing has to be replaced.' },
 ];
 ---
 
@@ -38,215 +39,215 @@ const steps = [
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-    <link rel="icon" type="image/png" sizes="192x192" href="/android-chrome-192x192.png">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400..500&display=swap" rel="stylesheet">
+
+    <style is:global>
+        :root {
+            --bg: #0F0E0D; --hair: #272523; --hair-bright: #3D3A36;
+            --ink: #F1EFEA; --ink-2: #C4C1BA; --ink-3: #959089;
+            --serif: 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif;
+            --sans: 'Seravek', 'Avenir Next', 'Gill Sans', 'Segoe UI', system-ui, sans-serif;
+            --edge: 32px;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { -webkit-text-size-adjust: 100%; }
+        body { background: var(--bg); color: var(--ink); font: 400 15px/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
+        img { display: block; max-width: 100%; height: auto; }
+        a { color: inherit; }
+        a:focus-visible, .go:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+        .wrap { width: 100%; max-width: 1440px; margin: 0 auto; padding: 0 var(--edge); }
+        .text-link { color: var(--ink-2); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--hair-bright); transition: color .14s ease; }
+        .text-link:hover { color: var(--ink); }
+
+        .top { border-bottom: 1px solid var(--hair); }
+        .top .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; }
+        .top .text-link { font-size: 13.5px; padding: 12px 0; }
+        .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+        .brand img { width: 30px; height: 30px; object-fit: contain; }
+        .brand .wm { display: block; font: 400 21px/1 var(--serif); }
+        .brand .by { display: block; font: 400 12px/1.3 var(--sans); color: var(--ink-3); margin-top: 2px; }
+
+        /* Headline left, one paragraph right, the product straight under both. */
+        .hero { display: grid; grid-template-columns: 7fr 5fr; column-gap: 48px; align-items: end; padding-top: 80px; }
+        h1 { font: 400 clamp(46px, 4.45vw, 64px)/1.06 var(--serif); max-width: 12em; }
+        .sub { font-size: 20px; line-height: 1.4; color: var(--ink-2); max-width: 46ch; padding-bottom: 8px; }
+        .go.phone { display: none; }
+        .acts { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
+        .go { display: inline-flex; align-items: center; justify-content: center; height: 44px; padding: 0 22px; border-radius: 4px; background: var(--ink); color: #141312; font: 500 14px/1 var(--sans); text-decoration: none; transition: background .14s ease, transform .14s cubic-bezier(.23, 1, .32, 1); }
+        .go:hover { background: #DEDBD4; }
+        .go:active { transform: scale(.97); }
+
+        /* The product itself, running on a sample case. */
+        .product { padding-top: 64px; }
+        .frame { position: relative; height: clamp(560px, 80vh, 820px); border: 1px solid var(--hair-bright); border-radius: 8px; overflow: hidden; background: var(--bg); }
+        .frame::before { content: ''; position: absolute; left: 0; right: 0; top: 60px; height: 1px; background: var(--hair); }
+        .frame iframe { position: relative; display: block; width: 100%; height: 100%; border: 0; background: var(--bg); opacity: 0; transition: opacity .2s ease; }
+        .frame iframe.ready { opacity: 1; }
+        .frame iframe:not([src]) { display: none; }
+        .frame iframe[src] + .still { display: none; }
+        .still { display: block; height: 100%; }
+        .still img { width: 100%; height: 100%; object-fit: cover; object-position: top left; }
+        .under { display: flex; justify-content: space-between; gap: 24px; margin-top: 14px; font-size: 13.5px; color: var(--ink-3); }
+        .under a { flex: none; }
+
+        .rows { padding-top: 128px; }
+        .row { display: grid; grid-template-columns: 7fr 5fr; column-gap: 48px; padding: 72px 0; border-top: 1px solid var(--hair); }
+        h2 { font: 400 clamp(32px, 2.8vw, 40px)/1.12 var(--serif); text-wrap: balance; max-width: 16em; }
+        .row p { font-size: 18px; line-height: 1.55; color: var(--ink-2); max-width: 44ch; padding-top: 6px; }
+        .steps { display: grid; gap: 24px; max-width: 44ch; padding-top: 6px; font-size: 16px; }
+        .steps dt { font: 500 16px/1.5 var(--sans); }
+        .steps dd { color: var(--ink-2); }
+
+        .end { padding: 96px 0 128px; border-top: 1px solid var(--hair); }
+        .end h2 { margin-bottom: 32px; }
+
+        footer { border-top: 1px solid var(--hair); font-size: 13px; color: var(--ink-3); }
+        footer .wrap { padding-top: 20px; padding-bottom: 20px; }
+
+        @media (max-width: 899px) {
+            /* A phone gets a picture of the product and a link to the real thing:
+               a scrolling app inside a scrolling page traps the thumb. */
+            .frame { height: auto; }
+            .hero { grid-template-columns: 1fr; row-gap: 20px; padding-top: 64px; }
+            h1 { font-size: 48px; }
+            .sub { padding-bottom: 0; }
+            .go.phone { display: inline-flex; margin-top: 12px; justify-self: start; }
+            .frame::before { display: none; }
+            .frame iframe { display: none !important; }
+            .frame iframe[src] + .still, .still { display: block; }
+            .still img { height: auto; }
+            .row { grid-template-columns: 1fr; row-gap: 14px; padding: 48px 0; }
+            .row p, .steps { padding-top: 0; }
+            .rows { padding-top: 80px; }
+        }
+        @media (max-width: 640px) {
+            :root { --edge: 20px; }
+            .hero { padding-top: 48px; }
+            h1 { font-size: 34px; line-height: 1.1; }
+            .sub { font-size: 17px; line-height: 1.6; }
+            h2 { font-size: 26px; line-height: 1.15; }
+            .row { padding: 40px 0; }
+            .steps { font-size: 15px; }
+            .steps dt { font-size: 15px; }
+            .go.phone { display: flex; justify-self: stretch; }
+            .acts { flex-direction: column; align-items: stretch; gap: 18px; }
+            .acts .text-link { align-self: flex-start; }
+            .product { padding-top: 40px; }
+            .frame { max-height: 460px; }
+            .under { flex-direction: column; gap: 6px; }
+            .row p { font-size: 16px; }
+            .end { padding: 56px 0 72px; }
+            .end .go { width: 100%; }
+        }
+        @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+    </style>
 </head>
 <body>
 
-<header class="wrap top">
-    <div class="brand">
-        <a class="mark" href="/products/griffin/" aria-label="Griffin">
-            <img src="/images/products/griffin-mark.png" alt="" width="34" height="34">
-            <b>Griffin</b>
+<header class="top">
+    <div class="wrap">
+        <a class="brand" href="/" aria-label="Griffin by Levenhall. Levenhall home.">
+            <img src="/images/products/griffin-mark.png" alt="" width="30" height="30">
+            <span><span class="wm">Griffin</span><span class="by">by Levenhall</span></span>
         </a>
-        <a class="by" href="/">by Levenhall</a>
+        <a class="text-link" href={briefing} target="_blank" rel="noopener noreferrer">Request a briefing</a>
     </div>
 </header>
 
-<main class="wrap">
-    <section class="hero">
+<main>
+    <section class="wrap hero">
         <h1>AI that conducts investigative interviews.</h1>
-        <div class="row">
-            <a class="btn" href={briefing} target="_blank" rel="noopener noreferrer">Request a briefing</a>
-            <a class="link" href="/dco/demo/">Walk the demo</a>
+        <p class="sub">Griffin interviews the people in a case, reads the interviews your investigators conduct themselves, and drafts one report in which every finding points to what was said. A person reviews and signs every report.</p>
+        <a class="go phone" href="/dco/demo/">Open the demo</a>
+    </section>
+
+    <section class="wrap product" aria-label="Griffin, running on a sample case">
+        <div class="frame">
+            <iframe title="Griffin, running on a sample case" data-src="/dco/demo/app/"></iframe>
+            <a class="still" href="/dco/demo/" aria-label="Open the demo. Shown: a sample case in Griffin, with the report ready for review.">
+                <picture>
+                    <source media="(max-width: 899px)" srcset="/dco/demo/screens/overview-m.webp" width="780" height="1560">
+                    <img src="/dco/demo/screens/overview-d.webp" width="2560" height="1600" alt="A sample case in Griffin: the report is ready for review, with what was reported and the findings beneath." decoding="async">
+                </picture>
+            </a>
         </div>
+        <p class="under"><span>This is Griffin itself, release 1.15.0, on a sample case. The people and their words are invented. Nothing you do here is saved.</span><a class="text-link" href="/dco/demo/">Open it full screen</a></p>
     </section>
 
-    <section>
-        <h2>Every case gets its interviews.</h2>
-        <div class="rings">
-            <figure>
-                <figcaption>Today: 1 of 12</figcaption>
-                <img src="/images/products/griffin-ring-today.svg" width="480" height="508" alt="One case with twelve people around it. One of them is interviewed, by an investigator. Eleven are never asked.">
-            </figure>
-            <figure>
-                <figcaption class="gold">With Griffin: 12 of 12</figcaption>
-                <img src="/images/products/griffin-ring-with.svg" width="480" height="508" alt="The same case with Griffin. All twelve people are interviewed: two by the investigator and ten by Griffin.">
-            </figure>
-        </div>
-        <ul class="key">
-            <li><i class="none"></i>Never asked</li>
-            <li><i class="person"></i>Interviewed by your investigator</li>
-            <li><i class="griffin"></i>Interviewed by Griffin</li>
-        </ul>
-    </section>
+    <div class="wrap rows">
+        <section class="row">
+            <h2>Some answers are in no document. Someone has to ask.</h2>
+            <p>An investigator has time for a few interviews on each case. Griffin conducts the rest, so everyone who knows something is asked.</p>
+        </section>
 
-    <section>
-        <h2>Some answers are in no document. Someone has to ask.</h2>
-        <div class="exchange">
-            <p class="asks"><img src="/images/products/griffin-mark.png" alt="Griffin asks:" width="40" height="40"><span>Our records show fourteen cash deposits between $8,900 and $9,700 in thirty days. Help me understand those.</span></p>
-            <p class="says"><span>&ldquo;Look, some of it isn&rsquo;t mine, alright? </span><mark>My brother pays cash into my account sometimes.&rdquo;</mark></p>
-            <p class="lead">New lead: a third party&rsquo;s cash. In no document.</p>
-        </div>
-        <p class="note">From a sample interview Griffin conducted.</p>
-    </section>
+        <section class="row">
+            <h2>A case goes in. A report comes back for your investigator to sign.</h2>
+            <dl class="steps">
+                {steps.map(s => (
+                    <div>
+                        <dt>{s.what}</dt>
+                        <dd>{s.how}</dd>
+                    </div>
+                ))}
+            </dl>
+        </section>
 
-    <section>
-        <h2>A case goes in. A report comes back for your investigator to sign.</h2>
-        <dl class="steps">
-            {steps.map(s => (
-                <div>
-                    <dt>{s.what}</dt>
-                    <dd>{s.how}</dd>
-                </div>
-            ))}
-        </dl>
-        <a class="screen" href="/dco/demo/" aria-label="Walk the demo. Shown: the Findings screen on a sample case, with two accounts in conflict side by side.">
-            <picture>
-                <source media="(max-width: 700px)" srcset="/dco/demo/screens/findings-m.webp" width="780" height="1560">
-                <img src="/dco/demo/screens/findings-d.webp" width="2560" height="1600" alt="Griffin's Findings screen on a sample case: two accounts in conflict set side by side, two accounts that agree, and the transcript on the right." loading="lazy" decoding="async">
-            </picture>
-        </a>
-        <p class="note">Release 1.15.0 on a sample case. The people and their words are invented.</p>
-    </section>
+        <section class="row">
+            <h2>A named investigator decides. Griffin never does.</h2>
+            <p>Every person hears that it is an AI before the first question, and can ask for a person at any time. Every question and answer stays on the case, in order, on a hash-linked audit trail with a tamper check on every entry. Your sector&rsquo;s rules and your own policy apply at every step.</p>
+        </section>
 
-    <section>
-        <h2>A named investigator decides. Griffin never does.</h2>
-        <p class="body">Every person hears that it is an AI before the first question, and can ask for a person at any time. Every question and answer stays on the case, in order, on a hash-linked audit trail with a tamper check on every entry. Your sector&rsquo;s rules and your own policy apply at every step.</p>
-        <a class="screen" href="/dco/demo/" aria-label="Walk the demo. Shown: the Report screen on a sample case, where the investigator approves and signs.">
-            <picture>
-                <source media="(max-width: 700px)" srcset="/dco/demo/screens/report-m.webp" width="780" height="1560">
-                <img src="/dco/demo/screens/report-d.webp" width="2560" height="1600" alt="Griffin's Report screen on a sample case: two findings with source, input, inference and policy, and the panel where the investigator rejects or approves and signs." loading="lazy" decoding="async">
-            </picture>
-        </a>
-    </section>
+        <section class="row">
+            <h2>Measured on a sealed benchmark before every release.</h2>
+            <p>Fifteen sealed cases and eight sealed interviews, each with a locked answer key the model never sees. The people in them are simulated. Sending a clean case to a person counts as a failure, and no run has breached a guardrail. Current numbers are shared in a briefing.</p>
+        </section>
 
-    <section>
-        <h2>Measured on a sealed benchmark before every release.</h2>
-        <p class="body">Fifteen sealed cases and eight sealed interviews, each with a locked answer key the model never sees. The people in them are simulated. Sending a clean case to a person counts as a failure, and no run has breached a guardrail. Current numbers are shared in a briefing.</p>
-    </section>
+        <section class="row">
+            <h2>For employers, law firms and investigation firms.</h2>
+            <p>Internal investigations first. Insurance fraud units next. Then banks.</p>
+        </section>
+    </div>
 
-    <section>
-        <h2>For employers, law firms and investigation firms.</h2>
-        <p class="body">Internal investigations first. Insurance fraud units next. Then banks.</p>
-    </section>
-
-    <section class="end">
-        <h2>See Griffin conduct an interview.</h2>
-        <div class="row">
-            <a class="btn" href={briefing} target="_blank" rel="noopener noreferrer">Request a briefing</a>
-            <a class="link" href="/dco/demo/">Walk the demo</a>
-            <a class="link" href="mailto:adam@levenhall.com?subject=Griffin%20briefing">adam@levenhall.com</a>
+    <section class="wrap">
+        <div class="end">
+            <h2>See Griffin conduct an interview.</h2>
+            <div class="acts">
+                <a class="go" href={briefing} target="_blank" rel="noopener noreferrer">Request a briefing</a>
+                <a class="text-link" href="mailto:hgad@levenhall.com?subject=Griffin%20briefing">hgad@levenhall.com</a>
+            </div>
         </div>
     </section>
 </main>
 
-<footer class="wrap">
-    <div class="foot">
-        <span>&copy; 2026 Levenhall LLC</span>
-        <nav aria-label="Levenhall">
-            <a href="/">levenhall.com</a>
-            <a href="/contact">Contact</a>
-        </nav>
-    </div>
+<footer>
+    <div class="wrap">&copy; 2026 Levenhall LLC &middot; <a class="text-link" href="/">levenhall.com</a> &middot; <a class="text-link" href="/contact">Contact</a></div>
 </footer>
+
+<script is:inline>
+// The live product loads only where there is room to use it. Until a visitor
+// clicks into it, the scroll wheel keeps moving this page, not the panels
+// inside the product, so reading down the page never gets stuck in the frame.
+(function () {
+    var mq = matchMedia('(min-width: 900px)'), f = document.querySelector('.frame iframe'), inside = false;
+    function on() { if (mq.matches && !f.getAttribute('src')) f.setAttribute('src', f.getAttribute('data-src')); }
+    on(); mq.addEventListener('change', on);
+    f.addEventListener('mouseleave', function () { inside = false; });
+    f.addEventListener('load', function () {
+        var w = f.contentWindow;
+        f.classList.add('ready');
+        try {
+            w.addEventListener('pointerdown', function () { inside = true; }, true);
+            w.addEventListener('keydown', function () { inside = true; }, true);
+            w.addEventListener('wheel', function (e) {
+                if (inside || e.ctrlKey) return;
+                e.preventDefault();
+                var k = e.deltaMode === 1 ? 32 : e.deltaMode === 2 ? innerHeight : 1;
+                scrollBy(e.deltaX * k, e.deltaY * k);
+            }, { passive: false, capture: true });
+        } catch (err) {}
+    });
+})();
+</script>
 
 </body>
 </html>
-
-<style is:global>
-    /* Griffin's brand: the deck's type on the product's ground. Charcoal, ink,
-       warm greys. Gold marks Griffin in the drawings and nowhere else.
-       Sentence case throughout; no uppercase, no letter-spaced labels. */
-    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-    :root {
-        color-scheme: dark;
-        --bg: #0F0E0D; --line: #272523; --line-2: #3D3A36;
-        --ink: #F1EFEA; --grey: #959089; --ghost: #7F7B75; --missing: #4A4640; --gold: #C9A75A;
-        --pad: clamp(1.25rem, 5.5vw, 5rem);
-        --gap: clamp(5.5rem, 12vw, 11rem);
-        --under: clamp(2rem, 4.2vw, 4rem);
-    }
-    html { background: var(--bg); }
-    body { background: var(--bg); color: var(--ink); font-family: 'Jost', 'Futura', 'Avenir Next', Arial, sans-serif; font-size: 1.0625rem; line-height: 1.5; -webkit-font-smoothing: antialiased; }
-    h1, h2 { font-weight: 500; text-wrap: balance; }
-    h1 { font-size: clamp(2.6rem, 6.4vw, 6.25rem); line-height: 1.03; letter-spacing: -0.018em; max-width: 14ch; }
-    h2 { font-size: clamp(1.7rem, 3.3vw, 3.25rem); line-height: 1.1; letter-spacing: -0.015em; max-width: 24ch; }
-    a { color: inherit; }
-    img { display: block; max-width: 100%; height: auto; }
-    ul { list-style: none; }
-    :focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
-    .wrap { max-width: calc(1280px + 2 * var(--pad)); margin: 0 auto; padding: 0 var(--pad); }
-
-    .top { padding-top: 1.75rem; padding-bottom: 1.75rem; }
-    .brand { display: flex; align-items: center; gap: 0.75rem; }
-    .brand a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
-    .brand .mark { gap: 0.85rem; }
-    .brand .mark img { width: 34px; height: 34px; object-fit: contain; }
-    .brand b { font-weight: 500; font-size: 1.375rem; letter-spacing: -0.01em; }
-    .brand .by { color: var(--ghost); transition: color 140ms ease; }
-    .brand .by:hover { color: var(--ink); }
-
-    main > section { padding-top: var(--gap); }
-    main > .hero { padding-top: clamp(3rem, 8vw, 7.5rem); }
-    main > .end { padding-bottom: var(--gap); }
-
-    .row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 2rem; margin-top: clamp(2rem, 4vw, 3.25rem); }
-    .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 1.75rem; border-radius: 4px; background: var(--ink); color: #141312; font-weight: 500; text-decoration: none; transition: background-color 140ms ease, transform 120ms cubic-bezier(0.23, 1, 0.32, 1); }
-    .btn:hover { background: #D9D6CF; }
-    .btn:active { transform: scale(0.97); }
-    .link { display: inline-flex; align-items: center; min-height: 44px; color: var(--grey); text-decoration: underline; text-decoration-color: var(--line-2); text-underline-offset: 0.3em; transition: color 140ms ease; }
-    .link:hover { color: var(--ink); }
-
-    .body { margin-top: 1.5rem; max-width: 34em; font-size: clamp(1.0625rem, 1.45vw, 1.3125rem); line-height: 1.5; color: var(--grey); }
-    .note { margin-top: 1.25rem; color: var(--ghost); }
-
-    /* One case, twelve people: today and with Griffin. Drawn for the deck. */
-    .rings { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1rem, 6vw, 6rem); max-width: 68rem; margin-top: var(--under); }
-    .rings figcaption { font-size: clamp(1.0625rem, 2.6vw, 2.5rem); font-weight: 500; line-height: 1.1; letter-spacing: -0.01em; text-align: center; margin-bottom: clamp(1rem, 2.5vw, 2rem); }
-    .rings img { width: 100%; }
-    .gold { color: var(--gold); }
-    .key { display: flex; flex-wrap: wrap; gap: 0.6rem 2.5rem; margin-top: clamp(1.5rem, 3vw, 2.5rem); color: var(--grey); }
-    .key li { display: flex; align-items: center; gap: 0.7rem; }
-    .key i { width: 11px; height: 11px; border-radius: 50%; flex: none; }
-    .key .none { border: 2px solid var(--missing); }
-    .key .person { background: var(--ink); }
-    .key .griffin { background: var(--gold); }
-
-    /* The exchange from the deck: a question, an answer, a lead. */
-    .exchange { display: grid; gap: clamp(1.25rem, 2.2vw, 2rem); max-width: 60rem; margin-top: var(--under); font-size: clamp(1.125rem, 2.1vw, 2rem); line-height: 1.3; }
-    .asks { display: flex; align-items: flex-start; gap: clamp(0.9rem, 1.6vw, 1.5rem); max-width: 30em; }
-    .asks img { width: clamp(32px, 3.2vw, 48px); height: auto; flex: none; margin-top: 0.1em; }
-    .asks span { border: 1px solid var(--line-2); border-radius: 4px; padding: 0.7em 0.9em; }
-    .says { justify-self: end; max-width: 24em; background: var(--ink); color: #141312; font-weight: 500; border-radius: 4px; padding: 0.7em 0.9em; font-size: 1.18em; line-height: 1.25; }
-    .says mark { background: var(--gold); color: inherit; padding: 0 0.15em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
-    .lead { justify-self: center; color: var(--gold); font-weight: 500; }
-
-    .steps { margin-top: var(--under); border-bottom: 1px solid var(--line); }
-    .steps > div { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 0.5rem 3rem; padding: clamp(1.25rem, 2.2vw, 2rem) 0; border-top: 1px solid var(--line); }
-    .steps dt { font-size: clamp(1.25rem, 2.1vw, 2rem); font-weight: 500; line-height: 1.2; letter-spacing: -0.01em; }
-    .steps dd { font-size: clamp(1.0625rem, 1.45vw, 1.3125rem); line-height: 1.5; color: var(--grey); max-width: 32em; }
-
-    .screen { display: block; margin-top: var(--under); border: 1px solid var(--line); transition: border-color 140ms ease; }
-    .screen:hover { border-color: var(--line-2); }
-    .screen img { width: 100%; }
-
-    .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.25rem 2rem; padding-top: 1.5rem; padding-bottom: 2.5rem; border-top: 1px solid var(--line); color: var(--ghost); }
-    .foot nav { display: flex; gap: 2rem; }
-    .foot a, .foot span { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
-    .foot a { transition: color 140ms ease; }
-    .foot a:hover { color: var(--ink); }
-
-    @media (max-width: 700px) {
-        .btn { width: 100%; }
-        .row { flex-direction: column; align-items: stretch; gap: 0.5rem; }
-        .steps > div { grid-template-columns: 1fr; }
-        .says { font-size: 1.08em; }
-        .key { flex-direction: column; }
-        .rings { gap: 0.75rem; }
-        .rings figcaption { font-size: 0.9rem; white-space: nowrap; }
-    }
-    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
-</style>
