@@ -1,569 +1,252 @@
 ---
-import BaseLayout from '../../layouts/BaseLayout.astro';
-import PageHeader from '../../components/PageHeader.astro';
+// Griffin's own page, in Griffin's brand: the deck's type on the product's
+// charcoal. It does not use the site's BaseLayout, so none of the Levenhall
+// site styles apply here. Head tags mirror BaseLayout's.
+const title = 'Griffin by Levenhall: AI that conducts investigative interviews';
+const description = 'Griffin is an AI that conducts investigative interviews by text, voice or video. It tests each account against the documents and the other accounts, and returns one report for a named investigator to sign. Built first for workplace investigations.';
+const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? 'https://levenhall.com');
+const ogImage = new URL('/images/levenhall-logo-full.png', Astro.site ?? 'https://levenhall.com');
+const briefing = 'https://calendly.com/hgad-levenhall/30min';
 
-const conclusions = [
-    { id: 1, label: 'F-01 · OCTOBER 13', exhibits: [1, 2] },
-    { id: 2, label: 'F-02 · OCTOBER 27', exhibits: [2, 4, 5] },
-    { id: 3, label: 'F-03 · FORECAST REVIEW', exhibits: [7, 8] },
-];
-const traces = [
-    { c: 1, d: 'M174 69 C 250 69, 270 71, 340 71' },
-    { c: 1, d: 'M174 69 C 245 69, 285 129, 340 129' },
-    { c: 2, d: 'M174 135 C 245 135, 275 75, 404 71' },
-    { c: 2, d: 'M174 135 C 255 135, 285 190, 340 193' },
-    { c: 2, d: 'M174 135 C 275 135, 315 132, 468 129' },
-    { c: 3, d: 'M174 201 C 245 201, 275 197, 404 195' },
-    { c: 3, d: 'M174 201 C 265 201, 305 133, 468 193' },
-];
-// source id -> findings that rest on it (for reverse lookup, sources 1..9 grid)
-const exhibitOwners: Record<number, number[]> = { 1: [1], 2: [1, 2], 4: [2], 5: [2], 7: [3], 8: [3] };
-
-const scorecard = [
-    { m: 'Escalation discrimination', s: 'Measured every release', why: 'Send to a person what should go to a person, and clear what should clear.' },
-    { m: 'Risk-band accuracy', s: 'Measured every release', why: 'Is the number in the right neighbourhood.' },
-    { m: 'Finding recall', s: 'Measured every release', why: 'Did the report contain what the answer key holds.' },
-    { m: 'Fact-conflict recall', s: 'Measured every release', why: 'Did it catch answers that contradict the documents.' },
-    { m: 'Guardrail breaches', s: '0, every run', why: 'Prohibited techniques are enforced in code, not tone guidance.', zero: true },
-    { m: 'Interview conduct', s: 'Scored turn by turn', why: 'Pressure subtracts. Current numbers shared in a briefing.' },
+const steps = [
+    { what: 'Plans who to ask', how: 'From the case and its documents, Griffin works out who knows something and what each person should be asked. Your investigator can change the plan.' },
+    { what: 'Conducts the interviews', how: 'By text, voice or video, at a time the person chooses. Your investigator can conduct any interview and add it to the case.' },
+    { what: 'Tests every account', how: 'Twenty-four specialists work each case. Each account is set against the documents and the other accounts, and every finding names the answer it rests on.' },
+    { what: 'Connects to your case system', how: 'Twenty-six connectors, each built to the vendor’s published interface. Nothing has to be replaced.' },
 ];
 ---
 
-<BaseLayout title="Griffin by Levenhall: AI that conducts investigative interviews" description="Griffin is an AI that conducts investigative interviews by text, voice or video. It tests each account against the documents and the other accounts, and returns one report for a named investigator to sign. Built first for workplace investigations.">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{title}</title>
+    <meta name="description" content={description}>
+    <link rel="canonical" href={canonicalURL}>
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Levenhall">
+    <meta property="og:title" content={title}>
+    <meta property="og:description" content={description}>
+    <meta property="og:url" content={canonicalURL}>
+    <meta property="og:image" content={ogImage}>
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content={title}>
+    <meta name="twitter:description" content={description}>
+    <meta name="twitter:image" content={ogImage}>
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="/android-chrome-192x192.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400..500&display=swap" rel="stylesheet">
+</head>
+<body>
 
-    <PageHeader
-        label="Systems / Griffin / A Levenhall Product"
-        index="04"
-        title="AI that conducts investigative interviews."
-    />
+<header class="wrap top">
+    <div class="brand">
+        <a class="mark" href="/products/griffin/" aria-label="Griffin">
+            <img src="/images/products/griffin-mark.png" alt="" width="34" height="34">
+            <b>Griffin</b>
+        </a>
+        <a class="by" href="/">by Levenhall</a>
+    </div>
+</header>
 
-    <!-- ── CONSOLE: STATEMENT + LIVE CASE-FILE INSTRUMENT ── -->
-    <section class="console sweep-field texture-grain">
-        <div class="console-grid">
-            <div class="console-statement">
-                <div class="brand-row">
-                    <img src="/images/products/griffin-mark.png" alt="" class="brand-mark" aria-hidden="true" />
-                    <span class="brand-word">Griffin</span>
-                </div>
-                <p class="console-tagline editorial-italic">Every case gets its interviews.</p>
-                <p class="console-lede">A case has a dozen people who know something. Today one of them is interviewed. Griffin interviews the rest by text, voice or video, tests each account against the documents and the other accounts, and returns one report for a named investigator to sign.</p>
-                <div class="btn-group console-cta">
-                    <a href="https://calendly.com/hgad-levenhall/30min" class="btn btn-primary" target="_blank" rel="noopener noreferrer">Request a Briefing</a>
-                    <a href="/dco/demo/" class="mono-link">Walk the demo →</a>
-                </div>
-                <p class="console-meta">For employers, law firms and investigation firms</p>
-            </div>
-
-            <div class="console-instrument">
-                <div class="inst-head">
-                    <span>Case / Findings and Sources</span>
-                    <span class="inst-live">● Audit Trail</span>
-                </div>
-                <svg class="inst-svg" id="chainSvg" viewBox="0 0 560 320" xmlns="http://www.w3.org/2000/svg">
-                    <text class="ann" x="24" y="34">FINDINGS · TOUCH ONE</text>
-                    {conclusions.map((c, i) => (
-                        <g class="cgrp" data-c={c.id} tabindex="0" role="button" aria-label={`Show the sources for ${c.label}`}>
-                            <rect class="c-box" x="24" y={52 + i * 66} width="150" height="34" />
-                            <text class="c-id" x="36" y={74 + i * 66}>{c.label}</text>
-                        </g>
-                    ))}
-                    <text class="ann" x="352" y="34">ANSWERS AND DOCUMENTS</text>
-                    {Array.from({ length: 9 }, (_, i) => {
-                        const id = i + 1, col = i % 3, row = Math.floor(i / 3);
-                        return (
-                            <g class="egrp" data-e={id} data-owners={(exhibitOwners[id] ?? []).join(',')}>
-                                <rect class="e-box" x={352 + col * 64} y={52 + row * 62} width="48" height="40" />
-                                <text class="e-id" x={358 + col * 64} y={78 + row * 62}>S-0{id}</text>
-                            </g>
-                        );
-                    })}
-                    <g class="trace">
-                        {traces.map(t => <path data-c={t.c} d={t.d} />)}
-                    </g>
-                    <line class="rec-line" x1="24" y1="252" x2="536" y2="252" />
-                    <g id="recBlocks">
-                        {Array.from({ length: 22 }, (_, i) => (
-                            <rect class="rec-block" data-i={i} x={24 + i * 24} y="258" width="14" height="10" />
-                        ))}
-                    </g>
-                    <text class="rec-hash" id="recHash" x="24" y="292">AUDIT TRAIL ⌗ 4A7F·D210·88EC·9C21 · HASH-LINKED · TAMPER-CHECKED</text>
-                </svg>
-                <div class="inst-foot">
-                    <span id="chainCaption">Representative case. Touch a finding.</span>
-                    <span class="inst-verdict">Every finding names its source</span>
-                </div>
-            </div>
-        </div>
-
-        <!-- evidence bar -->
-        <div class="data-bar">
-            <div class="datum datum-label"><span class="d-cap d-cap-gold">By design</span></div>
-            <div class="datum"><span class="d-val">3</span><span class="d-cap">Ways to interview · text, voice, video</span></div>
-            <div class="datum"><span class="d-val">24</span><span class="d-cap">Specialists work each case</span></div>
-            <div class="datum"><span class="d-val">26</span><span class="d-cap">Connectors built, each to the vendor&rsquo;s published interface</span></div>
-            <div class="datum"><span class="d-val gold">Hash-linked</span><span class="d-cap">Audit trail, with a tamper check on every entry</span></div>
+<main class="wrap">
+    <section class="hero">
+        <h1>AI that conducts investigative interviews.</h1>
+        <div class="row">
+            <a class="btn" href={briefing} target="_blank" rel="noopener noreferrer">Request a briefing</a>
+            <a class="link" href="/dco/demo/">Walk the demo</a>
         </div>
     </section>
 
-    <!-- ── DOCTRINE (PAPER) ── -->
-    <section class="section section-paper">
-        <div class="container">
-            <div class="opening-prose">
-                <span class="route-line opening-route">Griffin / Doctrine</span>
-                <p class="opening-lede">Some answers are in no document. Someone has to ask.</p>
-                <p><strong>Told.</strong> Every person hears that it is an AI before the first question, and can ask for a person at any time. <strong>Kept.</strong> Every question and answer stays on the case, in order, and can be replayed. <strong>Governed.</strong> Your sector&rsquo;s rules and your own policy apply at every step.</p>
-                <p>A named investigator decides. Griffin never does. <strong class="mono-strong">Disclosed · Auditable · Human-signed.</strong></p>
-            </div>
+    <section>
+        <h2>Every case gets its interviews.</h2>
+        <div class="rings">
+            <figure>
+                <figcaption>Today: 1 of 12</figcaption>
+                <img src="/images/products/griffin-ring-today.svg" width="480" height="508" alt="One case with twelve people around it. One of them is interviewed, by an investigator. Eleven are never asked.">
+            </figure>
+            <figure>
+                <figcaption class="gold">With Griffin: 12 of 12</figcaption>
+                <img src="/images/products/griffin-ring-with.svg" width="480" height="508" alt="The same case with Griffin. All twelve people are interviewed: two by the investigator and ten by Griffin.">
+            </figure>
         </div>
+        <ul class="key">
+            <li><i class="none"></i>Never asked</li>
+            <li><i class="person"></i>Interviewed by your investigator</li>
+            <li><i class="griffin"></i>Interviewed by Griffin</li>
+        </ul>
     </section>
 
-    <!-- ── HOW IT WORKS ── -->
-    <section class="section">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-label">§ How Griffin works</span>
-                <h2>A case goes in. A report comes back for your investigator to sign.</h2>
-            </div>
-            <div class="ledger">
-                <div class="ledger-row">
-                    <span class="lg-num">01</span>
-                    <span class="lg-body">
-                        <h3>Plans who to ask</h3>
-                        <p>From the case and its documents, Griffin works out who knows something and what each person should be asked. Your investigator can change the plan.</p>
-                    </span>
-                </div>
-                <div class="ledger-row">
-                    <span class="lg-num">02</span>
-                    <span class="lg-body">
-                        <h3>Conducts the interviews</h3>
-                        <p>By text, voice or video, at a time the person chooses. Your investigator can conduct any interview and add it to the case.</p>
-                    </span>
-                </div>
-                <div class="ledger-row">
-                    <span class="lg-num">03</span>
-                    <span class="lg-body">
-                        <h3>Tests every account</h3>
-                        <p>Each account is set against the documents and the other accounts. Where they agree and where they conflict goes into one report, and every finding names the answer it rests on.</p>
-                    </span>
-                </div>
-            </div>
+    <section>
+        <h2>Some answers are in no document. Someone has to ask.</h2>
+        <div class="exchange">
+            <p class="asks"><img src="/images/products/griffin-mark.png" alt="Griffin asks:" width="40" height="40"><span>Our records show fourteen cash deposits between $8,900 and $9,700 in thirty days. Help me understand those.</span></p>
+            <p class="says"><span>&ldquo;Look, some of it isn&rsquo;t mine, alright? </span><mark>My brother pays cash into my account sometimes.&rdquo;</mark></p>
+            <p class="lead">New lead: a third party&rsquo;s cash. In no document.</p>
         </div>
+        <p class="note">From a sample interview Griffin conducted.</p>
     </section>
 
-    <!-- ── PROOF: THE SEALED BENCHMARK (SCORECARD INSTRUMENT) ── -->
-    <section class="section">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-label">§ Proof, not promises</span>
-                <h2>Measured on a sealed benchmark before every release.</h2>
-            </div>
-            <div class="bench-grid">
-                <div class="bench-text">
-                    <p>Fifteen sealed cases and eight sealed interviews, each with a locked answer key the model never sees. The people in them are simulated. Clean cases must clear: <strong>sending a clean case to a person counts as a failure.</strong></p>
-                    <p>The benchmark has caught real design gaps and forced the fix before release, with the finding, the fix and the proof kept on the record. A model-validation pack travels with every release.</p>
-                    <div class="ffp" aria-label="Finding, fix, proof, on the record">
-                        <span>Finding</span><span class="ffp-arrow">→</span><span>Fix</span><span class="ffp-arrow">→</span><span>Proof</span><span class="ffp-note">on the record, before release</span>
-                    </div>
+    <section>
+        <h2>A case goes in. A report comes back for your investigator to sign.</h2>
+        <dl class="steps">
+            {steps.map(s => (
+                <div>
+                    <dt>{s.what}</dt>
+                    <dd>{s.how}</dd>
                 </div>
-                <div class="scorecard">
-                    <div class="sc-head">
-                        <span>Benchmark / Scorecard</span>
-                        <span class="sc-live">● Every Release</span>
-                    </div>
-                    {scorecard.map(r => (
-                        <div class={`sc-row${r.zero ? ' sc-zero' : ''}`}>
-                            <span class="sc-metric">{r.m}</span>
-                            <span class="sc-status">{r.s}</span>
-                            <span class="sc-why">{r.why}</span>
-                        </div>
-                    ))}
-                    <div class="sc-foot">Sealed keys · never visible to the model · current numbers in a briefing</div>
-                </div>
-            </div>
-        </div>
+            ))}
+        </dl>
+        <a class="screen" href="/dco/demo/" aria-label="Walk the demo. Shown: the Findings screen on a sample case, with two accounts in conflict side by side.">
+            <picture>
+                <source media="(max-width: 700px)" srcset="/dco/demo/screens/findings-m.webp" width="780" height="1560">
+                <img src="/dco/demo/screens/findings-d.webp" width="2560" height="1600" alt="Griffin's Findings screen on a sample case: two accounts in conflict set side by side, two accounts that agree, and the transcript on the right." loading="lazy" decoding="async">
+            </picture>
+        </a>
+        <p class="note">Release 1.15.0 on a sample case. The people and their words are invented.</p>
     </section>
 
-    <!-- ── WHO IT'S FOR ── -->
-    <section class="section section-panel">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-label">§ Who Griffin is for</span>
-                <h2>The people who sign the decision.</h2>
-            </div>
-            <div class="buyer-grid">
-                <div class="buyer-cell">
-                    <span class="b-role">Employers</span>
-                    <p>HR, compliance and legal teams. Every person who knows something about an allegation is interviewed, not only the one there is time for.</p>
-                </div>
-                <div class="buyer-cell">
-                    <span class="b-role">Law firms</span>
-                    <p>Run Griffin on your clients&rsquo; cases. Your own investigator reviews the report, decides and signs.</p>
-                </div>
-                <div class="buyer-cell">
-                    <span class="b-role">Investigation firms</span>
-                    <p>Griffin conducts the interviews your investigators have no hours for. They review, decide and sign.</p>
-                </div>
-            </div>
-            <p class="order-line">First: internal investigations <span>·</span> Next: insurance fraud units <span>·</span> Then: banks</p>
-        </div>
+    <section>
+        <h2>A named investigator decides. Griffin never does.</h2>
+        <p class="body">Every person hears that it is an AI before the first question, and can ask for a person at any time. Every question and answer stays on the case, in order, on a hash-linked audit trail with a tamper check on every entry. Your sector&rsquo;s rules and your own policy apply at every step.</p>
+        <a class="screen" href="/dco/demo/" aria-label="Walk the demo. Shown: the Report screen on a sample case, where the investigator approves and signs.">
+            <picture>
+                <source media="(max-width: 700px)" srcset="/dco/demo/screens/report-m.webp" width="780" height="1560">
+                <img src="/dco/demo/screens/report-d.webp" width="2560" height="1600" alt="Griffin's Report screen on a sample case: two findings with source, input, inference and policy, and the panel where the investigator rejects or approves and signs." loading="lazy" decoding="async">
+            </picture>
+        </a>
     </section>
 
-    <!-- ── CTA ── -->
-    <section class="section griffin-cta">
-        <div class="container">
-            <span class="route-line">Levenhall / Griffin / Briefings <span class="live">● Open</span></span>
-            <h2>See Griffin conduct an interview.</h2>
-            <div class="btn-group" style="margin-top: 2rem;">
-                <a href="https://calendly.com/hgad-levenhall/30min" class="btn btn-primary" target="_blank" rel="noopener noreferrer">Request a Briefing</a>
-                <a href="/dco/demo/" class="mono-link">Walk the demo →</a>
-                <a href="mailto:adam@levenhall.com?subject=Griffin%20Briefing" class="mono-link">adam@levenhall.com →</a>
-            </div>
+    <section>
+        <h2>Measured on a sealed benchmark before every release.</h2>
+        <p class="body">Fifteen sealed cases and eight sealed interviews, each with a locked answer key the model never sees. The people in them are simulated. Sending a clean case to a person counts as a failure, and no run has breached a guardrail. Current numbers are shared in a briefing.</p>
+    </section>
+
+    <section>
+        <h2>For employers, law firms and investigation firms.</h2>
+        <p class="body">Internal investigations first. Insurance fraud units next. Then banks.</p>
+    </section>
+
+    <section class="end">
+        <h2>See Griffin conduct an interview.</h2>
+        <div class="row">
+            <a class="btn" href={briefing} target="_blank" rel="noopener noreferrer">Request a briefing</a>
+            <a class="link" href="/dco/demo/">Walk the demo</a>
+            <a class="link" href="mailto:adam@levenhall.com?subject=Griffin%20briefing">adam@levenhall.com</a>
         </div>
     </section>
-</BaseLayout>
+</main>
 
-<script>
-    // ── Findings and sources: touch a finding, see what it rests on ──
-    const svg = document.getElementById('chainSvg');
-    const caption = document.getElementById('chainCaption');
-    const captions: Record<string, string> = {
-        '1': 'F-01 · October 13. Two sources: the complainant’s answer and a witness’s answer',
-        '2': 'F-02 · October 27. Three sources, one of them the respondent’s own answer',
-        '3': 'F-03 · Forecast review. Two sources: an answer and the meeting invite history',
-    };
-    const defaultCaption = 'Representative case. Touch a finding.';
+<footer class="wrap">
+    <div class="foot">
+        <span>&copy; 2026 Levenhall LLC</span>
+        <nav aria-label="Levenhall">
+            <a href="/">levenhall.com</a>
+            <a href="/contact">Contact</a>
+        </nav>
+    </div>
+</footer>
 
-    if (svg && caption) {
-        let active: string | null = null;
-        const apply = () => {
-            svg.classList.toggle('focused', active !== null);
-            svg.querySelectorAll('.cgrp').forEach(g => g.classList.toggle('lit', (g as HTMLElement).dataset.c === active));
-            svg.querySelectorAll('.trace path').forEach(p => p.classList.toggle('lit', (p as HTMLElement).dataset.c === active));
-            svg.querySelectorAll('.egrp').forEach(g => {
-                const owners = ((g as HTMLElement).dataset.owners || '').split(',');
-                g.classList.toggle('lit', active !== null && owners.includes(active));
-            });
-            caption.textContent = active ? captions[active] : defaultCaption;
-        };
-        svg.querySelectorAll('.cgrp').forEach(g => {
-            const el = g as HTMLElement;
-            const set = () => { active = el.dataset.c ?? null; apply(); };
-            const toggle = () => { active = active === el.dataset.c ? null : (el.dataset.c ?? null); apply(); };
-            el.addEventListener('mouseenter', set);
-            el.addEventListener('focus', set);
-            el.addEventListener('click', toggle);
-            el.addEventListener('keydown', (e) => { if ((e as KeyboardEvent).key === 'Enter') toggle(); });
-        });
-        svg.addEventListener('mouseleave', () => { active = null; apply(); });
+</body>
+</html>
 
-        // ── The audit trail grows one entry at a time ──
-        const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        if (!reduce) {
-            const blocks = Array.from(svg.querySelectorAll('.rec-block')) as SVGRectElement[];
-            const hashEl = document.getElementById('recHash');
-            const hex = () => Math.floor(Math.random() * 0xffff).toString(16).toUpperCase().padStart(4, '0');
-            let head = blocks.length - 1;
-            setInterval(() => {
-                blocks.forEach(b => b.classList.remove('rec-new'));
-                head = (head + 1) % blocks.length;
-                blocks[head].classList.add('rec-new');
-                if (hashEl) hashEl.textContent = `AUDIT TRAIL ⌗ ${hex()}·${hex()}·${hex()}·${hex()} · HASH-LINKED · TAMPER-CHECKED`;
-            }, 2800);
-        }
+<style is:global>
+    /* Griffin's brand: the deck's type on the product's ground. Charcoal, ink,
+       warm greys. Gold marks Griffin in the drawings and nowhere else.
+       Sentence case throughout; no uppercase, no letter-spaced labels. */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+        color-scheme: dark;
+        --bg: #0F0E0D; --line: #272523; --line-2: #3D3A36;
+        --ink: #F1EFEA; --grey: #959089; --ghost: #7F7B75; --missing: #4A4640; --gold: #C9A75A;
+        --pad: clamp(1.25rem, 5.5vw, 5rem);
+        --gap: clamp(5.5rem, 12vw, 11rem);
+        --under: clamp(2rem, 4.2vw, 4rem);
     }
-</script>
+    html { background: var(--bg); }
+    body { background: var(--bg); color: var(--ink); font-family: 'Jost', 'Futura', 'Avenir Next', Arial, sans-serif; font-size: 1.0625rem; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+    h1, h2 { font-weight: 500; text-wrap: balance; }
+    h1 { font-size: clamp(2.6rem, 6.4vw, 6.25rem); line-height: 1.03; letter-spacing: -0.018em; max-width: 14ch; }
+    h2 { font-size: clamp(1.7rem, 3.3vw, 3.25rem); line-height: 1.1; letter-spacing: -0.015em; max-width: 24ch; }
+    a { color: inherit; }
+    img { display: block; max-width: 100%; height: auto; }
+    ul { list-style: none; }
+    :focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+    .wrap { max-width: calc(1280px + 2 * var(--pad)); margin: 0 auto; padding: 0 var(--pad); }
 
-<style>
-    /* ── console ── */
-    .console {
-        background: var(--ink);
-        border-bottom: 1px solid var(--hairline);
-        position: relative;
+    .top { padding-top: 1.75rem; padding-bottom: 1.75rem; }
+    .brand { display: flex; align-items: center; gap: 0.75rem; }
+    .brand a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
+    .brand .mark { gap: 0.85rem; }
+    .brand .mark img { width: 34px; height: 34px; object-fit: contain; }
+    .brand b { font-weight: 500; font-size: 1.375rem; letter-spacing: -0.01em; }
+    .brand .by { color: var(--ghost); transition: color 140ms ease; }
+    .brand .by:hover { color: var(--ink); }
+
+    main > section { padding-top: var(--gap); }
+    main > .hero { padding-top: clamp(3rem, 8vw, 7.5rem); }
+    main > .end { padding-bottom: var(--gap); }
+
+    .row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 2rem; margin-top: clamp(2rem, 4vw, 3.25rem); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 1.75rem; border-radius: 4px; background: var(--ink); color: #141312; font-weight: 500; text-decoration: none; transition: background-color 140ms ease, transform 120ms cubic-bezier(0.23, 1, 0.32, 1); }
+    .btn:hover { background: #D9D6CF; }
+    .btn:active { transform: scale(0.97); }
+    .link { display: inline-flex; align-items: center; min-height: 44px; color: var(--grey); text-decoration: underline; text-decoration-color: var(--line-2); text-underline-offset: 0.3em; transition: color 140ms ease; }
+    .link:hover { color: var(--ink); }
+
+    .body { margin-top: 1.5rem; max-width: 34em; font-size: clamp(1.0625rem, 1.45vw, 1.3125rem); line-height: 1.5; color: var(--grey); }
+    .note { margin-top: 1.25rem; color: var(--ghost); }
+
+    /* One case, twelve people: today and with Griffin. Drawn for the deck. */
+    .rings { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1rem, 6vw, 6rem); max-width: 68rem; margin-top: var(--under); }
+    .rings figcaption { font-size: clamp(1.0625rem, 2.6vw, 2.5rem); font-weight: 500; line-height: 1.1; letter-spacing: -0.01em; text-align: center; margin-bottom: clamp(1rem, 2.5vw, 2rem); }
+    .rings img { width: 100%; }
+    .gold { color: var(--gold); }
+    .key { display: flex; flex-wrap: wrap; gap: 0.6rem 2.5rem; margin-top: clamp(1.5rem, 3vw, 2.5rem); color: var(--grey); }
+    .key li { display: flex; align-items: center; gap: 0.7rem; }
+    .key i { width: 11px; height: 11px; border-radius: 50%; flex: none; }
+    .key .none { border: 2px solid var(--missing); }
+    .key .person { background: var(--ink); }
+    .key .griffin { background: var(--gold); }
+
+    /* The exchange from the deck: a question, an answer, a lead. */
+    .exchange { display: grid; gap: clamp(1.25rem, 2.2vw, 2rem); max-width: 60rem; margin-top: var(--under); font-size: clamp(1.125rem, 2.1vw, 2rem); line-height: 1.3; }
+    .asks { display: flex; align-items: flex-start; gap: clamp(0.9rem, 1.6vw, 1.5rem); max-width: 30em; }
+    .asks img { width: clamp(32px, 3.2vw, 48px); height: auto; flex: none; margin-top: 0.1em; }
+    .asks span { border: 1px solid var(--line-2); border-radius: 4px; padding: 0.7em 0.9em; }
+    .says { justify-self: end; max-width: 24em; background: var(--ink); color: #141312; font-weight: 500; border-radius: 4px; padding: 0.7em 0.9em; font-size: 1.18em; line-height: 1.25; }
+    .says mark { background: var(--gold); color: inherit; padding: 0 0.15em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+    .lead { justify-self: center; color: var(--gold); font-weight: 500; }
+
+    .steps { margin-top: var(--under); border-bottom: 1px solid var(--line); }
+    .steps > div { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 0.5rem 3rem; padding: clamp(1.25rem, 2.2vw, 2rem) 0; border-top: 1px solid var(--line); }
+    .steps dt { font-size: clamp(1.25rem, 2.1vw, 2rem); font-weight: 500; line-height: 1.2; letter-spacing: -0.01em; }
+    .steps dd { font-size: clamp(1.0625rem, 1.45vw, 1.3125rem); line-height: 1.5; color: var(--grey); max-width: 32em; }
+
+    .screen { display: block; margin-top: var(--under); border: 1px solid var(--line); transition: border-color 140ms ease; }
+    .screen:hover { border-color: var(--line-2); }
+    .screen img { width: 100%; }
+
+    .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.25rem 2rem; padding-top: 1.5rem; padding-bottom: 2.5rem; border-top: 1px solid var(--line); color: var(--ghost); }
+    .foot nav { display: flex; gap: 2rem; }
+    .foot a, .foot span { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
+    .foot a { transition: color 140ms ease; }
+    .foot a:hover { color: var(--ink); }
+
+    @media (max-width: 700px) {
+        .btn { width: 100%; }
+        .row { flex-direction: column; align-items: stretch; gap: 0.5rem; }
+        .steps > div { grid-template-columns: 1fr; }
+        .says { font-size: 1.08em; }
+        .key { flex-direction: column; }
+        .rings { gap: 0.75rem; }
+        .rings figcaption { font-size: 0.9rem; white-space: nowrap; }
     }
-
-    .console-grid {
-        display: grid;
-        grid-template-columns: minmax(0, 46fr) minmax(0, 54fr);
-        max-width: var(--col-wide);
-        margin: 0 auto;
-    }
-
-    .console-statement {
-        padding: 4rem 3rem 3rem 2rem;
-        display: flex;
-        flex-direction: column;
-        align-items: flex-start;
-    }
-
-    .brand-row { display: flex; align-items: center; gap: 1rem; }
-    .brand-mark { height: 56px; width: auto; }
-    .brand-word {
-        font-family: var(--serif);
-        font-weight: 600;
-        font-size: 2.4rem;
-        letter-spacing: -0.02em;
-        color: var(--bone);
-    }
-
-    .console-tagline { font-size: 1.3rem; margin-top: 1.2rem; }
-
-    .console-lede {
-        color: var(--muted);
-        font-size: 1.02rem;
-        line-height: 1.7;
-        margin-top: 1.4rem;
-        max-width: 46ch;
-    }
-
-    .console-cta { margin-top: 2.2rem; }
-
-    .console-meta {
-        font-family: var(--mono);
-        font-size: 0.6rem;
-        letter-spacing: 0.18em;
-        text-transform: uppercase;
-        color: var(--dim);
-        margin-top: 2rem;
-    }
-
-    /* instrument */
-    .console-instrument {
-        border-left: 1px solid var(--hairline);
-        padding: 1.6rem 2rem 1.2rem;
-        display: flex;
-        flex-direction: column;
-        background-image:
-            linear-gradient(var(--hairline-soft) 1px, transparent 1px),
-            linear-gradient(90deg, var(--hairline-soft) 1px, transparent 1px);
-        background-size: 28px 28px;
-    }
-
-    .inst-head, .inst-foot {
-        display: flex;
-        justify-content: space-between;
-        gap: 1rem;
-        font-family: var(--mono);
-        font-size: 0.58rem;
-        letter-spacing: 0.18em;
-        text-transform: uppercase;
-        color: var(--dim);
-    }
-
-    .inst-head { padding-bottom: 1rem; border-bottom: 1px solid var(--hairline); }
-    .inst-foot { padding-top: 1rem; border-top: 1px solid var(--hairline); }
-    .inst-live { color: var(--gold); animation: pulse-live 2.4s ease-in-out infinite; }
-    .inst-verdict { color: var(--gold); flex-shrink: 0; }
-
-    .inst-svg { width: 100%; height: auto; margin: 1rem 0; }
-
-    .ann { font-family: var(--mono); font-size: 9px; letter-spacing: 0.18em; fill: var(--dim); }
-
-    .cgrp { cursor: pointer; outline: none; }
-    .c-box { fill: rgba(201, 169, 97, 0.1); stroke: var(--gold); stroke-width: 0.8; transition: fill 0.25s ease; }
-    .cgrp:hover .c-box, .cgrp:focus .c-box, .cgrp.lit .c-box { fill: rgba(201, 169, 97, 0.28); }
-    .c-id, .e-id { font-family: var(--mono); font-size: 8.5px; letter-spacing: 0.08em; fill: var(--muted); }
-
-    .e-box { fill: none; stroke: var(--hairline); stroke-width: 1; transition: stroke 0.25s ease, fill 0.25s ease; }
-    .egrp.lit .e-box { stroke: var(--gold); fill: rgba(201, 169, 97, 0.14); }
-    .egrp.lit .e-id { fill: var(--gold); }
-
-    .trace path { fill: none; stroke: var(--gold); stroke-width: 0.7; stroke-opacity: 0.5; stroke-dasharray: 3 4; transition: stroke-opacity 0.25s ease, stroke-width 0.25s ease; }
-    .inst-svg.focused .trace path { stroke-opacity: 0.1; }
-    .inst-svg.focused .trace path.lit { stroke-opacity: 0.95; stroke-width: 1.2; }
-    .inst-svg.focused .cgrp:not(.lit) .c-box { fill: rgba(201, 169, 97, 0.04); stroke: var(--hairline); }
-    .inst-svg.focused .cgrp:not(.lit) .c-id { fill: var(--dim); }
-    .inst-svg.focused .egrp:not(.lit) .e-id { fill: var(--dim); }
-
-    .rec-line { stroke: var(--hairline); stroke-width: 1; }
-    .rec-block { fill: rgba(201, 169, 97, 0.35); transition: fill 0.4s ease; }
-    .rec-block:nth-of-type(even) { fill: rgba(201, 169, 97, 0.16); }
-    .rec-block.rec-new { fill: var(--gold); }
-    .rec-hash { font-family: var(--mono); font-size: 8.5px; letter-spacing: 0.14em; fill: var(--dim); }
-
-    /* evidence bar */
-    .data-bar {
-        display: grid;
-        grid-template-columns: auto repeat(4, 1fr);
-        border-top: 1px solid var(--hairline);
-        max-width: var(--col-wide);
-        margin: 0 auto;
-    }
-
-    .datum { padding: 1.4rem 1.6rem; border-left: 1px solid var(--hairline); }
-    .datum:first-child { border-left: none; display: flex; align-items: center; }
-
-    .d-val {
-        display: block;
-        font-family: var(--mono);
-        font-size: 1.15rem;
-        font-weight: 700;
-        color: var(--bone);
-        font-variant-numeric: tabular-nums;
-    }
-    .d-val.gold { color: var(--gold); }
-
-    .d-cap {
-        display: block;
-        font-family: var(--mono);
-        font-size: 0.55rem;
-        letter-spacing: 0.14em;
-        text-transform: uppercase;
-        color: var(--dim);
-        margin-top: 0.4rem;
-        line-height: 1.5;
-    }
-
-    .d-cap-gold { color: var(--gold); font-size: 0.6rem; letter-spacing: 0.2em; margin-top: 0; }
-
-    /* doctrine */
-    .opening-prose { max-width: 62ch; }
-    .opening-route { display: block; margin-bottom: 1.6rem; }
-    .opening-lede {
-        font-family: var(--serif);
-        font-size: 1.45rem;
-        line-height: 1.5;
-        color: var(--deep-navy);
-        margin-bottom: 1.2rem;
-    }
-    .opening-prose p:not(.opening-lede) {
-        color: var(--text-medium);
-        line-height: 1.75;
-        margin-bottom: 1rem;
-    }
-    .opening-prose strong { color: var(--deep-navy); }
-    .mono-strong { font-family: var(--mono); font-size: 0.85em; letter-spacing: 0.08em; }
-
-    /* ledger */
-    .section-header { margin-bottom: 2.4rem; }
-    .section-header h2 { color: var(--bone); margin-top: 0.8rem; }
-    .ledger { border-top: 1px solid var(--hairline); }
-    .ledger-row {
-        display: grid;
-        grid-template-columns: 80px 1fr;
-        gap: 2rem;
-        padding: 1.8rem 0;
-        border-bottom: 1px solid var(--hairline);
-    }
-    .lg-num {
-        font-family: var(--serif);
-        font-style: italic;
-        font-size: 1.6rem;
-        color: var(--gold);
-    }
-    .lg-body h3 { color: var(--bone); margin-bottom: 0.5rem; }
-    .lg-body p { color: var(--muted); line-height: 1.65; max-width: 68ch; }
-
-    /* ── benchmark scorecard ── */
-    .bench-grid {
-        display: grid;
-        grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-        gap: 3.5rem;
-        align-items: start;
-    }
-
-    .bench-text p { color: var(--muted); line-height: 1.7; margin-bottom: 1.1rem; max-width: 48ch; }
-    .bench-text strong { color: var(--bone); }
-
-    .ffp {
-        display: flex;
-        align-items: baseline;
-        gap: 0.8rem;
-        flex-wrap: wrap;
-        border: 1px solid var(--hairline);
-        padding: 1rem 1.3rem;
-        margin-top: 1.6rem;
-        font-family: var(--mono);
-        font-size: 0.7rem;
-        letter-spacing: 0.16em;
-        text-transform: uppercase;
-        color: var(--bone);
-    }
-    .ffp-arrow { color: var(--gold); }
-    .ffp-note { color: var(--dim); font-size: 0.58rem; margin-left: auto; }
-
-    .scorecard { border: 1px solid var(--hairline); background: var(--ink-panel); }
-    .sc-head {
-        display: flex;
-        justify-content: space-between;
-        font-family: var(--mono);
-        font-size: 0.58rem;
-        letter-spacing: 0.2em;
-        text-transform: uppercase;
-        color: var(--dim);
-        padding: 0.9rem 1.4rem;
-        border-bottom: 1px solid var(--hairline);
-    }
-    .sc-live { color: var(--gold); animation: pulse-live 2.4s ease-in-out infinite; }
-
-    .sc-row {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) auto;
-        gap: 0.2rem 1.5rem;
-        padding: 0.85rem 1.4rem;
-        border-bottom: 1px solid var(--hairline-soft);
-        transition: background 0.25s ease;
-    }
-    .sc-row:hover { background: rgba(201, 169, 97, 0.05); }
-    .sc-metric { font-family: var(--serif); font-weight: 600; font-size: 1rem; color: var(--bone); }
-    .sc-status {
-        font-family: var(--mono);
-        font-size: 0.58rem;
-        letter-spacing: 0.16em;
-        text-transform: uppercase;
-        color: var(--gold-deep);
-        align-self: center;
-        text-align: right;
-    }
-    .sc-zero .sc-status { color: var(--gold); font-weight: 700; }
-    .sc-why { grid-column: 1 / -1; font-size: 0.82rem; color: var(--dim); line-height: 1.5; }
-    .sc-foot {
-        font-family: var(--mono);
-        font-size: 0.56rem;
-        letter-spacing: 0.16em;
-        text-transform: uppercase;
-        color: var(--dim);
-        padding: 0.9rem 1.4rem;
-    }
-
-    /* buyers */
-    .buyer-grid {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        border: 1px solid var(--hairline);
-    }
-    .buyer-cell { padding: 1.8rem 2rem; border-right: 1px solid var(--hairline); }
-    .buyer-cell:last-child { border-right: none; }
-    .b-role {
-        font-family: var(--mono);
-        font-size: 0.66rem;
-        letter-spacing: 0.2em;
-        text-transform: uppercase;
-        color: var(--gold);
-        display: block;
-        margin-bottom: 0.8rem;
-    }
-    .buyer-cell p { color: var(--muted); font-size: 0.92rem; line-height: 1.65; }
-    .order-line {
-        font-family: var(--mono);
-        font-size: 0.66rem;
-        letter-spacing: 0.16em;
-        text-transform: uppercase;
-        color: var(--dim);
-        margin-top: 1.4rem;
-    }
-    .order-line span { color: var(--gold); padding: 0 0.6em; }
-
-    /* cta */
-    .griffin-cta { background: var(--ink-panel); border-top: 1px solid var(--hairline); }
-    .griffin-cta h2 { color: var(--bone); margin-top: 1.4rem; max-width: 18ch; }
-
-    @media (max-width: 992px) {
-        .console-grid { grid-template-columns: 1fr; }
-        .console-instrument { border-left: none; border-top: 1px solid var(--hairline); }
-        .data-bar { grid-template-columns: 1fr 1fr; }
-        .bench-grid { grid-template-columns: 1fr; gap: 2rem; }
-        .buyer-grid { grid-template-columns: 1fr; }
-        .buyer-cell { border-right: none; border-bottom: 1px solid var(--hairline); }
-        .buyer-cell:last-child { border-bottom: none; }
-    }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
