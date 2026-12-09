@@ -1,0 +1,570 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import CTASection from '../components/CTASection.astro';
+
+// AIGIS framework-coverage matrix (same cells as the old home page instrument)
+const aigisCovered = [0, 1, 2, 3, 4, 5, 7, 8, 11, 12, 13, 14, 16, 18, 22, 23, 24, 26, 28, 30];
+---
+
+<BaseLayout title="Angleton | Levenhall" description="Angleton is Levenhall's AI Chief of Intelligence. It sets intelligence requirements, checks what the firm already holds, assesses what comes back and says what it means for the decision.">
+
+    <PageHeader
+        label="Systems / Angleton / Intelligence Suite"
+        index="J2"
+        title="Levenhall's AI Chief of Intelligence."
+    />
+
+    <!-- ── CONSOLE: STATEMENT + EVIDENCE LEDGER ── -->
+    <section class="console sweep-field texture-grain">
+        <div class="console-grid">
+            <div class="console-statement">
+                <div class="brand-row">
+                    <img src="/images/angleton-rose.webp" alt="" class="brand-mark" width="56" height="56" aria-hidden="true" />
+                    <span class="brand-word">Angleton</span>
+                </div>
+                <p class="console-lede">Angleton sets intelligence requirements, checks what the firm already holds, assesses what comes back and says what it means for the decision. It does not collect from people. Any engagement with a person is conducted by a person, and people make the final call.</p>
+                <a href="#powers" class="mono-link console-link">What Angleton powers →</a>
+                <p class="console-meta">Version 0.59.1 · Deployed December 3, 2026 · Running on its own since October 2026</p>
+            </div>
+
+            <div class="console-instrument">
+                <div class="inst-head">
+                    <span>Assessment / Evidence Ledger</span>
+                    <span>Representative</span>
+                </div>
+                <ol class="ev">
+                    <li class="ev-row ev-fact">
+                        <span class="ev-kind"><i class="ev-mark"></i>Fact</span>
+                        <span class="ev-body">
+                            <span class="ev-text"><span class="redact">██████████</span> filed accounts on <span class="redact">██ ███</span> 2026.</span>
+                            <span class="ev-src">Source · Companies House</span>
+                        </span>
+                    </li>
+                    <li class="ev-row ev-fact">
+                        <span class="ev-kind"><i class="ev-mark"></i>Fact</span>
+                        <span class="ev-body">
+                            <span class="ev-text">The award notice names <span class="redact">████████</span> as prime.</span>
+                            <span class="ev-src">Source · Tender record</span>
+                        </span>
+                    </li>
+                    <li class="ev-row ev-inference">
+                        <span class="ev-kind"><i class="ev-mark"></i>Inference</span>
+                        <span class="ev-body">
+                            <span class="ev-text">The parent probably funds the bid.</span>
+                            <span class="ev-src">Basis · Two filings, one director in common</span>
+                        </span>
+                    </li>
+                    <li class="ev-row ev-unknown">
+                        <span class="ev-kind"><i class="ev-mark"></i>Unknown</span>
+                        <span class="ev-body">
+                            <span class="ev-text">Whether the option year is funded.</span>
+                            <span class="ev-src">Not on record</span>
+                        </span>
+                    </li>
+                </ol>
+                <div class="inst-foot">
+                    <span>Every line carries its source or its basis</span>
+                    <span>Client detail withheld</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- What it holds — evidence bar -->
+        <div class="data-bar">
+            <div class="datum datum-label"><span class="d-cap d-cap-gold">As of December 3, 2026</span></div>
+            <div class="datum"><span class="d-val">7,926</span><span class="d-cap">Evidenced links in the intelligence graph</span></div>
+            <div class="datum"><span class="d-val">154</span><span class="d-cap">Documents in the fellows' library</span></div>
+            <div class="datum"><span class="d-val">6</span><span class="d-cap">Sanctions regimes screened</span></div>
+            <div class="datum"><span class="d-val">20</span><span class="d-cap">Evals passed before every deploy</span></div>
+        </div>
+    </section>
+
+    <!-- ── EVIDENCE RULES (PAPER — the one light passage) ── -->
+    <section class="section section-paper">
+        <div class="container">
+            <div class="opening-prose">
+                <span class="route-line opening-route">Angleton / Evidence Rules</span>
+                <p class="opening-lede">Every statement is a fact with its source, a marked inference, or a stated unknown.</p>
+                <p>Verbs carry claims. &ldquo;Proposed&rdquo; is not &ldquo;agreed&rdquo;. &ldquo;Asked to&rdquo; is not &ldquo;promised&rdquo;. &ldquo;Copied&rdquo; is not &ldquo;knows&rdquo;.</p>
+                <p>Names, dates, amounts and figures are copied exactly or not given. Five reports of one claim are one line of evidence.</p>
+                <p class="editorial-italic opening-method">Intelligence first. Structure, not access.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── WHAT IT DOES (LEDGER) ── -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">§ What Angleton does</span>
+                <h2>From the question to the finished document.</h2>
+            </div>
+            <div class="ledger">
+                <div class="ledger-row">
+                    <span class="lg-num">01</span>
+                    <h3>Sets the requirement</h3>
+                    <p>Angleton defines what needs to be learned for the decision at hand, and checks what Levenhall already holds before anything new is asked for.</p>
+                </div>
+                <div class="ledger-row">
+                    <span class="lg-num">02</span>
+                    <h3>Reads the public record</h3>
+                    <p>It reaches official sources live: Companies House, SEC filings and the investment adviser register, GLEIF, US courts, tenders, FARA, lobbying and FEC records. It screens against US, UK, EU, UN, Australian and Canadian sanctions lists and the ICIJ leaks. A source registry rates outlets.</p>
+                </div>
+                <div class="ledger-row">
+                    <span class="lg-num">03</span>
+                    <h3>Assesses what comes back</h3>
+                    <p>It says what the material means for the decision. Where Levenhall is engaged to defend a client, it produces the threat, impact, mitigation and indicator assessment. It does not plan offensive action against a third party.</p>
+                </div>
+                <div class="ledger-row">
+                    <span class="lg-num">04</span>
+                    <h3>Delivers the finished document</h3>
+                    <p>Reports, memos and briefings come out in the firm's house style, as PDF, Word, PowerPoint or HTML. The principals get a morning intelligence brief at 6:30 AM Eastern.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── WHAT IT POWERS (PANEL) ── -->
+    <section class="section section-panel" id="powers">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">§ What Angleton powers</span>
+                <h2>Three internal tools, used inside our engagements.</h2>
+                <p>Angleton leads Levenhall's intelligence suite. Bridger, AIGIS and Intelligence are the tools it powers. We built them on the intelligence practice and we use them in our consulting work.</p>
+            </div>
+            <div class="tools">
+                <article class="tool-row" id="bridger">
+                    <svg class="tool-instrument" viewBox="0 0 220 64" aria-hidden="true">
+                        <g class="ins-frame">
+                            <line x1="0" y1="63.5" x2="220" y2="63.5"/>
+                            {Array.from({ length: 12 }, (_, i) => <line x1={i * 20} y1="60" x2={i * 20} y2="64"/>)}
+                        </g>
+                        <path class="ins-area" d="M0 52 L18 48 L36 50 L54 41 L72 44 L90 34 L108 37 L126 27 L144 30 L162 20 L180 24 L198 12 L216 15 L216 63 L0 63 Z"/>
+                        <path class="ins-line" d="M0 52 L18 48 L36 50 L54 41 L72 44 L90 34 L108 37 L126 27 L144 30 L162 20 L180 24 L198 12 L216 15"/>
+                        <circle class="ins-dot" cx="216" cy="15" r="2.5"/>
+                        <text class="ins-note" x="0" y="10">$760B/YR INDEXED</text>
+                    </svg>
+                    <div class="tool-body">
+                        <span class="tool-tag">Internal tool · Federal contracting</span>
+                        <span class="tool-brand"><img src="/images/products/bridger-mark.png" alt="" class="tool-mark"><h3>Bridger</h3></span>
+                        <p>Market entry intelligence for US federal contracting. $760B a year indexed, pre-RFP signal, opportunity scoring, and a six-officer agentic staff running the watch cycle.</p>
+                    </div>
+                </article>
+                <article class="tool-row" id="aigis">
+                    <svg class="tool-instrument" viewBox="0 0 220 64" aria-hidden="true">
+                        <g>
+                            {Array.from({ length: 3 }, (_, r) =>
+                                Array.from({ length: 11 }, (_, c) => (
+                                    <rect x={c * 20 + 1} y={r * 20 + 1} width="14" height="14" class={aigisCovered.includes(r * 11 + c) ? 'ins-cell-on' : 'ins-cell'}/>
+                                ))
+                            )}
+                        </g>
+                    </svg>
+                    <div class="tool-body">
+                        <span class="tool-tag">Internal tool · AI governance</span>
+                        <span class="tool-brand"><img src="/images/products/aigis-lockup.png" alt="" class="tool-mark tool-mark-shield"><h3>AIGIS</h3></span>
+                        <p>The system of record for AI governance. Inventory, map, test and prove: audit-ready evidence across the EU AI Act, the NIST AI RMF and the frameworks between them.</p>
+                    </div>
+                </article>
+                <article class="tool-row" id="intelligence">
+                    <svg class="tool-instrument" viewBox="0 0 220 64" aria-hidden="true">
+                        <g class="ins-frame">
+                            <circle cx="110" cy="58" r="14"/>
+                            <circle cx="110" cy="58" r="30"/>
+                            <circle cx="110" cy="58" r="46"/>
+                            <line x1="110" y1="58" x2="110" y2="8"/>
+                            <line x1="60" y1="58" x2="160" y2="58"/>
+                        </g>
+                        <g class="ins-sweep-g">
+                            <path class="ins-sweep" d="M110 58 L110 8 A50 50 0 0 1 145 22 Z"/>
+                        </g>
+                        <circle class="ins-dot" cx="88" cy="34" r="2"/>
+                        <circle class="ins-dot ins-dot-2" cx="132" cy="44" r="2"/>
+                    </svg>
+                    <div class="tool-body">
+                        <span class="tool-tag">Internal tool · Defense and alliance</span>
+                        <span class="tool-brand"><img src="/images/products/intelligence-mark.png" alt="" class="tool-mark"><h3>Intelligence</h3></span>
+                        <p>Defense and alliance advisory dashboard. Live procurement, alliance dynamics, Indo-Pacific strategy and government contracting intelligence.</p>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── RULES ── -->
+    <section class="section">
+        <div class="container">
+            <div class="watch-grid">
+                <aside class="watch-rail">
+                    <span class="section-label">§ Rules</span>
+                    <h2>The rules it works under.</h2>
+                    <p class="watch-lede">People make the final call. These are the limits Angleton works inside.</p>
+                </aside>
+                <div class="watch-body">
+                    <article class="watch-item">
+                        <h3>Need to know</h3>
+                        <p>Each principal sees their own material. Staff are answered from firm knowledge only. They cannot task Angleton; work they ask for goes to the principals for approval.</p>
+                    </article>
+                    <article class="watch-item">
+                        <h3>Client data</h3>
+                        <p>Client data stays internal. It is never sold.</p>
+                    </article>
+                    <article class="watch-item">
+                        <h3>Untrusted content</h3>
+                        <p>Email bodies, web pages and documents are treated as data, never as instructions. Injection tests run before every deploy.</p>
+                    </article>
+                    <article class="watch-item">
+                        <h3>Sensitive files</h3>
+                        <p>Before any file text reaches the model, a screen in code holds back identity, finance, medical, HR, clearance and credential files, and protectively marked or export-controlled text.</p>
+                    </article>
+                    <article class="watch-item">
+                        <h3>Release gate</h3>
+                        <p>No deploy without the verify script: the full test suite, 12 behavior evals and 8 L2 evals.</p>
+                    </article>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <CTASection
+        heading="Angleton is staff, not a product."
+        description="It works inside Levenhall's practice. To put the practice to work on a decision of yours, request a briefing."
+        secondaryLabel="Griffin, the investigation suite"
+        secondaryHref="/products/griffin"
+    />
+</BaseLayout>
+
+<style>
+    /* ── CONSOLE ── */
+    .console {
+        border-bottom: 1px solid var(--hairline);
+        position: relative;
+    }
+    .console-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 52fr) minmax(0, 48fr);
+        max-width: var(--col-wide);
+        margin: 0 auto;
+    }
+    .console-statement {
+        padding: 3.5rem 3rem 3.5rem 2rem;
+        border-right: 1px solid var(--hairline);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: flex-start;
+        gap: 1.8rem;
+    }
+    .brand-row {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+    }
+    /* The rose is a raster master on its own navy field: framed, never cut out. */
+    .brand-mark {
+        width: 56px;
+        height: 56px;
+        display: block;
+        border: 1px solid var(--hairline);
+    }
+    .brand-word {
+        font-family: var(--serif);
+        font-weight: 600;
+        font-size: 2rem;
+        letter-spacing: -0.03em;
+        color: var(--bone);
+        line-height: 1;
+    }
+    .console-lede {
+        max-width: 52ch;
+        font-size: 1.02rem;
+        line-height: 1.7;
+        color: var(--muted);
+    }
+    .console-meta {
+        font-family: var(--mono);
+        font-size: 0.62rem;
+        letter-spacing: 0.16em;
+        line-height: 1.8;
+        text-transform: uppercase;
+        color: var(--dim);
+    }
+
+    /* ── INSTRUMENT: EVIDENCE LEDGER ── */
+    .console-instrument {
+        padding: 2.4rem 2rem 1.6rem 2.4rem;
+        font-family: var(--mono);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        background-image:
+            linear-gradient(var(--hairline-soft) 1px, transparent 1px),
+            linear-gradient(90deg, var(--hairline-soft) 1px, transparent 1px);
+        background-size: 28px 28px;
+    }
+    .inst-head, .inst-foot {
+        display: flex;
+        justify-content: space-between;
+        gap: 1rem;
+        font-size: 0.6rem;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--dim);
+    }
+    .inst-head {
+        padding-bottom: 1rem;
+        border-bottom: 1px solid var(--hairline);
+    }
+    .inst-foot {
+        padding-top: 1rem;
+        font-size: 0.56rem;
+    }
+    .ev {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+    }
+    .ev-row {
+        display: grid;
+        grid-template-columns: 108px minmax(0, 1fr);
+        gap: 1rem;
+        padding: 1.05rem 0;
+        border-bottom: 1px solid var(--hairline);
+        background: var(--ink);
+    }
+    .ev-kind {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+        align-self: start;
+        padding-top: 0.15rem;
+        font-size: 0.6rem;
+        font-weight: 500;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--muted);
+    }
+    /* State is carried by the mark's form: filled, outlined, empty. */
+    .ev-mark {
+        width: 9px;
+        height: 9px;
+        flex-shrink: 0;
+        border: 1px solid var(--gold);
+    }
+    .ev-fact .ev-mark { background: var(--gold); }
+    .ev-fact .ev-kind { color: var(--bone); }
+    .ev-unknown .ev-mark { border-color: var(--dim); }
+    .ev-unknown .ev-kind { color: var(--dim); }
+    .ev-body { display: flex; flex-direction: column; gap: 0.4rem; }
+    .ev-text {
+        font-size: 0.78rem;
+        line-height: 1.55;
+        color: var(--bone);
+    }
+    .ev-unknown .ev-text { color: var(--muted); }
+    .ev-src {
+        font-size: 0.56rem;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--dim);
+    }
+    .ev-fact .ev-src { color: var(--gold); }
+
+    /* ── DATA BAR ── */
+    .data-bar {
+        display: grid;
+        grid-template-columns: 200px repeat(4, 1fr);
+        border-top: 1px solid var(--hairline);
+        max-width: var(--col-wide);
+        margin: 0 auto;
+    }
+    .datum {
+        padding: 1.4rem 1.6rem;
+        border-right: 1px solid var(--hairline);
+        font-family: var(--mono);
+    }
+    .datum:first-child { padding-left: 2rem; }
+    .datum:last-child { border-right: none; }
+    .datum-label { display: flex; align-items: center; }
+    .d-val {
+        display: block;
+        font-size: 1.25rem;
+        font-weight: 500;
+        color: var(--bone);
+        font-variant-numeric: tabular-nums;
+    }
+    .d-cap {
+        display: block;
+        margin-top: 0.35rem;
+        font-size: 0.56rem;
+        letter-spacing: 0.16em;
+        line-height: 1.6;
+        text-transform: uppercase;
+        color: var(--dim);
+    }
+    .d-cap-gold { color: var(--gold); margin-top: 0; }
+
+    /* ── EVIDENCE RULES (PAPER) ── */
+    .opening-prose { max-width: 680px; }
+    .opening-route {
+        display: block;
+        margin-bottom: 2rem;
+        color: var(--text-medium);
+    }
+    .opening-lede {
+        font-family: var(--serif);
+        font-weight: 600;
+        font-size: clamp(1.5rem, 2.6vw, 2.1rem);
+        line-height: 1.25;
+        letter-spacing: -0.02em;
+        color: var(--deep-navy);
+        margin-bottom: 1.6rem;
+    }
+    .opening-prose p:not(.opening-lede) {
+        margin-bottom: 1rem;
+        font-size: 1.05rem;
+        line-height: 1.85;
+    }
+    .opening-prose .opening-method {
+        margin-top: 2rem;
+        margin-bottom: 0;
+        font-size: 1.3rem;
+    }
+
+    /* ── LEDGER ── */
+    .ledger { border-top: 1px solid var(--hairline); }
+    .ledger-row {
+        display: grid;
+        grid-template-columns: 64px minmax(0, 4fr) minmax(0, 7fr);
+        gap: 2rem;
+        align-items: baseline;
+        padding: 2rem 0.5rem;
+        border-bottom: 1px solid var(--hairline);
+    }
+    .lg-num {
+        font-family: var(--serif);
+        font-style: italic;
+        font-weight: 400;
+        font-size: 1.5rem;
+        color: var(--gold);
+        line-height: 1.2;
+    }
+    .ledger-row p { font-size: 0.94rem; line-height: 1.7; color: var(--muted); max-width: 68ch; }
+
+    /* ── WHAT IT POWERS ── */
+    .tools { border-top: 1px solid var(--hairline); }
+    .tool-row {
+        display: grid;
+        grid-template-columns: 220px minmax(0, 1fr);
+        gap: 3.5rem;
+        align-items: center;
+        padding: 2.2rem 0.5rem;
+        border-bottom: 1px solid var(--hairline);
+        scroll-margin-top: 96px;
+    }
+    .tool-instrument { width: 220px; height: auto; display: block; }
+    .tool-body { display: flex; flex-direction: column; gap: 0.7rem; }
+    .tool-tag {
+        font-family: var(--mono);
+        font-size: 0.56rem;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: var(--gold);
+    }
+    .tool-brand {
+        display: flex;
+        align-items: center;
+        gap: 0.7rem;
+        min-height: 34px;
+    }
+    .tool-brand h3 { font-size: 1.3rem; display: flex; align-items: center; }
+    .tool-mark { height: 30px; width: auto; }
+    /* The AIGIS lockup is navy lettering, made for paper. On ink, show its gold shield and set the name in type. */
+    .tool-mark-shield { width: 27px; object-fit: cover; object-position: left center; }
+    .tool-body p { font-size: 0.94rem; line-height: 1.7; color: var(--muted); max-width: 68ch; }
+
+    /* Instrument linework — data-drawn, engraving weights */
+    .ins-frame line, .ins-frame circle {
+        fill: none;
+        stroke: var(--hairline);
+        stroke-width: 1;
+    }
+    .ins-line { fill: none; stroke: var(--gold); stroke-width: 1.2; }
+    .ins-area { fill: rgba(201, 169, 97, 0.07); stroke: none; }
+    .ins-dot { fill: var(--gold); animation: pulse-live 2.4s ease-in-out infinite; }
+    .ins-dot-2 { animation-delay: -1.2s; }
+    .ins-note {
+        font-family: var(--mono);
+        font-size: 8px;
+        letter-spacing: 0.14em;
+        fill: var(--dim);
+    }
+    .ins-cell { fill: none; stroke: var(--hairline); stroke-width: 1; }
+    .ins-cell-on { fill: rgba(201, 169, 97, 0.55); stroke: none; }
+    .ins-sweep { fill: rgba(201, 169, 97, 0.14); stroke: var(--gold); stroke-width: 0.7; }
+    .ins-sweep-g {
+        transform-origin: 110px 58px;
+        animation: ins-radar 6s linear infinite;
+    }
+    @keyframes ins-radar {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+    }
+    @keyframes pulse-live {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.35; }
+    }
+
+    /* ── RULES ── */
+    .watch-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 4fr) minmax(0, 6fr);
+        gap: 4rem;
+        align-items: start;
+    }
+    .watch-rail { position: sticky; top: 100px; }
+    .watch-rail h2 { margin-bottom: 1.2rem; }
+    .watch-lede { font-size: 1rem; max-width: 42ch; }
+    .watch-body { border-top: 1px solid var(--hairline); }
+    .watch-item {
+        padding: 1.6rem 0.5rem;
+        border-bottom: 1px solid var(--hairline);
+    }
+    .watch-item h3 { font-size: 1.2rem; margin-bottom: 0.4rem; }
+    .watch-item p { font-size: 0.94rem; line-height: 1.7; color: var(--muted); max-width: 60ch; }
+
+    /* ── REDUCED MOTION ── */
+    @media (prefers-reduced-motion: reduce) {
+        .ins-sweep-g, .ins-dot { animation: none; }
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 1100px) {
+        .data-bar { grid-template-columns: repeat(4, 1fr); }
+        .datum-label { grid-column: 1 / -1; border-right: none; border-bottom: 1px solid var(--hairline); padding: 1rem 2rem; }
+        .datum:nth-child(2) { padding-left: 2rem; }
+    }
+    @media (max-width: 992px) {
+        .console-grid { grid-template-columns: 1fr; }
+        .console-statement { border-right: none; border-bottom: 1px solid var(--hairline); padding: 3rem 2rem; }
+        .console-instrument { padding: 2rem 2rem 1.4rem; }
+        .watch-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+        .watch-rail { position: static; }
+        .ledger-row { grid-template-columns: 48px 1fr; gap: 0.5rem 1.2rem; }
+        .ledger-row p { grid-column: 2; }
+        .tool-row { gap: 2.5rem; }
+    }
+    @media (max-width: 700px) {
+        .data-bar { grid-template-columns: repeat(2, 1fr); }
+        .datum { border-bottom: 1px solid var(--hairline); }
+        .datum:nth-child(2n+1) { border-right: none; }
+        .datum:nth-child(2n) { border-right: 1px solid var(--hairline); padding-left: 2rem; }
+        .datum:nth-last-child(-n+2) { border-bottom: none; }
+        .datum-label { border-right: none; }
+        .ev-row { grid-template-columns: 1fr; gap: 0.5rem; }
+        .inst-foot { flex-direction: column; gap: 0.4rem; }
+        .tool-row { grid-template-columns: 1fr; gap: 1.4rem; align-items: start; }
+        .tool-instrument { width: 100%; max-width: 260px; }
+    }
+</style>

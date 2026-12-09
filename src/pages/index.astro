@@ -97,10 +97,38 @@ const romans = ['I', 'II', 'III', 'IV', 'V'];
         <a href="/ventures" class="practice-cell">
             <span class="p-num">III.</span>
             <h3>Ventures &amp; Systems</h3>
-            <p>Services-for-equity in five allied companies a year. Bridger, AIGIS, Griffin, and Intelligence &mdash; proof the practice works.</p>
+            <p>Services-for-equity in five allied companies a year. Griffin, our flagship product, and Angleton, the intelligence suite behind the practice.</p>
             <span class="p-arrow">→</span>
         </a>
     </section>
+
+    <!-- ── FLAGSHIP: GRIFFIN ── -->
+    <a href="/products/griffin" class="flagship">
+        <div class="flagship-text">
+            <span class="sys-tag">Flagship product · The investigation suite</span>
+            <span class="flagship-brand"><img src="/images/products/griffin-mark.png" alt="" class="flagship-mark"><span class="flagship-word">Griffin</span></span>
+            <h2>AI that conducts investigative interviews.</h2>
+            <p>Every person in a case is asked, each account is tested against the documents and the others, and a named investigator signs the report.</p>
+            <span class="sys-link">Explore Griffin →</span>
+        </div>
+        <div class="flagship-instrument" aria-hidden="true">
+            <span class="route-line">Case File / Exhibit Chain</span>
+            <svg viewBox="0 0 440 150">
+                <rect class="ins-concl" x="2" y="26" width="116" height="30"/>
+                <rect class="ins-concl" x="2" y="92" width="116" height="30"/>
+                {Array.from({ length: 6 }, (_, i) => (
+                    <rect class="ins-cell" x={252 + (i % 3) * 64} y={26 + Math.floor(i / 3) * 66} width="46" height="30"/>
+                ))}
+                <path class="ins-trace" d="M118 41 C 180 41, 200 41, 252 41"/>
+                <path class="ins-trace" d="M118 41 C 186 41, 206 107, 252 107"/>
+                <path class="ins-trace" d="M118 107 C 180 107, 230 60, 316 56"/>
+                <path class="ins-trace" d="M118 107 C 192 107, 220 132, 380 122"/>
+                <text class="ins-note ins-note-lg" x="2" y="14">FINDINGS</text>
+                <text class="ins-note ins-note-lg" x="252" y="14">WHAT WAS SAID</text>
+                <text class="ins-note ins-note-lg" x="2" y="146">EVERY FINDING → ITS SOURCE</text>
+            </svg>
+        </div>
+    </a>
 
     <!-- ── ALLIED COVERAGE (PAPER) ── -->
     <section class="section section-paper allied-section">
@@ -170,79 +198,36 @@ const romans = ['I', 'II', 'III', 'IV', 'V'];
         <div class="container">
             <div class="section-header">
                 <span class="section-label">04 / Systems</span>
-                <h2>The proprietary layer.</h2>
-                <p>The technology built on the intelligence practice &mdash; and the investment arm that runs alongside it.</p>
+                <h2>The intelligence suite.</h2>
+                <p>Angleton leads it. Bridger, AIGIS and Intelligence are the internal tools it powers, used inside our consulting engagements. Levenhall Ventures runs alongside.</p>
             </div>
             <div class="systems-grid">
-                <a href="/products/bridger" class="system-cell">
+                <a href="/angleton" class="system-cell sys-lead">
                     <svg class="sys-instrument" viewBox="0 0 220 64" aria-hidden="true">
-                        <g class="ins-frame">
-                            <line x1="0" y1="63.5" x2="220" y2="63.5"/>
-                            {Array.from({ length: 12 }, (_, i) => <line x1={i * 20} y1="60" x2={i * 20} y2="64"/>)}
-                        </g>
-                        <path class="ins-area" d="M0 52 L18 48 L36 50 L54 41 L72 44 L90 34 L108 37 L126 27 L144 30 L162 20 L180 24 L198 12 L216 15 L216 63 L0 63 Z"/>
-                        <path class="ins-line" d="M0 52 L18 48 L36 50 L54 41 L72 44 L90 34 L108 37 L126 27 L144 30 L162 20 L180 24 L198 12 L216 15"/>
-                        <circle class="ins-dot" cx="216" cy="15" r="2.5"/>
-                        <text class="ins-note" x="0" y="10">$760B/YR INDEXED</text>
-                    </svg>
-                    <span class="sys-tag">Platform</span>
-                    <span class="sys-brand"><img src="/images/products/bridger-mark.png" alt="" class="sys-mark" loading="lazy"><h3>Bridger</h3></span>
-                    <p>Market entry intelligence for US federal contracting. $760B/yr indexed, pre-RFP signal, opportunity scoring, and a six-officer agentic staff running the watch cycle.</p>
-                    <span class="sys-link">Explore Bridger →</span>
-                </a>
-                <a href="/products/aigis" class="system-cell">
-                    <svg class="sys-instrument" viewBox="0 0 220 64" aria-hidden="true">
-                        <g class="ins-matrix">
-                            {Array.from({ length: 3 }, (_, r) =>
-                                Array.from({ length: 11 }, (_, c) => {
-                                    const covered = [0,1,2,3,4,5,7,8,11,12,13,14,16,18,22,23,24,26,28,30].includes(r * 11 + c);
-                                    return <rect x={c * 20 + 1} y={r * 20 + 1} width="14" height="14" class={covered ? 'ins-cell-on' : 'ins-cell'}/>;
-                                })
-                            )}
-                        </g>
-                    </svg>
-                    <span class="sys-tag">Platform</span>
-                    <span class="sys-brand"><img src="/images/products/aigis-lockup.png" alt="AIGIS" class="sys-mark sys-mark-wide" loading="lazy"></span>
-                    <p>The system of record for AI governance. Inventory, map, test, and prove &mdash; audit-ready evidence across the EU AI Act, NIST AI RMF, and every framework in between.</p>
-                    <span class="sys-link">Explore AIGIS →</span>
-                </a>
-                <a href="/products/intelligence" class="system-cell">
-                    <svg class="sys-instrument" viewBox="0 0 220 64" aria-hidden="true">
-                        <g class="ins-frame">
-                            <circle cx="110" cy="58" r="14"/>
-                            <circle cx="110" cy="58" r="30"/>
-                            <circle cx="110" cy="58" r="46"/>
-                            <line x1="110" y1="58" x2="110" y2="8"/>
-                            <line x1="60" y1="58" x2="160" y2="58"/>
-                        </g>
-                        <g class="ins-sweep-g">
-                            <path class="ins-sweep" d="M110 58 L110 8 A50 50 0 0 1 145 22 Z"/>
-                        </g>
-                        <circle class="ins-dot" cx="88" cy="34" r="2"/>
-                        <circle class="ins-dot ins-dot-2" cx="132" cy="44" r="2"/>
-                    </svg>
-                    <span class="sys-tag">Dashboard</span>
-                    <span class="sys-brand"><img src="/images/products/intelligence-mark.png" alt="" class="sys-mark" loading="lazy"><h3>Intelligence</h3></span>
-                    <p>Defense &amp; alliance advisory dashboard. Live procurement, alliance dynamics, Indo-Pacific strategy, and government contracting intel.</p>
-                    <span class="sys-link">Explore Intelligence →</span>
-                </a>
-                <a href="/products/griffin" class="system-cell">
-                    <svg class="sys-instrument" viewBox="0 0 220 64" aria-hidden="true">
-                        <rect class="ins-concl" x="2" y="10" width="56" height="14"/>
-                        <rect class="ins-concl" x="2" y="40" width="56" height="14"/>
-                        {Array.from({ length: 6 }, (_, i) => (
-                            <rect class="ins-cell" x={126 + (i % 3) * 32} y={10 + Math.floor(i / 3) * 30} width="22" height="16"/>
+                        {[0, 1, 2].map(r => (
+                            <g>
+                                <rect x="1" y={r * 22 + 4} width="9" height="9" class={r === 0 ? 'ins-ev-fact' : r === 1 ? 'ins-ev-inf' : 'ins-ev-unk'}/>
+                                <line class="ins-ev-line" x1="74" y1={r * 22 + 8.5} x2={[214, 176, 132][r]} y2={r * 22 + 8.5}/>
+                                <text class="ins-note" x="18" y={r * 22 + 11.5}>{['FACT', 'INFERENCE', 'UNKNOWN'][r]}</text>
+                            </g>
                         ))}
-                        <path class="ins-trace" d="M58 17 C 90 17, 100 18, 126 18"/>
-                        <path class="ins-trace" d="M58 17 C 92 17, 104 48, 126 48"/>
-                        <path class="ins-trace" d="M58 47 C 90 47, 104 20, 158 18"/>
-                        <path class="ins-trace" d="M58 47 C 96 47, 110 48, 190 48"/>
-                        <text class="ins-note" x="2" y="6">EVERY FINDING → ITS SOURCE</text>
                     </svg>
-                    <span class="sys-tag">Platform</span>
-                    <span class="sys-brand"><img src="/images/products/griffin-mark.png" alt="" class="sys-mark" loading="lazy"><h3>Griffin</h3></span>
-                    <p>AI that conducts investigative interviews. Every person in a case is asked, each account is tested against the documents and the others, and a named investigator signs the report.</p>
-                    <span class="sys-link">Explore Griffin →</span>
+                    <span class="sys-tag">Intelligence suite</span>
+                    <span class="sys-brand"><img src="/images/angleton-rose.webp" alt="" class="sys-mark sys-mark-rose" loading="lazy"><h3>Angleton</h3></span>
+                    <p>Levenhall&rsquo;s AI Chief of Intelligence. It sets intelligence requirements, checks what the firm already holds, assesses what comes back and says what it means for the decision.</p>
+                    <span class="sys-link">Meet Angleton →</span>
+                </a>
+                <a href="/angleton#bridger" class="system-cell sys-tool">
+                    <span class="sys-brand"><img src="/images/products/bridger-mark.png" alt="" class="sys-mark" loading="lazy"><h3>Bridger</h3><span class="sys-tag">Internal tool</span></span>
+                    <p>Market entry intelligence for US federal contracting. $760B a year indexed, pre-RFP signal and opportunity scoring.</p>
+                </a>
+                <a href="/angleton#aigis" class="system-cell sys-tool">
+                    <span class="sys-brand"><img src="/images/products/aigis-lockup.png" alt="" class="sys-mark sys-mark-shield" loading="lazy"><h3>AIGIS</h3><span class="sys-tag">Internal tool</span></span>
+                    <p>The system of record for AI governance, across the EU AI Act, the NIST AI RMF and the frameworks between them.</p>
+                </a>
+                <a href="/angleton#intelligence" class="system-cell sys-tool">
+                    <span class="sys-brand"><img src="/images/products/intelligence-mark.png" alt="" class="sys-mark" loading="lazy"><h3>Intelligence</h3><span class="sys-tag">Internal tool</span></span>
+                    <p>Defense and alliance advisory dashboard. Live procurement, alliance dynamics and Indo-Pacific strategy.</p>
                 </a>
                 <a href="/ventures" class="system-cell sys-wide">
                     <div class="sys-wide-text">
@@ -704,16 +689,59 @@ const romans = ['I', 'II', 'III', 'IV', 'V'];
     }
     .service-row:hover .sr-arrow { color: var(--gold); transform: translateX(4px); }
 
+    /* ── FLAGSHIP: GRIFFIN ── */
+    .flagship {
+        display: grid;
+        grid-template-columns: minmax(0, 58fr) minmax(0, 42fr);
+        border-bottom: 1px solid var(--hairline);
+        background: var(--ink-panel);
+        text-decoration: none;
+        transition: background var(--t-short);
+    }
+    .flagship:hover { background: #101b30; }
+    .flagship-text {
+        padding: 3.4rem 3rem 3.6rem calc(var(--rail-w) + 3rem);
+        border-right: 1px solid var(--hairline);
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+    }
+    .flagship-brand { display: flex; align-items: center; gap: 0.8rem; margin-top: 0.4rem; }
+    .flagship-mark { height: 40px; width: auto; }
+    .flagship-word {
+        font-family: var(--serif);
+        font-weight: 600;
+        font-size: 1.7rem;
+        letter-spacing: -0.03em;
+        color: var(--bone);
+        line-height: 1;
+    }
+    .flagship h2 { max-width: 18ch; }
+    .flagship p { font-size: 1rem; line-height: 1.7; color: var(--muted); max-width: 52ch; }
+    .flagship:hover .sys-link { color: var(--gold); }
+    .flagship-instrument {
+        padding: 2.4rem 2.6rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 1.6rem;
+    }
+    .flagship-instrument svg { width: 100%; height: auto; display: block; }
+    .flagship-instrument .ins-concl,
+    .flagship-instrument .ins-cell,
+    .flagship-instrument .ins-trace { vector-effect: non-scaling-stroke; }
+    .ins-note-lg { font-size: 9px; }
+
     /* ── SYSTEMS (PANEL) ── */
     .systems-grid {
         display: grid;
-        grid-template-columns: repeat(4, 1fr);
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
         border: 1px solid var(--hairline);
     }
 
     .system-cell {
         padding: 2.2rem 2rem 2.4rem;
-        border-right: 1px solid var(--hairline);
+        border-bottom: 1px solid var(--hairline);
         text-decoration: none;
         display: flex;
         flex-direction: column;
@@ -721,8 +749,23 @@ const romans = ['I', 'II', 'III', 'IV', 'V'];
         background: var(--ink);
         transition: background var(--t-short);
     }
-    .system-cell:last-child { border-right: none; }
+    .system-cell:last-child { border-bottom: none; }
     .system-cell:hover { background: var(--ink-panel); }
+
+    /* Angleton leads; the three tools it powers stack beside it */
+    .sys-lead {
+        grid-row: span 3;
+        border-right: 1px solid var(--hairline);
+    }
+    .sys-lead .sys-instrument { max-width: 220px; margin-bottom: 1.4rem; }
+    .sys-tool { padding: 1.5rem 2rem 1.6rem; gap: 0.5rem; }
+    .sys-tool .sys-tag { margin-left: auto; color: var(--dim); }
+    .sys-mark-rose { height: 34px; border: 1px solid var(--hairline); }
+
+    .ins-ev-fact { fill: var(--gold); stroke: var(--gold); stroke-width: 1; }
+    .ins-ev-inf { fill: none; stroke: var(--gold); stroke-width: 1; }
+    .ins-ev-unk { fill: none; stroke: var(--dim); stroke-width: 1; }
+    .ins-ev-line { stroke: var(--hairline); stroke-width: 1; }
 
     .sys-tag {
         font-family: var(--mono);
@@ -778,7 +821,7 @@ const romans = ['I', 'II', 'III', 'IV', 'V'];
     .ins-concl { fill: rgba(201, 169, 97, 0.1); stroke: var(--gold); stroke-width: 0.8; }
     .ins-trace { fill: none; stroke: var(--gold); stroke-width: 0.7; stroke-opacity: 0.55; stroke-dasharray: 3 4; }
 
-    /* Ventures — full-width band beneath the four platforms */
+    /* Ventures — full-width band beneath the suite */
     .sys-wide {
         grid-column: 1 / -1;
         display: grid;
@@ -800,7 +843,8 @@ const romans = ['I', 'II', 'III', 'IV', 'V'];
         min-height: 34px;
     }
     .sys-mark { height: 30px; width: auto; }
-    .sys-mark-wide { height: 22px; }
+    /* The AIGIS lockup is navy lettering, made for paper. On ink, show its gold shield and set the name in type. */
+    .sys-mark-shield { width: 27px; object-fit: cover; object-position: left center; }
 
     .system-cell h3 { font-size: 1.3rem; }
     .system-cell p { font-size: 0.87rem; line-height: 1.62; color: var(--muted); flex: 1; }
@@ -827,9 +871,6 @@ const romans = ['I', 'II', 'III', 'IV', 'V'];
     @media (max-width: 1100px) {
         .service-row { grid-template-columns: 44px 1fr 150px 32px; }
         .sr-label { display: none; }
-        .systems-grid { grid-template-columns: repeat(2, 1fr); }
-        .system-cell:nth-child(2) { border-right: none; }
-        .system-cell:nth-child(-n+2) { border-bottom: 1px solid var(--hairline); }
     }
 
     @media (max-width: 992px) {
@@ -844,6 +885,9 @@ const romans = ['I', 'II', 'III', 'IV', 'V'];
         .practice-cell { border-right: none; border-bottom: 1px solid var(--hairline); }
         .practice-cell:first-child { padding-left: 2.6rem; }
         .practice-cell:last-child { border-bottom: none; }
+        .flagship { grid-template-columns: 1fr; }
+        .flagship-text { border-right: none; border-bottom: 1px solid var(--hairline); padding: 3rem 2.6rem; }
+        .flagship-instrument { padding: 2rem 2.6rem 2.4rem; }
         .allied-grid { grid-template-columns: 1fr; gap: 3rem; }
         .team-grid { grid-template-columns: repeat(2, 1fr); }
     }
@@ -852,8 +896,11 @@ const romans = ['I', 'II', 'III', 'IV', 'V'];
         .service-row { grid-template-columns: 44px 1fr 32px; }
         .sr-metric { display: none; }
         .systems-grid { grid-template-columns: 1fr; }
-        .system-cell { border-right: none; border-bottom: 1px solid var(--hairline); }
-        .system-cell:last-child { border-bottom: none; }
+        .sys-lead { grid-row: auto; border-right: none; }
+        .flagship-text { padding: 2.6rem 2rem; border-bottom: none; }
+        .flagship-instrument { display: none; }
+        .sys-wide { grid-template-columns: 1fr; gap: 1.6rem; }
+        .sys-wide .sys-instrument { max-width: 220px; }
         .team-grid { grid-template-columns: 1fr; max-width: 420px; }
         .hero-instrument { padding: 2rem 1.4rem 3.4rem; }
         .feed-foot { left: 1.4rem; right: 1.4rem; }
