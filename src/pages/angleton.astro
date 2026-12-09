@@ -9,6 +9,81 @@ const aigisCovered = [0, 1, 2, 3, 4, 5, 7, 8, 11, 12, 13, 14, 16, 18, 22, 23, 24
 
 <BaseLayout title="Angleton | Levenhall" description="Angleton is Levenhall's AI Chief of Intelligence. It sets intelligence requirements, checks what the firm already holds, assesses what comes back and says what it means for the decision.">
 
+    <!-- ── INTRO: the name resolves from a redaction, then the sheet sweeps away ── -->
+    <div class="intro" id="intro" aria-hidden="true">
+        <div class="intro-sheet">
+            <div class="intro-still texture-grain">
+                <div class="intro-block">
+                    <span class="route-line intro-route">Levenhall / J2 / Intelligence <span class="live">●</span></span>
+                    <div class="intro-name-row">
+                        <img src="/images/angleton-rose.webp" alt="" class="intro-rose" width="88" height="88" />
+                        <span class="intro-name"><span class="intro-name-text">Angleton</span><span class="intro-bar"></span></span>
+                    </div>
+                    <div class="intro-states">
+                        <span class="intro-st st-unknown"><i></i>Unknown</span>
+                        <span class="intro-st st-inference"><i></i>Inference</span>
+                        <span class="intro-st st-fact"><i><b></b></i>Fact</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script is:inline>
+    // Intro (transform, opacity and blur only). Unknown, inference, fact light in
+    // turn as the redaction lifts. Any click, key, scroll or touch ends it at once.
+    (function () {
+        var root = document.documentElement, intro = document.getElementById('intro');
+        var nav = performance.getEntriesByType ? performance.getEntriesByType('navigation')[0] : null;
+        if (!intro.animate || matchMedia('(prefers-reduced-motion: reduce)').matches || (nav && nav.type === 'back_forward') || scrollY > 0) return;
+        root.classList.add('intro-on');
+
+        function q(c) { return intro.querySelector(c); }
+        var sheet = q('.intro-sheet'), still = q('.intro-still'), route = q('.intro-route'), rose = q('.intro-rose'),
+            text = q('.intro-name-text'), bar = q('.intro-bar'), states = q('.intro-states'),
+            unk = q('.st-unknown'), inf = q('.st-inference'), fact = q('.st-fact'), fill = q('.st-fact b');
+        var OUT = 'cubic-bezier(0.23, 1, 0.32, 1)', INOUT = 'cubic-bezier(0.77, 0, 0.175, 1)';
+        var anims = [], over = false, timer;
+        var SKIP = ['pointerdown', 'keydown', 'wheel', 'touchstart'];
+        function play(el, frames, opts) { opts.fill = opts.fill || 'both'; var a = el.animate(frames, opts); anims.push(a); return a; }
+        // a state lights at `on` and, if another follows it, dims again at `off`
+        function light(el, on, off) {
+            play(el, [{ opacity: 0.32 }, { opacity: 1 }], { duration: 180, delay: on, easing: 'ease' });
+            if (off) play(el, [{ opacity: 1 }, { opacity: 0.32 }], { duration: 180, delay: off, easing: 'ease', fill: 'forwards' });
+        }
+
+        function finish() {
+            if (over) return; over = true;
+            clearTimeout(timer);
+            SKIP.forEach(function (e) { removeEventListener(e, finish, true); });
+            root.classList.remove('intro-on');
+            intro.remove();
+            anims.forEach(function (a) { a.cancel(); });
+        }
+        SKIP.forEach(function (e) { addEventListener(e, finish, { capture: true, passive: true }); });
+
+        function start() {
+            if (over) return;
+            play(route, [{ opacity: 0 }, { opacity: 1 }], { duration: 300, easing: 'ease' });
+            play(rose, [{ opacity: 0, transform: 'scale(.96)', filter: 'blur(10px)' }, { opacity: 1, transform: 'scale(1)', filter: 'blur(0px)' }], { duration: 600, delay: 80, easing: OUT });
+            play(states, [{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: 200, easing: 'ease' });
+            // the redaction bar lays down, then lifts off the name
+            play(bar, [{ transform: 'scaleX(0)', transformOrigin: '0 50%' }, { transform: 'scaleX(1)', transformOrigin: '0 50%' }], { duration: 380, delay: 200, easing: OUT });
+            play(text, [{ opacity: 0 }, { opacity: 1 }], { duration: 1, delay: 640 });
+            play(bar, [{ transform: 'scaleX(1)', transformOrigin: '100% 50%' }, { transform: 'scaleX(0)', transformOrigin: '100% 50%' }], { duration: 620, delay: 650, easing: INOUT, fill: 'forwards' });
+            light(unk, 200, 650);
+            light(inf, 650, 1270);
+            light(fact, 1270);
+            play(fill, [{ opacity: 0 }, { opacity: 1 }], { duration: 200, delay: 1270, easing: 'ease' });
+            // the sheet leaves to the right; what is on it holds still while it is cut away
+            play(sheet, [{ transform: 'translateX(0)' }, { transform: 'translateX(100%)' }], { duration: 760, delay: 1600, easing: INOUT });
+            play(still, [{ transform: 'translateX(0)' }, { transform: 'translateX(-100%)' }], { duration: 760, delay: 1600, easing: INOUT });
+            timer = setTimeout(finish, 2380);
+        }
+        var ready = document.fonts && document.fonts.load ? document.fonts.load('600 80px Fraunces').catch(function () {}) : Promise.resolve();
+        Promise.race([ready, new Promise(function (r) { setTimeout(r, 700); })]).then(start);
+    })();
+    </script>
+
     <PageHeader
         label="Systems / Angleton / Intelligence Suite"
         index="J2"
@@ -231,11 +306,98 @@ const aigisCovered = [0, 1, 2, 3, 4, 5, 7, 8, 11, 12, 13, 14, 16, 18, 22, 23, 24
         heading="Angleton is staff, not a product."
         description="It works inside Levenhall's practice. To put the practice to work on a decision of yours, request a briefing."
         secondaryLabel="Griffin, the investigation suite"
-        secondaryHref="/products/griffin"
+        secondaryHref="/griffin"
     />
 </BaseLayout>
 
 <style>
+    /* ── INTRO ── shown only when the script turns it on: never with reduced
+       motion, never on back or forward */
+    .intro { display: none; }
+    :global(html.intro-on) .intro {
+        display: block;
+        position: fixed;
+        inset: 0;
+        z-index: 2000;
+        overflow: hidden;
+        /* if the script stops part-way, the page still appears */
+        animation: intro-gone 1ms 6s forwards;
+    }
+    @keyframes intro-gone { to { visibility: hidden; } }
+    .intro-sheet {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+        border-left: 1px solid var(--gold);
+        margin-left: -1px;
+        will-change: transform;
+    }
+    .intro-still {
+        position: absolute;
+        inset: 0;
+        background: var(--ink);
+        will-change: transform;
+    }
+    /* ranged left on the page's own column, like everything else on the site */
+    .intro-block {
+        position: absolute;
+        top: 46%;
+        left: max(2rem, calc((100vw - var(--col-wide)) / 2 + 2rem));
+        right: 2rem;
+        transform: translateY(-50%);
+        display: flex;
+        flex-direction: column;
+        gap: 2rem;
+    }
+    .intro-route { opacity: 0; }
+    .intro-name-row { display: flex; align-items: center; gap: 1.6rem; }
+    .intro-rose {
+        width: 88px;
+        height: 88px;
+        flex-shrink: 0;
+        border: 1px solid var(--hairline);
+        opacity: 0;
+    }
+    .intro-name {
+        position: relative;
+        display: inline-block;
+        font-family: var(--serif);
+        font-weight: 600;
+        font-size: clamp(3rem, 6vw, 5.2rem);
+        letter-spacing: -0.03em;
+        line-height: 1.05;
+        color: var(--bone);
+    }
+    .intro-name-text { opacity: 0; }
+    .intro-bar {
+        position: absolute;
+        inset: -0.04em -0.08em -0.16em;
+        background: var(--hairline);
+        transform: scaleX(0);
+    }
+    .intro-states {
+        display: flex;
+        gap: 2.2rem;
+        opacity: 0;
+        font-family: var(--mono);
+        font-size: 0.62rem;
+        font-weight: 500;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--bone);
+    }
+    .intro-st { display: flex; align-items: center; gap: 0.6rem; opacity: 0.32; }
+    .intro-st i { width: 9px; height: 9px; border: 1px solid var(--gold); display: block; }
+    .st-unknown i { border-color: var(--muted); }
+    .intro-st b { display: block; width: 100%; height: 100%; background: var(--gold); opacity: 0; }
+    @media (max-width: 700px) {
+        .intro-block { gap: 1.5rem; }
+        .intro-name-row { gap: 1rem; }
+        .intro-rose { width: 56px; height: 56px; }
+        .intro-name { font-size: 2.7rem; }
+        .intro-states { gap: 1.1rem; font-size: 0.56rem; letter-spacing: 0.14em; }
+    }
+
     /* ── CONSOLE ── */
     .console {
         border-bottom: 1px solid var(--hairline);

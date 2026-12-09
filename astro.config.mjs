@@ -8,6 +8,7 @@ export default defineConfig({
   integrations: [sitemap()],
   // Bridger, AIGIS and Intelligence are internal tools shown on the Angleton page.
   redirects: {
+    '/products/griffin': '/griffin',
     '/products/bridger': '/angleton#bridger',
     '/products/aigis': '/angleton#aigis',
     '/products/intelligence': '/angleton#intelligence',
