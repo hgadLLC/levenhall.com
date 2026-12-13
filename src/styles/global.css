@@ -426,6 +426,9 @@ p {
 }
 /* one sentence, one line: each sentence is its own block and is written short enough to fit */
 .ln { display: block; }
+/* the same rule for display type: a fitted headline is one line, sized to the width it has
+   (see Fit.astro, which turns this on) */
+html.fit [data-fit] { white-space: nowrap !important; max-width: none !important; transition: none !important; }
 .slide-lede { margin-top: 1.5rem; font-size: 1.2rem; line-height: 1.5; color: var(--bone); }
 .slide-note { margin-top: 0.75rem; font-size: 1.05rem; line-height: 1.5; color: var(--silver); }
 .slide-acts { margin-top: 2.5rem; display: flex; align-items: center; flex-wrap: wrap; gap: 1rem 2rem; }
@@ -471,6 +474,9 @@ p {
     .slide-strip.five > *:first-child { padding-left: 0; }
     .slide-strip.five h3 { font-size: 1.08rem; white-space: nowrap; }
 }
+@media (min-width: 901px) and (max-width: 1180px) {
+    .slide-strip.five h3 { font-size: 0.92rem; }
+}
 a.v { border-bottom: 1px solid var(--hairline); transition: border-color var(--t-short); }
 .slide-strip a.cell { transition: background var(--t-short); }
 @media (hover: hover) and (pointer: fine) {
@@ -506,7 +512,11 @@ a.v { border-bottom: 1px solid var(--hairline); transition: border-color var(--t
     .slide.second .slide-main { padding-top: calc(var(--band) - 2.5rem); }
     .slide-say { max-width: 34rem; }
     .slide-say .route-line { margin-bottom: 1rem; }
-    .slide-say h1, .slide-say h2 { font-size: clamp(2.5rem, 10.5vw, 3.4rem); line-height: 1; }
+    .slide-say h1, .slide-say h2 { font-size: clamp(2rem, 9vw, 2.4rem); line-height: 1.05; }
+    /* small display type keeps the display cut of the face, on every browser */
+    html.fit [data-fit] { font-variation-settings: 'SOFT' 0, 'WONK' 0, 'opsz' 144; }
+    /* the display cut is narrow: at this size it needs its letters let out */
+    html.fit .slide-say h1[data-fit], html.fit .slide-say h2[data-fit] { letter-spacing: -0.012em; }
     .slide-lede { margin-top: 1.25rem; font-size: 1.08rem; }
     .slide-note { font-size: 1rem; }
     .slide-acts { margin-top: 1.75rem; gap: 0.5rem 2rem; }

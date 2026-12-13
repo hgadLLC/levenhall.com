@@ -14,7 +14,7 @@ const opener = (name: string) => { const f = name.split(/[\s.]/)[0]; return `ope
 <BaseLayout title="Team | Levenhall" description="Levenhall's leadership: former intelligence, military, diplomatic and government professionals.">
 
     <PhotoSlide photo="team">
-        <h1>The team.</h1>
+        <h1 data-fit=".slide-inner">The team.</h1>
         <p class="slide-lede"><Lines text="From intelligence, defense and diplomacy. We know these markets from inside." /></p>
         <div class="slide-acts">
             <a href="https://calendly.com/hgad-levenhall/30min" class="btn btn-primary" target="_blank" rel="noopener noreferrer">Request a Briefing</a>
@@ -26,7 +26,7 @@ const opener = (name: string) => { const f = name.split(/[\s.]/)[0]; return `ope
                         <img src={m.photo} alt="" width="96" height="96" loading="eager" decoding="async">
                         <span class="person-text">
                             <span class="t">{m.name}</span>
-                            <span class="k">{m.title}</span>
+                            <span class="role">{m.short}</span>
                             <span class="person-more">Read bio</span>
                         </span>
                     </button>
@@ -54,7 +54,8 @@ const opener = (name: string) => { const f = name.split(/[\s.]/)[0]; return `ope
     .person img { width: 96px; height: 96px; flex: none; object-fit: cover; object-position: 50% 20%; filter: grayscale(1) contrast(1.05); border: 1px solid var(--hairline); display: block; }
     .person-text { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; min-height: 96px; }
     .person .t { display: block; }
-    .person .k { margin: 0.5rem 0 0; line-height: 1.6; }
+    .person .t, .person .role { white-space: nowrap; }
+    .person .role { display: block; margin-top: 0.4rem; font-size: 0.84rem; line-height: 1.4; color: var(--silver); }
     .person .t { margin-top: 0.15rem; }
     .person-more { display: inline-block; margin-top: auto; padding-top: 0.75rem; font-family: var(--mono); font-size: 0.6rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); }
     .person:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; }
@@ -68,7 +69,15 @@ const opener = (name: string) => { const f = name.split(/[\s.]/)[0]; return `ope
         .person-text { min-height: 72px; }
         .person-more { padding-top: 0.5rem; }
     }
+    /* narrow desks: a smaller portrait leaves the name and title their line */
+    @media (min-width: 901px) and (max-width: 1180px) {
+        .person { gap: 1rem; }
+        .person img { width: 60px; height: 60px; }
+        .person-text { min-height: 60px; }
+        .person .role { font-size: 0.8rem; }
+    }
     @media (max-width: 900px) {
+        .person .role { font-size: 0.9rem; }
         .person, .people > li + li .person { padding: 1rem 0; }
         .person img { width: 72px; height: 72px; }
         .person-more { font-size: 0.7rem; letter-spacing: 0.16em; }

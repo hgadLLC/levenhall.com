@@ -1,6 +1,8 @@
 export interface TeamMember {
     name: string;
     title: string;
+    /** the title as the team strip shows it: short enough for one line */
+    short: string;
     photo: string;
     linkedin: string;
     email: string;
@@ -13,6 +15,7 @@ export const team: TeamMember[] = [
     {
         name: 'Adam J.P. Leslie',
         title: 'Chairman & CEO',
+        short: 'Chairman & CEO',
         photo: '/images/team/adam-leslie.jpg',
         linkedin: 'https://www.linkedin.com/in/adamjpleslie/',
         email: 'adam@levenhall.com',
@@ -23,6 +26,7 @@ export const team: TeamMember[] = [
     {
         name: 'Hassan Gad',
         title: 'Director of Business Transformation',
+        short: 'Director, Business Transformation',
         photo: '/images/team/hassan-gad.jpg',
         linkedin: 'https://www.linkedin.com/in/hassangad/',
         email: 'hgad@levenhall.com',
@@ -33,6 +37,7 @@ export const team: TeamMember[] = [
     {
         name: 'Nishank Motwani, PhD',
         title: 'Vice President of Technology, Industry, and Strategy',
+        short: 'VP, Technology, Industry & Strategy',
         photo: '/images/team/nishank-motwani.jpg',
         linkedin: 'https://www.linkedin.com/in/nishankmotwani/',
         email: 'nmotwani@levenhall.com',

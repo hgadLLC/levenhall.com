@@ -11,7 +11,7 @@ import Lines from '../components/Lines.astro';
          the button below, and no other line. -->
     <PhotoSlide photo="home">
         <img src="/images/five-eyes-star.png" alt="Levenhall: five allied nations" class="emblem">
-        <h1>We know how Washington buys.</h1>
+        <h1 data-fit=".slide-inner">We know how Washington buys.</h1>
         <div class="slide-acts">
             <a href="https://calendly.com/hgad-levenhall/30min" class="btn btn-primary" target="_blank" rel="noopener noreferrer">Request a Briefing</a>
         </div>
@@ -27,7 +27,7 @@ import Lines from '../components/Lines.astro';
         <div class="flagship-text">
             <span class="flag-tag">Flagship product</span>
             <span class="flagship-brand"><img src="/images/products/griffin-mark.png" alt="" class="flagship-mark"><span class="flagship-word">Griffin</span></span>
-            <h2>AI that conducts investigative interviews.</h2>
+            <h2 data-fit=".flagship-text">AI that conducts investigative interviews.</h2>
             <p><Lines text="A case goes in. A report comes back. Your investigator signs it." /></p>
             <span class="flag-link">See Griffin →</span>
         </div>
@@ -43,6 +43,15 @@ import Lines from '../components/Lines.astro';
 
 <style>
     .emblem { display: block; width: 64px; height: auto; margin-bottom: 1.5rem; }
+    /* the slogan runs the full width on one line, so the film is darkened across its band */
+    @media (min-width: 901px) {
+        :global(.slide:first-of-type .slide-photo)::after {
+            background:
+                linear-gradient(90deg, rgba(10, 18, 32, 0.9) 0%, rgba(10, 18, 32, 0.74) 28%, rgba(10, 18, 32, 0.22) 56%, rgba(10, 18, 32, 0) 78%),
+                linear-gradient(180deg, rgba(10, 18, 32, 0.75) 0%, rgba(10, 18, 32, 0) 22%),
+                linear-gradient(0deg, rgba(10, 18, 32, 0.86) 0%, rgba(10, 18, 32, 0.55) 30%, rgba(10, 18, 32, 0) 52%);
+        }
+    }
     @media (max-height: 780px) {
         .emblem { width: 40px; margin-bottom: 1rem; }
     }
@@ -51,7 +60,7 @@ import Lines from '../components/Lines.astro';
        running off the right edge so its text can be read */
     .flagship {
         display: grid;
-        grid-template-columns: minmax(0, 36fr) minmax(0, 64fr);
+        grid-template-columns: minmax(0, 44fr) minmax(0, 56fr);
         align-items: center;
         min-height: calc(100vh - 72px);
         min-height: calc(100svh - 72px);
@@ -63,6 +72,7 @@ import Lines from '../components/Lines.astro';
         overflow: hidden;
     }
     .flagship-text {
+        min-width: 0;
         padding: 3rem 2rem 3rem 0;
         display: flex;
         flex-direction: column;
@@ -77,18 +87,18 @@ import Lines from '../components/Lines.astro';
     }
     .flag-tag { color: var(--gold); }
     .flag-link { margin-top: 1rem; color: var(--silver); transition: color var(--t-short); }
-    .flagship-brand { display: flex; align-items: center; gap: 0.8rem; margin-top: 0.4rem; }
-    .flagship-mark { height: 44px; width: auto; }
+    .flagship-brand { display: flex; align-items: center; gap: 1.1rem; margin-top: 0.6rem; }
+    .flagship-mark { height: 72px; width: auto; }
     .flagship-word {
         font-family: var(--serif);
         font-weight: 600;
-        font-size: 1.9rem;
+        font-size: clamp(3rem, 5vw, 4.4rem);
         letter-spacing: -0.03em;
         color: var(--bone);
         line-height: 1;
     }
-    .flagship h2 { max-width: 14ch; font-size: clamp(2.6rem, 4.2vw, 4rem); line-height: 1.02; letter-spacing: -0.03em; }
-    .flagship p { font-size: 1.2rem; line-height: 1.55; color: var(--bone); }
+    .flagship h2 { margin-top: 0.5rem; font-size: 1.75rem; line-height: 1.15; letter-spacing: -0.01em; }
+    .flagship p { font-size: 1.1rem; line-height: 1.55; color: var(--silver); }
     .flagship-pic { align-self: stretch; display: flex; align-items: center; min-width: 0; padding: 3rem 0 3rem 2rem; }
     .flagship-pic img {
         display: block;
@@ -109,12 +119,14 @@ import Lines from '../components/Lines.astro';
         .emblem { width: 52px; margin-bottom: 1.1rem; }
         .flag-tag, .flag-link { font-size: 0.7rem; letter-spacing: 0.18em; }
         .flag-link { display: inline-flex; align-items: center; min-height: 44px; margin-top: 0.25rem; }
-        .flagship h2 { font-size: clamp(2.3rem, 9.5vw, 3rem); }
-        .flagship p { font-size: 1.08rem; }
+        .flagship-mark { height: 52px; }
+        .flagship-word { font-size: 2.6rem; }
+        .flagship h2 { font-size: 1.5rem; }
+        .flagship p { font-size: 1.02rem; }
     }
 
     @media (max-width: 992px) {
-        .flagship { grid-template-columns: 1fr; min-height: 0; padding: 0; }
+        .flagship { grid-template-columns: minmax(0, 1fr); min-height: 0; padding: 0; }
         .flagship-text { padding: 3.5rem 1.25rem 0; }
         .flagship-pic { padding: 2.4rem 1.25rem 3rem; }
         .flagship-pic img { height: auto; width: 100%; border-right: 1px solid #3D3A36; }

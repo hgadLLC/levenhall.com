@@ -11,6 +11,7 @@ const ogImage = new URL('/images/levenhall-logo-full.png', Astro.site ?? 'https:
 
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
+import Fit from '../components/Fit.astro';
 import '../styles/global.css';
 ---
 
@@ -48,6 +49,7 @@ import '../styles/global.css';
         <slot />
     </main>
     <Footer />
+    <Fit />
 
 </body>
 </html>

@@ -1,0 +1,51 @@
+---
+// One sentence, one line, for display type. A headline marked data-fit is set on one line and
+// sized down from its CSS size until its longest line fits the width it is given.
+// data-fit="selector" names the box whose width it may use (default: its parent).
+// Headlines that share a data-fit-group take one size: the smallest any of them needs.
+// Without this script the headline simply wraps.
+---
+<script is:inline>
+(function () {
+    var root = document.documentElement;
+    function width(el) { var r = document.createRange(); r.selectNodeContents(el); return r.getBoundingClientRect().width; }
+    function room(el) {
+        var sel = el.getAttribute('data-fit'), tries = [sel && el.closest(sel), sel && document.querySelector(sel), el.parentElement];
+        for (var i = 0; i < tries.length; i++) {
+            var b = tries[i];
+            if (b && b.clientWidth > 0) { var cs = getComputedStyle(b); return b.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight); }
+        }
+        return 0;
+    }
+    function one(el) {
+        el.style.fontSize = '';
+        var size = parseFloat(getComputedStyle(el).fontSize), have = room(el);
+        if (have <= 0) return size;
+        for (var i = 0; i < 6; i++) {
+            var w = width(el);
+            if (w <= have) break;
+            size = Math.floor(size * (have / w) * 0.995 * 10) / 10;
+            el.style.fontSize = size + 'px';
+        }
+        return size;
+    }
+    function fit() {
+        var groups = {};
+        [].forEach.call(document.querySelectorAll('[data-fit]'), function (el) {
+            var s = one(el), g = el.getAttribute('data-fit-group');
+            if (g) (groups[g] = groups[g] || []).push([el, s]);
+        });
+        Object.keys(groups).forEach(function (g) {
+            var min = Math.min.apply(null, groups[g].map(function (x) { return x[1]; }));
+            groups[g].forEach(function (x) { x[0].style.fontSize = min + 'px'; });
+        });
+    }
+    root.classList.add('fit');
+    fit();
+    // the face arrives after first paint on a first visit: fit again whenever one lands
+    if (document.fonts) { if (document.fonts.ready) document.fonts.ready.then(fit); if (document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', fit); }
+    addEventListener('load', fit);
+    var t; addEventListener('resize', function () { cancelAnimationFrame(t); t = requestAnimationFrame(fit); });
+    window.__fit = fit;
+})();
+</script>

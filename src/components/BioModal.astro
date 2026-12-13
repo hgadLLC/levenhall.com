@@ -9,25 +9,36 @@
             <img src="/images/team/adam-leslie.jpg" alt="Adam Leslie" class="bio-modal-photo">
             <div class="bio-modal-header-text">
                 <h2>Adam J.P. Leslie</h2>
-                <div class="bio-modal-role">Chairman & CEO</div>
-                <div class="bio-modal-tagline">Strategic Intelligence Advisor &middot; National Security &middot; Government Architecture</div>
+                <div class="bio-modal-role" data-fit>Chairman &amp; CEO</div>
+                <ul class="bio-modal-tagline"><li>Strategic Intelligence Advisor</li><li>National Security</li><li>Government Architecture</li></ul>
             </div>
         </div>
 
         <div class="bio-modal-body">
             <div class="bio-section-label">Background</div>
             <p class="bio-text">
-                <span class="ln"><span class="ln">Adam Leslie's career spans sovereign intelligence service, diplomatic engagement, military aviation, executive nonprofit leadership, and U.S. government market architecture.</span></span> <span class="ln"><span class="ln">He operates within the upper tier of independent national security strategists in Washington, DC, retained for judgment, structural insight, and disciplined execution in high-consequence environments.</span></span>
+                <span class="ln">Adam Leslie&rsquo;s career spans five fields.</span>
+                <span class="ln">Sovereign intelligence service.</span>
+                <span class="ln">Diplomatic engagement.</span>
+                <span class="ln">Military aviation.</span>
+                <span class="ln">Executive nonprofit leadership.</span>
+                <span class="ln">US government market architecture.</span>
+            </p>
+            <p class="bio-text">
+                <span class="ln">He advises on national security.</span>
+                <span class="ln">He is independent, in Washington, DC.</span>
+                <span class="ln">He is retained where the stakes are high.</span>
+                <span class="ln">For judgment, insight and execution.</span>
             </p>
 
             <div class="bio-section-label">Advisory Domains</div>
             <div class="bio-domains-grid">
                 <div class="bio-domain-item"><span>National security &amp; geopolitical strategy</span></div>
-                <div class="bio-domain-item"><span>Defense sector positioning &amp; sovereign risk assessment</span></div>
-                <div class="bio-domain-item"><span>U.S. government market entry &amp; contract architecture</span></div>
+                <div class="bio-domain-item"><span>Defense positioning &amp; sovereign risk</span></div>
+                <div class="bio-domain-item"><span>US market entry &amp; contract architecture</span></div>
                 <div class="bio-domain-item"><span>CSO, OTA &amp; rapid procurement pathways</span></div>
                 <div class="bio-domain-item"><span>Executive &amp; board-level strategic counsel</span></div>
-                <div class="bio-domain-item"><span>Sensitive opportunity structuring &amp; cross-border strategy</span></div>
+                <div class="bio-domain-item"><span>Sensitive cross-border opportunities</span></div>
             </div>
         </div>
 
@@ -50,7 +61,8 @@
         </div>
 
         <div class="bio-selective-note">
-            Engagements are selective and subject to conflict and compliance review.
+            <span class="ln">Engagements are selective.</span>
+            <span class="ln">Each is subject to conflict and compliance review.</span>
         </div>
     </div>
 </div>
@@ -172,11 +184,19 @@
     }
 
     .bio-modal-tagline {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        white-space: nowrap;
         font-size: 0.85rem;
         color: var(--silver);
         font-weight: 300;
         line-height: 1.5;
     }
+    .bio-modal-tagline li + li::before { content: '·'; margin: 0 0.45em; }
+    .bio-text:last-of-type { margin-bottom: 2.2rem; }
+    .bio-domain-item span { white-space: nowrap; }
 
     .bio-modal-body {
         padding: 2.4rem 3rem 2.8rem;
@@ -194,15 +214,13 @@
         border-bottom: 1px solid rgba(30, 58, 95, 0.1);
     }
 
-    .bio-text :global(.ln), .bio-text .ln { display: block; }
-    .bio-text .ln + .ln { margin-top: 0.7rem; }
-    /* each sentence starts its own line, with air between them */
-    .bio-text .ln + .ln { margin-top: 0.7rem; }
+    /* one sentence, one line */
+    .bio-modal .ln { display: block; }
     .bio-text {
         font-size: 0.95rem;
         color: #444;
         line-height: 1.75;
-        margin-bottom: 2.2rem;
+        margin-bottom: 1.1rem;
     }
 
     .bio-domains-grid {
@@ -277,8 +295,17 @@
             padding: 2.2rem 1.8rem 1.8rem;
             gap: 1.2rem;
         }
-        .bio-modal-body { padding: 1.8rem 1.8rem 2rem; }
+        .bio-modal-header { padding-left: 1.25rem; padding-right: 1.25rem; }
+        .bio-modal-header-text { width: 100%; }
+        .bio-modal-header-text h2 { font-size: 1.6rem; }
+        .bio-modal-role { letter-spacing: 1px; }
+        /* the three fields: one to a line */
+        .bio-modal-tagline { display: block; }
+        .bio-modal-tagline li + li::before { content: none; }
+        .bio-modal-body { padding: 1.8rem 1.25rem 2rem; }
+        .bio-selective-note { padding-left: 1.25rem; padding-right: 1.25rem; }
         .bio-domains-grid { grid-template-columns: 1fr; }
+        .bio-domain-item span { font-size: 0.84rem; }
         .bio-contact-bar {
             flex-direction: column;
             text-align: center;
