@@ -96,6 +96,43 @@ body {
     -moz-osx-font-smoothing: grayscale;
 }
 
+/* ── THE CONTENT IS BLACK ON WHITE ──
+   The header and the footer keep the navy and the gold. Everything between them is black type on
+   an off-white ground, and the films run in their own colour. The same token names are given
+   their paper values here, so every page rule follows without being rewritten. */
+main {
+    --ink: #f6f6f4;             /* the ground */
+    --ink-panel: #fcfcfb;       /* a raised surface on it */
+    --hairline: #d6d6d1;
+    --hairline-soft: rgba(17, 17, 17, 0.08);
+    --bone: #111111;            /* type */
+    --silver: #333333;
+    --muted: #686868;
+    --dim: #8a8a8a;
+    --gold: #111111;            /* the accent is black here; gold stays in the header and footer */
+    --btn-bg: #111111;
+    --btn-fg: #f6f6f4;
+    --btn-hover: #333333;
+    display: block;
+    color: var(--bone);
+    background: var(--ink);
+}
+main ::selection { background: #111111; color: #f6f6f4; }
+/* type that sits on a film is white, and so is its button */
+@media (min-width: 901px) {
+    .slide.filmed .slide-main {
+        --bone: #ffffff;
+        --silver: #f0f0f0;
+        --muted: #dedede;
+        --gold: #ffffff;
+        --hairline: rgba(255, 255, 255, 0.4);
+        --btn-bg: #ffffff;
+        --btn-fg: #111111;
+        --btn-hover: #e4e4e4;
+        color: var(--bone);
+    }
+}
+
 img { max-width: 100%; height: auto; display: block; }
 a { color: inherit; }
 ::selection { background: var(--gold); color: var(--ink); }
@@ -227,14 +264,14 @@ p {
     transition: background var(--t-short) var(--ease-enter), color var(--t-short) var(--ease-enter), border-color var(--t-short) var(--ease-enter);
 }
 
-/* Primary: gold notch — the one accent moment */
+/* Primary: the notch — the one accent moment. Gold in the header; black on the paper; white on a film. */
 .btn-primary, .btn-gold {
-    background: var(--gold);
-    color: var(--ink);
+    background: var(--btn-bg, var(--gold));
+    color: var(--btn-fg, var(--ink));
     clip-path: var(--notch);
 }
 .btn-primary:hover, .btn-gold:hover {
-    background: #dbbe74;
+    background: var(--btn-hover, #dbbe74);
 }
 
 /* Secondary on dark: hairline ghost */
@@ -391,8 +428,7 @@ p {
     transition: opacity 400ms ease;
 }
 .slide-film.on { opacity: 1; }
-/* One tone for every picture: the site's navy is written into the files themselves, so the
-   page applies no filter or blend. */
+/* Every film runs in its own colour: the page applies no filter, blend or tone. */
 .slide-photo { isolation: isolate; }
 /* The picture is only darkened where type sits:
    the left, under the nav, and along the bottom edge. */
@@ -402,9 +438,9 @@ p {
     position: absolute;
     inset: 0;
     background:
-        linear-gradient(90deg, rgba(10, 18, 32, 0.9) 0%, rgba(10, 18, 32, 0.74) 28%, rgba(10, 18, 32, 0.22) 56%, rgba(10, 18, 32, 0) 78%),
-        linear-gradient(180deg, rgba(10, 18, 32, 0.75) 0%, rgba(10, 18, 32, 0) 22%),
-        linear-gradient(0deg, rgba(10, 18, 32, 0.8) 0%, rgba(10, 18, 32, 0) 26%);
+        linear-gradient(90deg, rgba(0, 0, 0, 0.78) 0%, rgba(0, 0, 0, 0.58) 28%, rgba(0, 0, 0, 0.16) 56%, rgba(0, 0, 0, 0) 78%),
+        linear-gradient(180deg, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0) 20%),
+        linear-gradient(0deg, rgba(0, 0, 0, 0.6) 0%, rgba(0, 0, 0, 0) 30%);
 }
 .slide-main {
     position: relative;
@@ -505,11 +541,10 @@ a.v { border-bottom: 1px solid var(--hairline); transition: border-color var(--t
     .slide-photo { inset: 72px 0 auto 0; height: var(--band); }
     .slide.second .slide-photo { top: 0; }
     .slide-still, .slide-film { object-position: var(--pos-phone, 50% 50%); }
-    .slide-photo::after {
-        background: linear-gradient(0deg, #0a1220 0%, rgba(10, 18, 32, 0.78) 20%, rgba(10, 18, 32, 0.2) 52%, rgba(10, 18, 32, 0) 70%);
-    }
-    .slide-main { display: block; min-height: 0; padding: calc(72px + var(--band) - 2.5rem) 1.25rem 2.25rem; }
-    .slide.second .slide-main { padding-top: calc(var(--band) - 2.5rem); }
+    /* the band is the film alone, clean-edged; the statement starts on the paper under it */
+    .slide-photo::after { content: none; }
+    .slide-main { display: block; min-height: 0; padding: calc(72px + var(--band) + 1.75rem) 1.25rem 2.25rem; }
+    .slide.second .slide-main { padding-top: calc(var(--band) + 1.75rem); }
     .slide-say { max-width: 34rem; }
     .slide-say .route-line { margin-bottom: 1rem; }
     .slide-say h1, .slide-say h2 { font-size: clamp(2rem, 9vw, 2.4rem); line-height: 1.05; }

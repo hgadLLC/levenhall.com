@@ -47,9 +47,9 @@ import Lines from '../components/Lines.astro';
     @media (min-width: 901px) {
         :global(.slide:first-of-type .slide-photo)::after {
             background:
-                linear-gradient(90deg, rgba(10, 18, 32, 0.9) 0%, rgba(10, 18, 32, 0.74) 28%, rgba(10, 18, 32, 0.22) 56%, rgba(10, 18, 32, 0) 78%),
-                linear-gradient(180deg, rgba(10, 18, 32, 0.75) 0%, rgba(10, 18, 32, 0) 22%),
-                linear-gradient(0deg, rgba(10, 18, 32, 0.86) 0%, rgba(10, 18, 32, 0.55) 30%, rgba(10, 18, 32, 0) 52%);
+                linear-gradient(90deg, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0.5) 28%, rgba(0, 0, 0, 0.14) 56%, rgba(0, 0, 0, 0) 78%),
+                linear-gradient(180deg, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0) 20%),
+                linear-gradient(0deg, rgba(0, 0, 0, 0.66) 0%, rgba(0, 0, 0, 0.42) 30%, rgba(0, 0, 0, 0) 54%);
         }
     }
     @media (max-height: 780px) {
@@ -68,6 +68,9 @@ import Lines from '../components/Lines.astro';
         padding: 0 0 0 max(2rem, calc((100% - 1136px) / 2));
         border-bottom: 1px solid var(--hairline);
         background: #0F0E0D; /* Griffin's own ground: the product's charcoal */
+        /* Griffin keeps its own colours inside the white page */
+        --bone: #fafaf8; --silver: #c8ccd6; --muted: #8a94a8; --gold: #c9a961; --hairline: #3D3A36;
+        color: var(--bone);
         text-decoration: none;
         overflow: hidden;
     }

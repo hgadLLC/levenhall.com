@@ -10,9 +10,9 @@ export interface TeamMember {
     linkedin: string;
     email: string;
     phone: string;
-    /** the dialog. Every sentence is one line on a phone: keep each under about 45 characters. */
+    /** the dialog: the bio in full, one string to a paragraph; the first is set as the lead. It is prose and it wraps.
+     *  Every statement comes from the person's own bio; nothing is added that they have not said. */
     profile: string[];
-    list: { label: string; items: string[] };
     expertise: string[];
 }
 
@@ -28,28 +28,17 @@ export const team: TeamMember[] = [
         email: 'adam@levenhall.com',
         phone: '+1 (202) 568-2101',
         profile: [
-            'Adam Leslie is a national security strategist.',
-            'He practices independently in Washington, DC.',
-            'Clients retain him for high-consequence work.',
-            'He brings judgment and disciplined execution.',
+            'Adam Leslie leads Levenhall as Chairman and CEO. His career runs through sovereign intelligence service, diplomatic engagement and military aviation, then executive leadership of a nonprofit and the architecture of US government markets.',
+            'He operates in the upper tier of independent national security strategists in Washington, DC. Clients retain him in high-consequence situations for three things: judgment, structural insight and disciplined execution.',
+            'At Levenhall he sets the firm’s direction and counsels executives and boards on national security strategy, entry into the US government market, and the contract structures that make an entry hold.',
         ],
-        list: {
-            label: 'Career',
-            items: [
-                'Sovereign intelligence service',
-                'Diplomatic engagement',
-                'Military aviation',
-                'Executive nonprofit leadership',
-                'US government market architecture',
-            ],
-        },
         expertise: [
             'National security & geopolitical strategy',
-            'Defense positioning & sovereign risk',
-            'US market entry & contract architecture',
+            'Defense sector positioning & sovereign risk assessment',
+            'US government market entry & contract architecture',
             'CSO, OTA & rapid procurement pathways',
             'Executive & board-level strategic counsel',
-            'Sensitive cross-border opportunities',
+            'Sensitive opportunity structuring & cross-border strategy',
         ],
     },
     {
@@ -63,19 +52,10 @@ export const team: TeamMember[] = [
         email: 'hgad@levenhall.com',
         phone: '',
         profile: [
-            'Hassan Gad leads business transformation.',
-            'He is based in Washington, DC.',
-            'He guides new entrants into the US market.',
-            'He turns federal opportunities into strategy.',
+            'Hassan Gad directs business transformation at Levenhall. He leads the firm’s AI adoption strategy, federal business development and market intelligence, and he leads the build of Griffin, its flagship product.',
+            'His work covers three areas: the design and deployment of private AI infrastructure for government and enterprise clients, competitive intelligence for federal procurement, and cross-border venture strategy between the United States and the Middle East and North Africa.',
+            'Based in Washington, DC, he takes non-traditional and international companies into the US government market. He pairs an operator’s instinct with the technical fluency to turn a complex government opportunity into a strategy a company can execute.',
         ],
-        list: {
-            label: 'Leads',
-            items: [
-                'AI adoption strategy',
-                'Federal business development',
-                'Market intelligence',
-            ],
-        },
         expertise: [
             'AI strategy & enterprise transformation',
             'Federal market entry & business development',
@@ -96,23 +76,13 @@ export const team: TeamMember[] = [
         email: 'nmotwani@levenhall.com',
         phone: '',
         profile: [
-            'Dr Nishank Motwani is a strategic advisor.',
-            'He advises executives on geopolitical risk.',
-            'He turns geostrategic shifts into intelligence.',
-            'He works where security and markets meet.',
+            'Dr Nishank Motwani is Levenhall’s Vice President of Technology, Industry, and Strategy. He advises executive leadership on global security, emerging technology and geopolitical risk.',
+            'His career spans the Quad nations and includes significant experience in Afghanistan and the Middle East. He turns geostrategic shifts into intelligence that leaders can act on, working where national security policy, commercial markets and contested spaces meet.',
+            'He advises on AUKUS-related defense integration, on countering adversarial grey zone activity, and on the social and political effects of disruptive technologies. His work protects clients’ interests and finds their openings across the Indo-Pacific, the Middle East and the United States.',
         ],
-        list: {
-            label: 'Regions',
-            items: [
-                'The Quad nations',
-                'Afghanistan',
-                'The Middle East',
-                'The Indo-Pacific',
-            ],
-        },
         expertise: [
             'Geostrategy & national security',
-            'Defense frameworks: AUKUS, Quad, NATO',
+            'Applied defense frameworks (AUKUS/Quad/NATO)',
             'Critical tech policy & strategic foresight',
             'Net assessments & competitive intelligence',
             'Global defense market access & positioning',

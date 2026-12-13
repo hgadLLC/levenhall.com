@@ -17,8 +17,8 @@ export interface Photo {
 // Every picture is a silent loop cut from a public-domain US government film, from Wikimedia
 // Commons or the Department's own public video pages (war.gov), cut at the original's own
 // resolution: 4K where the original is 4K, 1080p where it is not (only Angleton's). The
-// still is the loop's first frame, so the film starts without a jump. The
-// site's navy tone is written into every file, so no screen is asked for a filter.
+// still is the loop's first frame, so the film starts without a jump. Since 13 Dec 2026
+// every film runs in its own colour: no tone, filter or blend (Angleton's file is unused).
 // One subject per tab, and no aircraft twice: the Capitol, software, a fighter on the
 // tanker, a naval drone, soldiers, allied ships, an air drone, a fighter closing.
 // Home is one loop: Pennsylvania Avenue at dusk with the dome, the Capitol under cloud, the

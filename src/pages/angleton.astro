@@ -238,7 +238,7 @@ import Lines from '../components/Lines.astro';
     .intro-bar {
         position: absolute;
         inset: -0.04em -0.08em -0.16em;
-        background: var(--hairline);
+        background: var(--bone); /* a redaction bar: black on the paper */
         transform: scaleX(0);
     }
     .intro-states {
@@ -292,7 +292,7 @@ import Lines from '../components/Lines.astro';
         .powers { margin-top: 1rem; white-space: normal; line-height: 1.9; font-size: 0.7rem; letter-spacing: 0.16em; }
     }
 
-    /* ── THE BRIEF ── a page in the house style of a Levenhall assessment: cream paper, navy
+    /* ── THE BRIEF ── a page in the house style of a Levenhall assessment: white paper, navy
        ink, burgundy labels. It runs off the bottom of the slide like a page that continues. */
     .ang .slide-inner { position: relative; }
     .brief {
@@ -301,7 +301,10 @@ import Lines from '../components/Lines.astro';
         right: 0; bottom: -4rem; min-height: calc(100% + 4rem);
         width: clamp(20rem, calc(100% - 39rem), 30rem);
         overflow: hidden;
-        background: #fafaf8;
+        /* a sheet of paper on the page's off-white ground: whiter than it, and ruled round */
+        background: #ffffff;
+        border: 1px solid #bdbdb7;
+        border-bottom: none;
         color: #0f1f3a;
     }
     .brief-page { padding: 1.4rem 2rem 1.4rem; }
@@ -356,7 +359,7 @@ import Lines from '../components/Lines.astro';
     @media (max-width: 900px) {
         .ang .slide-main { padding-top: calc(72px + 2rem); padding-bottom: 0; }
         .ang .slide-say { max-width: 34rem; }
-        .brief { position: static; width: auto; min-height: 0; margin: 2.25rem -1.25rem 0; }
+        .brief { position: static; width: auto; min-height: 0; margin: 2.25rem -1.25rem 0; border-left: none; border-right: none; }
         .brief-page { padding: 1.5rem 1.25rem 1.75rem; }
         .brief-q { font-size: 1.3rem; }
         .brief-tag, .brief-k, .brief-l, .brief-s, .brief-limits span { font-size: 0.66rem; letter-spacing: 0.16em; }

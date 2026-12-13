@@ -7,7 +7,7 @@ const base = `/film/${p.file}`;
 const srcset = [`${base}-1280.webp 1280w`, `${base}-1920.webp 1920w`, p.uhd && `${base}-3840.webp 3840w`].filter(Boolean).join(', ');
 const style = [p.pos && `--pos: ${p.pos}`, p.posPhone && `--pos-phone: ${p.posPhone}`].filter(Boolean).join('; ') || undefined;
 ---
-<section class:list={['slide', { second }]} id={id}>
+<section class:list={['slide', 'filmed', { second }]} id={id}>
     <figure class="slide-photo" style={style}>
         <img class="slide-still" src={`${base}-1920.webp`} srcset={srcset} sizes="(max-width: 900px) 100vw, (min-aspect-ratio: 16/9) 100vw, 178vh" alt={p.alt} fetchpriority={second ? undefined : 'high'} loading={second ? 'lazy' : undefined} decoding="async" />
         <video class="slide-film" muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" data-src={`${base}-1080.mp4`} data-src-sd={`${base}-720.mp4`} data-src-uhd={p.uhd ? `${base}-2160.mp4` : undefined} data-start={p.start} aria-hidden="true" tabindex="-1"></video>
@@ -22,8 +22,8 @@ const style = [p.pos && `--pos: ${p.pos}`, p.posPhone && `--pos-phone: ${p.posPh
 
 <script>
     // Film: plays over the still once it can, never with reduced motion or data saver,
-    // and pauses whenever its slide is off screen. Every file carries the navy tone itself,
-    // so the page asks no filter or blend of any screen. The file is chosen by how many
+    // and pauses whenever its slide is off screen. The films run in their own colour:
+    // the page asks no filter or blend of any screen. The file is chosen by how many
     // screen pixels the film is drawn across: 720p for a phone, 1080p for a desk monitor,
     // and the 4K cut (where the original is 4K) for anything a 1080p frame cannot fill.
     const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;

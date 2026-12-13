@@ -1,6 +1,6 @@
 ---
 // The team bios. One dialog per person, drawn from src/data/team.ts, in the site's own material:
-// ink panel, hairlines, Fraunces name, mono labels, one gold action.
+// a raised panel, hairlines, Fraunces name, mono labels, one action.
 // A native <dialog>: focus is held inside, Escape closes, focus returns to the person's cell.
 import { team } from '../data/team';
 const tel = (p: string) => 'tel:+' + p.replace(/\D/g, '');
@@ -26,12 +26,8 @@ const tel = (p: string) => 'tel:+' + p.replace(/\D/g, '');
             <div class="bio-main">
                 <h2 id={`bio-${m.id}-name`}>{m.name}</h2>
                 <p class="bio-title"><span class="full">{m.title}</span><span class="short">{m.short}</span></p>
-                <p class="bio-profile">{m.profile.map(s => <span class="ln">{s}</span>)}</p>
+                <div class="bio-profile">{m.profile.map(s => <p class="bio-p">{s}</p>)}</div>
                 <div class="bio-lists">
-                    <section>
-                        <h3>{m.list.label}</h3>
-                        <ul>{m.list.items.map(i => <li>{i}</li>)}</ul>
-                    </section>
                     <section>
                         <h3>Expertise</h3>
                         <ul>{m.expertise.map(i => <li>{i}</li>)}</ul>
@@ -87,22 +83,24 @@ const tel = (p: string) => 'tel:+' + p.replace(/\D/g, '');
     }
     @starting-style { .bio[open] { opacity: 0; transform: scale(0.98); } }
     .bio::backdrop {
-        background: rgba(4, 8, 15, 0);
+        background: rgba(0, 0, 0, 0);
         transition: background-color 150ms ease-out, overlay 150ms allow-discrete, display 150ms allow-discrete;
     }
-    .bio[open]::backdrop { background: rgba(4, 8, 15, 0.88); transition-duration: 220ms; }
-    @starting-style { .bio[open]::backdrop { background: rgba(4, 8, 15, 0); } }
+    .bio[open]::backdrop { background: rgba(0, 0, 0, 0.62); transition-duration: 220ms; }
+    @starting-style { .bio[open]::backdrop { background: rgba(0, 0, 0, 0); } }
     @media (prefers-reduced-motion: reduce) {
         .bio, .bio[open] { transform: none; }
         .bio, .bio::backdrop { transition-duration: 0.01ms; }
     }
 
+    /* the side stays put; if a bio is longer than the window, the bio itself scrolls */
     .bio-sheet {
         display: grid;
         grid-template-columns: 264px minmax(0, 1fr);
+        grid-template-rows: minmax(0, 1fr);
         width: 100%;
-        overflow-y: auto;
-        overscroll-behavior: contain;
+        min-height: 0;
+        overflow: hidden;
     }
 
     /* the close: a plain cross, top right, 44px square */
@@ -144,7 +142,7 @@ const tel = (p: string) => 'tel:+' + p.replace(/\D/g, '');
     .bio-act .btn { display: block; text-align: center; white-space: nowrap; }
 
     /* right: who they are */
-    .bio-main { min-width: 0; padding: 36px 56px 36px 44px; }
+    .bio-main { min-width: 0; padding: 36px 56px 36px 44px; overflow-y: auto; overscroll-behavior: contain; }
     .bio-main h2 {
         margin: 0;
         font-family: var(--serif); font-weight: 600; font-size: 2.1rem; line-height: 1.1; letter-spacing: -0.02em;
@@ -153,11 +151,13 @@ const tel = (p: string) => 'tel:+' + p.replace(/\D/g, '');
     .bio-title { margin: 10px 0 0; font-size: 1rem; line-height: 1.4; color: var(--silver); white-space: nowrap; }
     .bio-title .short { display: none; }
     .bio .ln { display: block; white-space: nowrap; }
-    .bio-profile {
-        margin: 26px 0 0; padding-top: 26px; border-top: 1px solid var(--hairline);
-        font-size: 1.08rem; line-height: 1.6; color: var(--bone);
-    }
-    .bio-lists { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: 40px; margin-top: 30px; }
+    /* the bio is the person's own prose, in full: the one place on the site where text runs on */
+    .bio-profile { margin: 26px 0 0; padding-top: 26px; border-top: 1px solid var(--hairline); }
+    .bio-p { margin: 0; font-size: 1.02rem; line-height: 1.62; color: var(--bone); text-wrap: pretty; }
+    .bio-p + .bio-p { margin-top: 0.9em; color: var(--silver); }
+    /* the first paragraph is the lead: who they are, a size up */
+    .bio-p:first-child { font-size: 1.14rem; line-height: 1.5; }
+    .bio-lists { margin-top: 28px; }
     .bio-lists h3 {
         margin: 0 0 8px; padding-bottom: 9px; border-bottom: 1px solid var(--hairline);
         font-family: var(--mono); font-size: 0.6rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase;
@@ -177,14 +177,15 @@ const tel = (p: string) => 'tel:+' + p.replace(/\D/g, '');
         .bio-act { padding-top: 20px; }
         .bio-main { padding: 28px 56px 28px 40px; }
         .bio-main h2 { font-size: 1.85rem; }
-        .bio-profile { margin-top: 20px; padding-top: 20px; font-size: 1.02rem; line-height: 1.55; }
+        .bio-profile { margin-top: 20px; padding-top: 20px; }
+        .bio-p { font-size: 0.96rem; line-height: 1.52; }
+        .bio-p:first-child { font-size: 1.06rem; line-height: 1.45; }
         .bio-lists { margin-top: 22px; }
         .bio-lists li { padding: 3px 0; }
         .bio-note { margin-top: 20px; }
     }
     @media (min-width: 901px) and (max-width: 1100px) {
         .bio-main { padding-left: 36px; padding-right: 44px; }
-        .bio-lists { column-gap: 28px; }
     }
 
     /* phones: the whole screen. A bar with the close, then one column, the action held at the bottom. */
@@ -193,7 +194,7 @@ const tel = (p: string) => 'tel:+' + p.replace(/\D/g, '');
         .bio[open] { flex-direction: column; transform: none; }
         @starting-style { .bio[open] { transform: translateY(12px); } }
         .bio-close { position: static; flex: none; align-self: flex-end; width: 60px; height: 52px; color: var(--silver); }
-        .bio-sheet { display: flex; flex-direction: column; flex: 1; min-height: 0; border-top: 1px solid var(--hairline); }
+        .bio-sheet { display: flex; flex-direction: column; flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; border-top: 1px solid var(--hairline); }
         .bio-side, .bio-main { display: contents; }
         .bio-sheet .bio-photo { order: 1; flex: none; width: 96px; height: 96px; margin: 24px 20px 0; }
         .bio-main > *, .bio-main h2 { margin-left: 20px; margin-right: 20px; }
@@ -201,10 +202,13 @@ const tel = (p: string) => 'tel:+' + p.replace(/\D/g, '');
         .bio-title { order: 3; margin-top: 8px; font-size: 0.94rem; }
         .bio-title .full { display: none; }
         .bio-title .short { display: inline; }
-        .bio-profile { order: 4; margin-top: 20px; padding-top: 20px; font-size: 0.94rem; line-height: 1.65; }
-        .bio-lists { order: 5; grid-template-columns: minmax(0, 1fr); row-gap: 24px; margin-top: 26px; }
+        .bio-profile { order: 4; margin-top: 20px; padding-top: 20px; }
+        .bio-p { font-size: 1rem; line-height: 1.6; }
+        .bio-p:first-child { font-size: 1.1rem; line-height: 1.5; }
+        .bio-lists { order: 5; margin-top: 26px; }
         .bio-lists h3, .bio-contact dt { font-size: 0.7rem; letter-spacing: 0.16em; }
-        .bio-lists li { font-size: 0.94rem; padding: 5px 0; }
+        /* a long expertise line may turn on a phone, like the bio above it */
+        .bio-lists li { font-size: 0.94rem; padding: 5px 0; white-space: normal; text-wrap: balance; }
         .bio-contact { order: 6; margin: 28px 20px 0; }
         .bio-contact dd { margin-top: 2px; font-size: 0.94rem; }
         .bio-contact dd a { display: flex; align-items: center; min-height: 32px; }
