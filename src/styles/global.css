@@ -383,7 +383,6 @@ p {
 .slide.second { min-height: calc(100vh - 72px); min-height: calc(100svh - 72px); }
 .slide.second .slide-main { padding-top: 3rem; }
 .slide-photo { position: absolute; inset: 0; z-index: 0; margin: 0; }
-.slide-photo picture { display: contents; }
 .slide-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
 .slide-still, .slide-film { object-position: var(--pos, 50% 50%); }
 .slide-film {
@@ -392,27 +391,10 @@ p {
     transition: opacity 400ms ease;
 }
 .slide-film.on { opacity: 1; }
-/* The lens: the picture is held back, the glass shows it whole. */
-.slide-lens { display: none; }
-/* One tone for every picture: the film keeps its own colour in the file and is shown in the
-   site's navy. The lens on the home page is drawn above the tone, in the film's own colour. */
-.slide-still, .slide-film { filter: grayscale(1) contrast(1.08) brightness(0.8); }
+/* One tone for every picture: the site's navy is written into the files themselves, so the
+   page applies no filter or blend. */
 .slide-photo { isolation: isolate; }
-.slide-photo::before {
-    content: ''; position: absolute; inset: 0; z-index: 1;
-    background: #16284a; mix-blend-mode: color; pointer-events: none;
-}
-.lens-on .slide-lens {
-    display: block;
-    position: absolute; top: 0; left: 0; z-index: 2;
-    width: 320px; height: 320px;
-    border-radius: 50%;
-    border: 1px solid rgba(201, 169, 97, 0.85);
-    box-shadow: 0 0 0 1px rgba(10, 18, 32, 0.55), 0 0 0 7px rgba(201, 169, 97, 0.07);
-    pointer-events: none;
-    will-change: transform;
-}
-/* The photograph keeps its own colour. It is only darkened where type sits:
+/* The picture is only darkened where type sits:
    the left, under the nav, and along the bottom edge. */
 .slide-photo::after {
     z-index: 1;
@@ -442,7 +424,6 @@ p {
     line-height: 0.98;
     max-width: 11ch;
 }
-.slide-tag { margin-top: 1rem; font-size: 1.45rem; line-height: 1.3; }
 .slide-lede { margin-top: 1.5rem; max-width: 40ch; font-size: 1.2rem; line-height: 1.5; color: var(--bone); }
 .slide-note { margin-top: 0.75rem; max-width: 44ch; font-size: 1.05rem; line-height: 1.5; color: var(--silver); }
 .slide-acts { margin-top: 2.5rem; display: flex; align-items: center; flex-wrap: wrap; gap: 1rem 2rem; }
@@ -509,16 +490,13 @@ a.v { border-bottom: 1px solid var(--hairline); transition: border-color var(--t
 
 /* ── PHONES AND NARROW TABLETS ──
    The film is a band under the header: the whole frame, sharp, and playing. The statement
-   and its one button sit beneath it, and the details follow in a single column. The phone
-   files carry the navy tone themselves, so no filter or blend is asked of a phone. */
+   and its one button sit beneath it, and the details follow in a single column. */
 @media (max-width: 900px) {
     .slide { min-height: 0; --band: clamp(190px, 33vh, 62vw); }
     @supports (height: 1svh) { .slide { --band: clamp(190px, 33svh, 62vw); } }
     .slide-photo { inset: 72px 0 auto 0; height: var(--band); }
     .slide.second .slide-photo { top: 0; }
     .slide-still, .slide-film { object-position: var(--pos-phone, 50% 50%); }
-    .slide-still, .slide-film { filter: none; }
-    .slide-photo::before { display: none; }
     .slide-photo::after {
         background: linear-gradient(0deg, #0a1220 0%, rgba(10, 18, 32, 0.78) 20%, rgba(10, 18, 32, 0.2) 52%, rgba(10, 18, 32, 0) 70%);
     }
@@ -527,7 +505,6 @@ a.v { border-bottom: 1px solid var(--hairline); transition: border-color var(--t
     .slide-say { max-width: 34rem; }
     .slide-say .route-line { margin-bottom: 1rem; }
     .slide-say h1, .slide-say h2 { font-size: clamp(2.5rem, 10.5vw, 3.4rem); line-height: 1; }
-    .slide-tag { font-size: 1.3rem; }
     .slide-lede { margin-top: 1.25rem; font-size: 1.08rem; }
     .slide-note { font-size: 1rem; }
     .slide-acts { margin-top: 1.75rem; gap: 0.5rem 2rem; }

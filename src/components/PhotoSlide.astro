@@ -1,20 +1,16 @@
 ---
 import { photos } from '../data/photos';
-interface Props { photo: string; lens?: boolean; id?: string; second?: boolean; }
+interface Props { photo: string; id?: string; second?: boolean; }
 const p = photos[Astro.props.photo];
-const { lens = false, id, second = false } = Astro.props;
-const base = `/images/photo/${p.file}`;
-const srcset = `${base}-1280.webp 1280w, ${base}-1920.webp 1920w`;
+const { id, second = false } = Astro.props;
+const base = `/film/${p.file}`;
+const srcset = [`${base}-1280.webp 1280w`, `${base}-1920.webp 1920w`, p.uhd && `${base}-3840.webp 3840w`].filter(Boolean).join(', ');
 const style = [p.pos && `--pos: ${p.pos}`, p.posPhone && `--pos-phone: ${p.posPhone}`].filter(Boolean).join('; ') || undefined;
 ---
-<section class:list={['slide', { 'has-lens': lens, second }]} id={id}>
+<section class:list={['slide', { second }]} id={id}>
     <figure class="slide-photo" style={style}>
-        <picture>
-            <source media="(max-width: 900px)" srcset={`${base}-m.webp`} />
-            <img class="slide-still" src={`${base}-1920.webp`} srcset={srcset} sizes="100vw" alt={p.alt} fetchpriority={second ? undefined : 'high'} loading={second ? 'lazy' : undefined} decoding="async" />
-        </picture>
-        <video class="slide-film" muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" data-src={`/video/${p.file}.mp4`} data-src-m={`/video/${p.file}-m.mp4`} data-start={p.start} aria-hidden="true" tabindex="-1"></video>
-        {lens && <canvas class="slide-lens" aria-hidden="true"></canvas>}
+        <img class="slide-still" src={`${base}-1920.webp`} srcset={srcset} sizes="(max-width: 900px) 100vw, (min-aspect-ratio: 16/9) 100vw, 178vh" alt={p.alt} fetchpriority={second ? undefined : 'high'} loading={second ? 'lazy' : undefined} decoding="async" />
+        <video class="slide-film" muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" data-src={`${base}-1080.mp4`} data-src-sd={`${base}-720.mp4`} data-src-uhd={p.uhd ? `${base}-2160.mp4` : undefined} data-start={p.start} aria-hidden="true" tabindex="-1"></video>
     </figure>
     <div class="slide-main">
         <div class="slide-inner">
@@ -26,95 +22,25 @@ const style = [p.pos && `--pos: ${p.pos}`, p.posPhone && `--pos-phone: ${p.posPh
 
 <script>
     // Film: plays over the still once it can, never with reduced motion or data saver,
-    // and pauses whenever its slide is off screen. Phones get a smaller file that carries
-    // the navy tone itself, so nothing on a phone depends on a filter or a blend.
+    // and pauses whenever its slide is off screen. Every file carries the navy tone itself,
+    // so the page asks no filter or blend of any screen. The file is chosen by how many
+    // screen pixels the film is drawn across: 720p for a phone, 1080p for a desk monitor,
+    // and the 4K cut (where the original is 4K) for anything a 1080p frame cannot fill.
     const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const saver = (navigator as any).connection?.saveData === true;
-    const phone = matchMedia('(max-width: 900px)');
+    const net = (navigator as any).connection;
+    const saver = net?.saveData === true;
+    const slow = /2g|3g/.test(net?.effectiveType || '');
     document.querySelectorAll<HTMLVideoElement>('.slide-film').forEach((v) => {
         if (calm || saver) return;
-        let seen = false, begun = false;
-        const pick = () => (phone.matches ? v.dataset.srcM : v.dataset.src)!;
-        const load = () => {
-            v.classList.remove('on');
-            v.src = pick();
-            // the still is the frame at data-start, so the first pass begins there
-            if (v.dataset.start) v.addEventListener('loadedmetadata', () => { v.currentTime = Number(v.dataset.start); }, { once: true });
-            v.addEventListener('playing', () => v.classList.add('on'), { once: true });
-        };
-        const start = () => {
-            begun = true; load();
-            new IntersectionObserver(([e]) => {
-                seen = e.isIntersecting;
-                if (seen) v.play().catch(() => {});
-                else v.pause();
-            }, { threshold: 0.05 }).observe(v);
-        };
-        // a window dragged across the phone width changes file, so the tone is never doubled or missing
-        phone.addEventListener('change', () => { if (!begun) return; load(); if (seen) v.play().catch(() => {}); });
-        start();
-    });
-
-    // Lens: the page shows the film in one navy tone; a glass under the cursor shows
-    // the same frame in its own colour, in register with what is around it. Mouse
-    // only. It rests on the picture until moved.
-    document.querySelectorAll<HTMLCanvasElement>('.slide-lens').forEach((c) => {
-        const slide = c.closest<HTMLElement>('.slide')!;
-        const fig = slide.querySelector<HTMLElement>('.slide-photo')!;
-        const still = fig.querySelector<HTMLImageElement>('.slide-still')!;
-        const film = fig.querySelector<HTMLVideoElement>('.slide-film');
-        if (!matchMedia('(hover: hover) and (pointer: fine)').matches || innerWidth < 901) return;
-        const ctx = c.getContext('2d')!;
-        const D = 320, M = 1, dpr = Math.min(devicePixelRatio || 1, 2);
-        c.width = c.height = D * dpr;
-        // at rest the glass sits on the subject, clear of the strip
-        const REST = [0.62, 0.47];
-        // a plain copy of the still: with srcset the page's own <img> reports a density-corrected size
-        const plain = new Image();
-        let W = 0, H = 0, x = 0, y = 0, tx = 0, ty = 0, shown = 1, want = 1, last = 0, raf = 0, visible = true;
-        const measure = () => { const r = fig.getBoundingClientRect(); W = r.width; H = r.height; };
-        const rest = () => { tx = W * REST[0]; ty = H * REST[1]; };
-        const pos = getComputedStyle(still).objectPosition.split(' ').map((t) => parseFloat(t) / 100);
-
-        function draw() {
-            const live = film && film.classList.contains('on');
-            const src: any = live ? film : plain;
-            const nw = live ? film!.videoWidth : plain.naturalWidth, nh = live ? film!.videoHeight : plain.naturalHeight;
-            if (!nw) return;
-            const s = Math.max(W / nw, H / nh), ox = (W - nw * s) * pos[0], oy = (H - nh * s) * pos[1];
-            const side = D / M;
-            ctx.clearRect(0, 0, c.width, c.height);
-            ctx.filter = 'contrast(1.25) saturate(1.35)';
-            ctx.drawImage(src, (x - side / 2 - ox) / s, (y - side / 2 - oy) / s, side / s, side / s, 0, 0, c.width, c.height);
-            c.style.transform = `translate3d(${x - D / 2}px, ${y - D / 2}px, 0)`;
-            c.style.opacity = String(shown);
-        }
-        function frame(t: number) {
-            const dt = Math.min(t - (last || t), 50); last = t;
-            const k = calm ? 1 : 1 - Math.exp(-dt / 110);
-            x += (tx - x) * k; y += (ty - y) * k; shown += (want - shown) * (1 - Math.exp(-dt / 90));
-            draw();
-            const moving = Math.abs(tx - x) > 0.3 || Math.abs(ty - y) > 0.3 || Math.abs(want - shown) > 0.01;
-            const live = film && film.classList.contains('on') && !film.paused;
-            raf = visible && (moving || live) ? requestAnimationFrame(frame) : 0;
-            if (!raf) last = 0;
-        }
-        const kick = () => { if (!raf && visible) raf = requestAnimationFrame(frame); };
-
-        measure(); rest(); x = tx; y = ty;
-        slide.addEventListener('pointermove', (e) => {
-            if (e.pointerType !== 'mouse') return;
-            const r = fig.getBoundingClientRect();
-            tx = e.clientX - r.left; ty = e.clientY - r.top;
-            want = (e.target as Element).closest('.slide-say, .slide-strip') ? 0 : 1;
-            kick();
-        });
-        slide.addEventListener('pointerleave', () => { rest(); want = 1; kick(); });
-        addEventListener('resize', () => { measure(); rest(); kick(); });
-        new IntersectionObserver(([e]) => { visible = e.isIntersecting; kick(); }).observe(slide);
-        const ready = () => { plain.onload = kick; plain.src = still.currentSrc || still.src; };
-        if (still.complete) ready(); else still.addEventListener('load', ready, { once: true });
-        film?.addEventListener('playing', kick);
-        slide.classList.add('lens-on');
+        const drawn = Math.max(v.clientWidth, (v.clientHeight * 16) / 9) * (devicePixelRatio || 1);
+        const d = v.dataset;
+        v.src = (drawn <= 1400 || slow ? d.srcSd : drawn > 2200 && d.srcUhd ? d.srcUhd : d.src)!;
+        // the still is the frame at data-start, so the first pass begins there
+        if (v.dataset.start) v.addEventListener('loadedmetadata', () => { v.currentTime = Number(v.dataset.start); }, { once: true });
+        v.addEventListener('playing', () => v.classList.add('on'), { once: true });
+        new IntersectionObserver(([e]) => {
+            if (e.isIntersecting) v.play().catch(() => {});
+            else v.pause();
+        }, { threshold: 0.05 }).observe(v);
     });
 </script>

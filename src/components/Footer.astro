@@ -1,181 +1,48 @@
 ---
+// The footer says only what the header does not: who the firm is on paper, where it is,
+// and the one link that leaves the site. The pages are in the header and stay there.
 const year = new Date().getFullYear();
 ---
 
 <footer>
-    <div class="footer-accent"></div>
     <div class="footer-inner">
-        <div class="footer-grid">
-            <div class="footer-brand">
-                <img src="/images/levenhall-wordmark.png" alt="Levenhall" class="footer-logo">
-                <p class="footer-description">Market intelligence consulting for defense, government, and dual-use markets. One firm, one method.</p>
-            </div>
-            <div class="footer-section">
-                <h4>Company</h4>
-                <a href="/about" style="--o: 1">About</a>
-                <a href="/team" style="--o: 5">Team</a>
-                <a href="/partners" style="--o: 6">Partners</a>
-                <a href="/ventures" style="--o: 4">Ventures</a>
-            </div>
-            <div class="footer-section">
-                <h4>Products</h4>
-                <a href="/griffin" style="--o: 2">Griffin</a>
-                <a href="/angleton" style="--o: 3">Angleton</a>
-            </div>
-            <div class="footer-section wide-only">
-                <h4>Practice</h4>
-                <a href="/about#market-intelligence">Market Intelligence</a>
-                <a href="/about#advisory">Market Entry</a>
-                <a href="/about#rapid-procurement">Rapid Procurement</a>
-                <a href="/about#executive-placement">Executive Placement</a>
-                <a href="/about#tax-services">Tax Advisory</a>
-            </div>
-            <div class="footer-section">
-                <h4>Connect</h4>
-                <a href="/contact" style="--o: 7">Contact</a>
-                <a href="https://calendly.com/hgad-levenhall/30min" target="_blank" rel="noopener noreferrer" class="wide-only">Schedule Consultation</a>
-                <a href="https://www.linkedin.com/in/adamjpleslie/" target="_blank" rel="noopener noreferrer" style="--o: 8">LinkedIn</a>
-            </div>
-        </div>
-        <div class="footer-bottom">
-            <p class="footer-route">LEVENHALL LLC / WASHINGTON DC / FVEY / {year}</p>
-            <p class="footer-credentials">
-                <span><span class="cred-label">UEI</span> Z4N8GQNVG826</span>
-                <span class="cred-sep">·</span>
-                <span><span class="cred-label">CAGE</span> 20CN1</span>
-                <span class="cred-sep cred-sep-end">·</span>
-                <span>&copy; {year} Levenhall LLC. All rights reserved.</span>
-            </p>
-        </div>
+        <img src="/images/levenhall-wordmark.png" alt="Levenhall" class="footer-logo" width="2000" height="148">
+        <p class="footer-facts">
+            <span>Washington, DC</span>
+            <span><span class="cred-label">UEI</span>Z4N8GQNVG826</span>
+            <span><span class="cred-label">CAGE</span>20CN1</span>
+        </p>
+        <p class="footer-legal">
+            <a href="https://www.linkedin.com/in/adamjpleslie/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <span>&copy; {year} Levenhall LLC</span>
+        </p>
     </div>
 </footer>
 
 <style>
-    footer {
-        background: var(--ink);
-        color: var(--muted);
-        padding: 0;
-        position: relative;
-    }
-
-    .footer-accent {
-        height: 1px;
-        background: var(--hairline);
-    }
-
+    footer { background: var(--ink); border-top: 1px solid var(--hairline); }
     .footer-inner {
-        max-width: 1200px;
-        margin: 0 auto;
-        padding: 3.5rem 2rem 0;
+        max-width: 1200px; margin: 0 auto; padding: 1.75rem 2rem;
+        display: flex; align-items: center; gap: 1rem 2.5rem;
     }
-
-    .footer-grid {
-        display: grid;
-        grid-template-columns: 2fr 1fr 0.8fr 1fr 1fr;
-        gap: 2.5rem;
-        padding-bottom: 2.5rem;
+    .footer-logo { height: 16px; width: auto; filter: brightness(0) invert(1); opacity: 0.7; }
+    .footer-inner p {
+        margin: 0; display: flex; align-items: center; flex-wrap: wrap; gap: 0.25rem 1.75rem;
+        font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.08em; color: var(--muted);
     }
+    .footer-legal { margin-left: auto !important; }
+    .cred-label { color: var(--gold); font-weight: 500; letter-spacing: 0.14em; margin-right: 0.45rem; }
+    .footer-legal a { color: var(--silver); text-decoration: none; letter-spacing: 0.14em; text-transform: uppercase; transition: color 0.16s ease; }
+    .footer-legal a:hover { color: var(--bone); }
 
-    .footer-logo {
-        height: 18px;
-        width: auto;
-        filter: brightness(0) invert(1);
-        opacity: 0.7;
-        margin-bottom: 1.2rem;
-    }
-
-    .footer-description {
-        font-size: 0.88rem;
-        line-height: 1.7;
-        color: rgba(255, 255, 255, 0.4);
-        max-width: 320px;
-    }
-
-    .footer-section h4 {
-        font-family: var(--mono);
-        font-weight: 500;
-        font-size: 0.62rem;
-        letter-spacing: 0.22em;
-        text-transform: uppercase;
-        color: var(--gold);
-        margin-bottom: 1.2rem;
-    }
-
-    .footer-section a {
-        display: block;
-        font-size: 0.88rem;
-        color: var(--muted);
-        text-decoration: none;
-        margin-bottom: 0.6rem;
-        transition: color 0.25s ease;
-    }
-
-    .footer-section a:hover {
-        color: var(--bone);
-    }
-
-    .footer-bottom {
-        border-top: 1px solid var(--hairline-soft);
-        padding: 1.8rem 0;
-        display: flex;
-        justify-content: space-between;
-        align-items: baseline;
-        gap: 1rem;
-        flex-wrap: wrap;
-    }
-
-    .footer-bottom p {
-        margin: 0;
-    }
-
-    .footer-route {
-        font-family: var(--mono);
-        font-size: 0.62rem;
-        letter-spacing: 0.2em;
-        color: var(--dim);
-    }
-
-    .footer-credentials {
-        font-family: var(--mono);
-        font-size: 0.64rem;
-        letter-spacing: 0.06em;
-        color: var(--dim) !important;
-    }
-
-    .footer-credentials .cred-label {
-        color: var(--gold);
-        font-weight: 500;
-        letter-spacing: 0.14em;
-        margin-right: 0.3rem;
-    }
-
-    .footer-credentials .cred-sep {
-        margin: 0 0.6rem;
-        opacity: 0.5;
-    }
-
-    /* Phones: the footer is the header's links again in two short columns, then one
-       line of who we are. The descriptions and the practice list stay on the pages. */
     @media (max-width: 768px) {
-        .footer-inner { padding: 2.25rem 1.25rem 0; }
-        .footer-grid {
-            grid-template-columns: 1fr 1fr;
-            grid-template-rows: auto repeat(4, auto);
-            grid-auto-flow: column;
-            gap: 0 1.5rem;
-            padding-bottom: 1.25rem;
-        }
-        .footer-brand { grid-column: 1 / -1; grid-row: 1; }
-        .footer-logo { height: 16px; margin-bottom: 1.25rem; display: block; }
-        .footer-description, .footer-section h4, .footer-section.wide-only, .footer-section a.wide-only { display: none; }
-        .footer-section { display: contents; }
-        /* each link is a full-height row for a thumb */
-        .footer-section a { order: var(--o); display: flex; align-items: center; min-height: 44px; margin-bottom: 0; font-size: 0.98rem; color: var(--silver); }
-        .footer-bottom { display: block; padding: 1.25rem 0 calc(1.5rem + env(safe-area-inset-bottom)); }
-        .footer-route { font-size: 0.68rem; letter-spacing: 0.1em; line-height: 1.7; white-space: nowrap; }
-        .footer-credentials { margin-top: 0.6rem !important; font-size: 0.7rem; line-height: 1.9; }
-        .footer-credentials > span:last-child { display: block; }
-        .footer-credentials .cred-sep-end { display: none; }
+        .footer-inner { display: block; padding: 1.75rem 1.25rem calc(1rem + env(safe-area-inset-bottom)); }
+        .footer-logo { display: block; margin-bottom: 1.1rem; }
+        .footer-inner p { font-size: 0.74rem; line-height: 1.9; gap: 0 1.5rem; }
+        /* the place on its own line, the two registration numbers together on the next */
+        .footer-facts > span:first-child { flex-basis: 100%; }
+        .footer-legal { margin-top: 0.4rem !important; justify-content: space-between; }
+        /* the one link is a full-height target for a thumb */
+        .footer-legal a { display: inline-flex; align-items: center; min-height: 44px; }
     }
-    @media (max-width: 370px) { .footer-route { font-size: 0.62rem; letter-spacing: 0.06em; } }
 </style>

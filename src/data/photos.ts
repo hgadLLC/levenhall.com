@@ -1,7 +1,8 @@
 export interface Photo {
-    /** name under /video/<name>.mp4 (the loop) and /images/photo/<name>-1280.webp, -1920.webp (the frame the film starts on);
-     *  <name>-m.mp4 and <name>-m.webp are the phone versions, 1280 wide, with the navy tone in the file */
+    /** name under /film/: <name>-1080.mp4 is the loop (<name>-720.mp4 for phones), <name>-1280.webp and -1920.webp the frame it starts on */
     file: string;
+    /** cut from a 4K original: <name>-2160.mp4 and <name>-3840.webp exist as well */
+    uhd?: boolean;
     alt: string;
     /** where the footage came from; a record, not shown on the page */
     source: string;
@@ -14,14 +15,15 @@ export interface Photo {
 }
 
 // Every picture is a silent loop cut from a US military film on Wikimedia Commons (public
-// domain). The still is the loop's first frame, so the film starts without a jump. The navy
-// tone is applied in CSS; the files keep their own colour, which the home lens shows.
+// domain), cut at the original's own resolution: 4K where the original is 4K, 1080p where
+// it is not. The still is the loop's first frame, so the film starts without a jump. The
+// site's navy tone is written into every file, so no screen is asked for a filter.
 // One subject per tab, and no aircraft twice: the Capitol, software, a fighter on the
 // tanker, a naval drone, soldiers, allied ships, an air drone, a fighter closing.
-// Home is one loop of four subjects: the Capitol at dawn, the allied formation, an analyst's
-// link chart and an operations screen, then the Capitol again.
+// Home is one loop: Pennsylvania Avenue at dusk with the dome, the Capitol under cloud, the
+// allied formation, an analyst's link chart and an operations screen, then the avenue again.
 const C = 'https://commons.wikimedia.org/wiki/File:';
-const CAPITOL = 'Architect of the Capitol. ' + C + 'United_States_Capitol_Dome_Restoration.webm';
+const CAPITOL = 'US Capitol Police. ' + C + 'Join_the_United_States_Capitol_Police_-_Protective_Services_Bureau.webm';
 const FORMATION = 'US Air Force. ' + C + 'U_S_Air_Force_B-52s,_F-15_team_up_with_Iraqi_Air_Force_F-16s_in_the_CENTCOM_AOR_(952853).webm';
 const F35 = 'US Air Force. ' + C + 'KC-135_supports_regional_operations_through_air_refueling_(1015871).webm';
 const RAFALE = 'US Air Force. ' + C + "908th_EARS_refuels_Arm%C3%A9e_de_l'Air_Rafales_(B-Roll).webm";
@@ -32,12 +34,12 @@ const CYBER = 'US Army. ' + C + 'Cyber_Control-_2nd_MDTF_Executes_Joint_Informat
 const ASSAULT = 'US Army. ' + C + 'Swift_Response_25_Air_Assault_Operations_(963493).webm';
 
 export const photos: Record<string, Photo> = {
-    home: { file: 'home', source: CAPITOL + ' | ' + FORMATION + ' | ' + CYBER, alt: 'The United States Capitol at dawn.' },
-    about: { file: 'about', source: CYBER, alt: 'A soldier\u2019s hands at a laptop.' },
-    practice: { file: 'practice', source: F35, alt: 'An F-35 taking fuel from a tanker over the sea.' },
+    home: { file: 'home', uhd: true, source: CAPITOL + ' | ' + FORMATION + ' | ' + CYBER, alt: 'Pennsylvania Avenue at dusk, with the dome of the United States Capitol at its end.' },
+    about: { file: 'about', uhd: true, source: CYBER, alt: 'A soldier\u2019s hands at a laptop.' },
+    practice: { file: 'practice', uhd: true, source: F35, alt: 'An F-35 taking fuel from a tanker over the sea.' },
     ventures: { file: 'ventures', source: USV, alt: 'An unmanned naval boat running at speed across a harbour.' },
-    team: { file: 'team', source: ASSAULT, alt: 'A column of soldiers walking out to a helicopter, seen from behind.' },
+    team: { file: 'team', uhd: true, source: ASSAULT, alt: 'A column of soldiers walking out to a helicopter, seen from behind.' },
     partners: { file: 'partners', source: SHIPS, alt: 'Warships of several navies steaming in formation.' },
     angleton: { file: 'angleton', source: REAPER, alt: 'An unmanned aircraft flying low along a desert ridge.' },
-    contact: { file: 'contact', source: RAFALE, alt: 'A fighter closing on a tanker, seen from the tanker.' },
+    contact: { file: 'contact', uhd: true, source: RAFALE, alt: 'A fighter closing on a tanker, seen from the tanker.' },
 };
