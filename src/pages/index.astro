@@ -6,16 +6,9 @@ import PhotoSlide from '../components/PhotoSlide.astro';
 <BaseLayout title="Levenhall | Market Intelligence Consulting" description="Levenhall is a market intelligence consulting firm serving defense, government, and dual-use markets. Intelligence, market entry, ventures, and proprietary products.">
 
     <!-- ── ONE: the firm ── the film is the page: Washington, defense, intelligence, on a
-         loop behind the line and its one button. The small line above the headline names
-         the part of the film that is showing. -->
+         loop behind the slogan and its one button. Nothing sits above the slogan but the mark. -->
     <PhotoSlide photo="home" lens>
         <img src="/images/five-eyes-star.png" alt="Levenhall: five allied nations" class="emblem">
-        <span class="route-line chapters">
-            <span class="ch ch-rest">Market Intelligence · <span class="wide-only">Allied Defense &amp; Dual-Use · </span><span class="live">● Washington, DC</span></span>
-            <span class="ch" data-ch="1" aria-hidden="true"><b>01 / 03</b>Washington, DC</span>
-            <span class="ch" data-ch="2" aria-hidden="true"><b>02 / 03</b>Defense market entry</span>
-            <span class="ch" data-ch="3" aria-hidden="true"><b>03 / 03</b>Market intelligence</span>
-        </span>
         <h1>We know how Washington buys.</h1>
         <p class="editorial-italic slide-tag">Structure, not access.</p>
         <div class="slide-acts">
@@ -47,40 +40,11 @@ import PhotoSlide from '../components/PhotoSlide.astro';
 
 </BaseLayout>
 
-<script>
-    // The small line above the headline follows the film's own clock: it names the part
-    // that is showing. Where no film plays, the standing line stays.
-    const film = document.querySelector<HTMLVideoElement>('.slide-film');
-    const box = document.querySelector<HTMLElement>('.chapters');
-    if (film && box) {
-        const chs = [...box.querySelectorAll<HTMLElement>('[data-ch]')];
-        let cur = 0;
-        const set = (n: number) => {
-            if (n === cur) return; cur = n;
-            box.classList.toggle('playing', n > 0);
-            chs.forEach((c) => c.classList.toggle('on', Number(c.dataset.ch) === n));
-        };
-        // the loop: Capitol to 3.9s, the formation to 7.3s, the screens to 11s, then the Capitol again
-        const at = () => { if (!film.classList.contains('on')) return set(0); const t = film.currentTime; set(t < 3.9 || t >= 11 ? 1 : t < 7.3 ? 2 : 3); };
-        film.addEventListener('timeupdate', at);
-        film.addEventListener('playing', () => requestAnimationFrame(at));
-        film.addEventListener('emptied', () => set(0));
-    }
-</script>
-
 <style>
     .emblem { display: block; width: 64px; height: auto; margin-bottom: 1.5rem; }
     @media (max-height: 780px) {
         .emblem { width: 40px; margin-bottom: 1rem; }
     }
-
-    /* ── THE CHAPTER LINE ── the standing line and the three chapter names share one place
-       and change by opacity only */
-    :global(.slide-say) .chapters { display: grid; }
-    .ch { grid-area: 1 / 1; opacity: 0; transition: opacity 500ms ease; }
-    .ch-rest, .ch.on { opacity: 1; }
-    .chapters.playing .ch-rest { opacity: 0; }
-    .ch b { font-weight: 500; color: var(--gold); margin-right: 1.1em; }
 
     /* ── FLAGSHIP: GRIFFIN ── one screen: the line, and the product at full size,
        running off the right edge so its text can be read */
@@ -142,15 +106,11 @@ import PhotoSlide from '../components/PhotoSlide.astro';
     /* ── PHONES ── */
     @media (max-width: 900px) {
         .emblem { width: 52px; margin-bottom: 1.1rem; }
-        .wide-only { display: none; }
-        .route-line .live { white-space: nowrap; }
         .flag-tag, .flag-link { font-size: 0.7rem; letter-spacing: 0.18em; }
         .flag-link { display: inline-flex; align-items: center; min-height: 44px; margin-top: 0.25rem; }
         .flagship h2 { font-size: clamp(2.3rem, 9.5vw, 3rem); }
         .flagship p { font-size: 1.08rem; }
     }
-
-    @media (max-width: 380px) { :global(.slide-say) .route-line { letter-spacing: 0.11em; } }
 
     @media (max-width: 992px) {
         .flagship { grid-template-columns: 1fr; min-height: 0; padding: 0; }
