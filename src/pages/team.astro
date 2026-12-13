@@ -2,13 +2,8 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PhotoSlide from '../components/PhotoSlide.astro';
 import Lines from '../components/Lines.astro';
-import BioModal from '../components/BioModal.astro';
-import NishankBioModal from '../components/NishankBioModal.astro';
-import HassanBioModal from '../components/HassanBioModal.astro';
+import BioDialog from '../components/BioDialog.astro';
 import { team } from '../data/team';
-
-// the bio dialogs are opened by name: openAdamBio(), openHassanBio(), openNishankBio()
-const opener = (name: string) => { const f = name.split(/[\s.]/)[0]; return `open${f.charAt(0).toUpperCase() + f.slice(1).toLowerCase()}Bio()`; };
 ---
 
 <BaseLayout title="Team | Levenhall" description="Levenhall's leadership: former intelligence, military, diplomatic and government professionals.">
@@ -22,7 +17,7 @@ const opener = (name: string) => { const f = name.split(/[\s.]/)[0]; return `ope
         <ul class="slide-strip people" slot="strip" style="--cells: 3">
             {team.map(m => (
                 <li>
-                    <button type="button" class="person" onclick={opener(m.name)} aria-label={`${m.name}, ${m.title}. Read bio.`}>
+                    <button type="button" class="person" data-bio={m.id} aria-haspopup="dialog" aria-label={`${m.name}, ${m.title}. Read bio.`}>
                         <img src={m.photo} alt="" width="96" height="96" loading="eager" decoding="async">
                         <span class="person-text">
                             <span class="t">{m.name}</span>
@@ -35,9 +30,7 @@ const opener = (name: string) => { const f = name.split(/[\s.]/)[0]; return `ope
         </ul>
     </PhotoSlide>
 
-    <BioModal />
-    <NishankBioModal />
-    <HassanBioModal />
+    <BioDialog />
 
 </BaseLayout>
 
