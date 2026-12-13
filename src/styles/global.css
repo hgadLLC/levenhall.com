@@ -424,8 +424,10 @@ p {
     line-height: 0.98;
     max-width: 11ch;
 }
-.slide-lede { margin-top: 1.5rem; max-width: 40ch; font-size: 1.2rem; line-height: 1.5; color: var(--bone); }
-.slide-note { margin-top: 0.75rem; max-width: 44ch; font-size: 1.05rem; line-height: 1.5; color: var(--silver); }
+/* one sentence, one line: each sentence is its own block and is written short enough to fit */
+.ln { display: block; }
+.slide-lede { margin-top: 1.5rem; font-size: 1.2rem; line-height: 1.5; color: var(--bone); }
+.slide-note { margin-top: 0.75rem; font-size: 1.05rem; line-height: 1.5; color: var(--silver); }
 .slide-acts { margin-top: 2.5rem; display: flex; align-items: center; flex-wrap: wrap; gap: 1rem 2rem; }
 .slide-aside { font-family: var(--mono); font-size: 0.62rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); }
 .slide .btn:active { transform: scale(0.97); }

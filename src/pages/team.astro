@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PhotoSlide from '../components/PhotoSlide.astro';
+import Lines from '../components/Lines.astro';
 import BioModal from '../components/BioModal.astro';
 import NishankBioModal from '../components/NishankBioModal.astro';
 import HassanBioModal from '../components/HassanBioModal.astro';
@@ -14,7 +15,7 @@ const opener = (name: string) => { const f = name.split(/[\s.]/)[0]; return `ope
 
     <PhotoSlide photo="team">
         <h1>The team.</h1>
-        <p class="slide-lede">Former intelligence, military, diplomatic and government professionals who know these markets from inside.</p>
+        <p class="slide-lede"><Lines text="From intelligence, defense and diplomacy. We know these markets from inside." /></p>
         <div class="slide-acts">
             <a href="https://calendly.com/hgad-levenhall/30min" class="btn btn-primary" target="_blank" rel="noopener noreferrer">Request a Briefing</a>
         </div>

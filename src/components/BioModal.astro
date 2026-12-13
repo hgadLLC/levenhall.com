@@ -17,7 +17,7 @@
         <div class="bio-modal-body">
             <div class="bio-section-label">Background</div>
             <p class="bio-text">
-                Adam Leslie's career spans sovereign intelligence service, diplomatic engagement, military aviation, executive nonprofit leadership, and U.S. government market architecture. He operates within the upper tier of independent national security strategists in Washington, DC, retained for judgment, structural insight, and disciplined execution in high-consequence environments.
+                <span class="ln"><span class="ln">Adam Leslie's career spans sovereign intelligence service, diplomatic engagement, military aviation, executive nonprofit leadership, and U.S. government market architecture.</span></span> <span class="ln"><span class="ln">He operates within the upper tier of independent national security strategists in Washington, DC, retained for judgment, structural insight, and disciplined execution in high-consequence environments.</span></span>
             </p>
 
             <div class="bio-section-label">Advisory Domains</div>
@@ -194,6 +194,10 @@
         border-bottom: 1px solid rgba(30, 58, 95, 0.1);
     }
 
+    .bio-text :global(.ln), .bio-text .ln { display: block; }
+    .bio-text .ln + .ln { margin-top: 0.7rem; }
+    /* each sentence starts its own line, with air between them */
+    .bio-text .ln + .ln { margin-top: 0.7rem; }
     .bio-text {
         font-size: 0.95rem;
         color: #444;

@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Lines from '../components/Lines.astro';
 ---
 
 <BaseLayout title="Angleton | Levenhall" description="Angleton is Levenhall's AI Chief of Intelligence. It sets intelligence requirements, checks what the firm already holds, assesses what comes back and says what it means for the decision.">
@@ -88,7 +89,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                         <span class="brand-word">Angleton</span>
                     </div>
                     <h1>Levenhall&rsquo;s AI Chief of Intelligence.</h1>
-                    <p class="slide-lede">It turns a question into a sourced answer. People make the final call.</p>
+                    <p class="slide-lede"><Lines text="It turns a question into a sourced answer. People make the final call." /></p>
                     <p class="powers">Powers <span id="bridger">Bridger</span> · <span id="aigis">AIGIS</span> · <span id="intelligence">Intelligence</span></p>
                     <div class="slide-acts">
                         <a href="https://calendly.com/hgad-levenhall/30min" class="btn btn-primary" target="_blank" rel="noopener noreferrer">Request a Briefing</a>
@@ -102,24 +103,24 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                             <span class="brief-tag">Example</span>
                         </header>
                         <span class="brief-k">Question</span>
-                        <p class="brief-q" id="brief-q">We build counter-drone radar in Australia. Does Washington treat us as a foreign supplier?</p>
+                        <p class="brief-q" id="brief-q"><Lines text="We build radar in Australia. Are we a foreign supplier?" /></p>
                         <ol class="brief-list">
                             <li class="brief-e">
                                 <span class="brief-l"><i class="bsq bsq-fact"></i>Fact</span>
-                                <p>By statute, Australia is part of the US National Technology and Industrial Base, with the UK, Canada and New Zealand.</p>
+                                <p><Lines text="US law puts Australia in its industrial base. So are the UK, Canada and New Zealand." /></p>
                                 <span class="brief-s">Source · 10 U.S.C. § 4801</span>
                             </li>
                             <li class="brief-e">
                                 <span class="brief-l"><i class="bsq bsq-inf"></i>Inference</span>
-                                <p>That standing should make the first conversation easier. It does not stand in for a US buyer with a budget.</p>
-                                <span class="brief-s">Basis · The statute defines the base. It awards nothing.</span>
+                                <p><Lines text="That should ease the first conversation. It does not replace a US buyer with a budget." /></p>
+                                <span class="brief-s">Basis · The statute awards nothing.</span>
                             </li>
                             <li class="brief-e">
                                 <span class="brief-l"><i class="bsq bsq-unk"></i>Unknown</span>
-                                <p>Which office would fund this radar this year. Not yet established from public sources. To be asked, not guessed.</p>
+                                <p><Lines text="Which office would fund this radar. Not established from public sources. To be asked, not guessed." /></p>
                             </li>
                         </ol>
-                        <p class="brief-limits"><span>Limits</span>Public sources only. Not legal advice.</p>
+                        <p class="brief-limits"><span>Limits</span>Public sources only, and not legal advice.</p>
                     </div>
                 </aside>
             </div>
@@ -136,15 +137,18 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     (function () {
         var root = document.documentElement, brief = document.getElementById('brief'), q = document.getElementById('brief-q');
         if (!brief || !q || matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
-        var words = q.textContent.trim().split(/\s+/);
-        q.textContent = '';
-        words.forEach(function (w, i) {
-            var s = document.createElement('span');
-            s.className = 'brief-w'; s.textContent = w;
-            q.appendChild(s);
-            if (i < words.length - 1) q.appendChild(document.createTextNode(' '));
+        // each sentence of the question keeps its own line; the words inside it arrive in turn
+        [].forEach.call(q.querySelectorAll('.ln'), function (line) {
+            var words = line.textContent.trim().split(/\s+/);
+            line.textContent = '';
+            words.forEach(function (w, i) {
+                var s = document.createElement('span');
+                s.className = 'brief-w'; s.textContent = w;
+                line.appendChild(s);
+                if (i < words.length - 1) line.appendChild(document.createTextNode(' '));
+            });
         });
-        var ws = [].slice.call(q.children), es = [].slice.call(brief.querySelectorAll('.brief-e, .brief-limits'));
+        var ws = [].slice.call(q.querySelectorAll('.brief-w')), es = [].slice.call(brief.querySelectorAll('.brief-e, .brief-limits'));
         var timers = [], seen = false, running = false;
         function at(ms, fn) { timers.push(setTimeout(fn, ms)); }
         function clear() { timers.forEach(clearTimeout); timers = []; }
@@ -313,7 +317,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     }
     .brief-tag { color: #8b1538; }
     .brief-k { display: block; margin-bottom: 0.5rem; color: #4a5568; }
-    .brief-q { font-family: var(--serif); font-weight: 600; font-size: 1.36rem; line-height: 1.24; letter-spacing: -0.015em; color: #0f1f3a; }
+    .brief-q { font-family: var(--serif); font-weight: 600; font-size: 1.36rem; line-height: 1.28; letter-spacing: -0.015em; color: #0f1f3a; }
     .brief-list { list-style: none; margin: 1.2rem 0 0; padding: 0; border-top: 1px solid #0f1f3a; }
     .brief-e { padding: 0.8rem 0 0.85rem; border-bottom: 1px solid #e2e4e8; }
     .brief-l { display: flex; align-items: center; gap: 0.55rem; margin-bottom: 0.45rem; color: #8b1538; }

@@ -1,0 +1,7 @@
+---
+// One rule for every page: a sentence is one line, and a new sentence starts a new line.
+// Give the text as written; each sentence comes back as its own block.
+interface Props { text: string }
+const parts = Astro.props.text.split(/(?<=[.?!])\s+/).filter(Boolean);
+---
+{parts.map(s => <span class="ln">{s}</span>)}

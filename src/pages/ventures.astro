@@ -1,23 +1,24 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PhotoSlide from '../components/PhotoSlide.astro';
+import Lines from '../components/Lines.astro';
 ---
 
 <BaseLayout title="Ventures | Levenhall" description="Levenhall Ventures takes equity in allied defense and government technology companies in exchange for the work of entering the US federal market.">
 
     <PhotoSlide photo="ventures">
         <h1>We don&rsquo;t write checks.</h1>
-        <p class="slide-lede">Levenhall Ventures takes allied defense and government technology companies into the US federal market, and is paid in equity.</p>
-        <p class="slide-note">No fees. No retainers. We earn when the company does.</p>
+        <p class="slide-lede"><Lines text="We do the work of US market entry. We are paid in equity." /></p>
+        <p class="slide-note"><Lines text="No fees and no retainers. We earn when the company does." /></p>
         <div class="slide-acts">
             <a href="mailto:hgad@levenhall.com?subject=Levenhall%20Ventures%3A%20partnership" class="btn btn-primary">Apply for Partnership</a>
             <span class="slide-aside">Applications are open all year.</span>
         </div>
         <ol class="slide-strip" slot="strip" style="--cells: 4">
-            <li><span class="k">Who it is for</span><p>Companies from allied nations with a working product and a customer at home.</p></li>
-            <li><span class="k">Where we focus</span><p>AI, cybersecurity, ISR, logistics, critical infrastructure and other dual-use technology.</p></li>
-            <li><span class="k">What we do</span><p>Market intelligence, entry strategy and the contracting route, worked alongside your team.</p></li>
-            <li><span class="k">What we take</span><p>Equity in place of fees. We are not a fund, and no capital changes hands.</p></li>
+            <li><span class="k">Who it is for</span><p><Lines text="Companies from allied nations. A working product. A customer at home." /></p></li>
+            <li><span class="k">Where we focus</span><p><Lines text="AI, cyber, ISR, logistics. Critical infrastructure. Other dual-use technology." /></p></li>
+            <li><span class="k">What we do</span><p><Lines text="Market intelligence. Entry strategy. The contracting route." /></p></li>
+            <li><span class="k">What we take</span><p><Lines text="Equity in place of fees. We are not a fund. No capital changes hands." /></p></li>
         </ol>
     </PhotoSlide>
 
