@@ -1,12 +1,11 @@
 ---
 // The footer says only what the header does not: who the firm is on paper, where it is,
-// and the one link that leaves the site. The pages are in the header and stay there.
+// and the one link that leaves the site. The pages and the name are in the header and stay there.
 const year = new Date().getFullYear();
 ---
 
 <footer>
     <div class="footer-inner">
-        <img src="/images/levenhall-wordmark.png" alt="Levenhall" class="footer-logo" width="2000" height="148">
         <p class="footer-facts">
             <span>Washington, DC</span>
             <span><span class="cred-label">UEI</span>Z4N8GQNVG826</span>
@@ -25,7 +24,6 @@ const year = new Date().getFullYear();
         max-width: 1200px; margin: 0 auto; padding: 1.75rem 2rem;
         display: flex; align-items: center; gap: 1rem 2.5rem;
     }
-    .footer-logo { height: 16px; width: auto; filter: brightness(0) invert(1); opacity: 0.7; }
     .footer-inner p {
         margin: 0; display: flex; align-items: center; flex-wrap: wrap; gap: 0.25rem 1.75rem;
         font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.08em; color: var(--muted);
@@ -37,7 +35,6 @@ const year = new Date().getFullYear();
 
     @media (max-width: 768px) {
         .footer-inner { display: block; padding: 1.75rem 1.25rem calc(1rem + env(safe-area-inset-bottom)); }
-        .footer-logo { display: block; margin-bottom: 1.1rem; }
         .footer-inner p { font-size: 0.74rem; line-height: 1.9; gap: 0 1.5rem; }
         /* the place on its own line, the two registration numbers together on the next */
         .footer-facts > span:first-child { flex-basis: 100%; }

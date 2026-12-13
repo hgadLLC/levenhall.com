@@ -10,7 +10,6 @@ import PhotoSlide from '../components/PhotoSlide.astro';
         <div class="intro-sheet">
             <div class="intro-still texture-grain">
                 <div class="intro-block">
-                    <span class="route-line intro-route">Levenhall / J2 / Intelligence <span class="live">●</span></span>
                     <div class="intro-name-row">
                         <img src="/images/angleton-rose.webp" alt="" class="intro-rose" width="88" height="88" />
                         <span class="intro-name"><span class="intro-name-text">Angleton</span><span class="intro-bar"></span></span>
@@ -34,7 +33,7 @@ import PhotoSlide from '../components/PhotoSlide.astro';
         root.classList.add('intro-on');
 
         function q(c) { return intro.querySelector(c); }
-        var sheet = q('.intro-sheet'), still = q('.intro-still'), route = q('.intro-route'), rose = q('.intro-rose'),
+        var sheet = q('.intro-sheet'), still = q('.intro-still'), rose = q('.intro-rose'),
             text = q('.intro-name-text'), bar = q('.intro-bar'), states = q('.intro-states'),
             unk = q('.st-unknown'), inf = q('.st-inference'), fact = q('.st-fact'), fill = q('.st-fact b');
         var OUT = 'cubic-bezier(0.23, 1, 0.32, 1)', INOUT = 'cubic-bezier(0.77, 0, 0.175, 1)';
@@ -59,7 +58,6 @@ import PhotoSlide from '../components/PhotoSlide.astro';
 
         function start() {
             if (over) return;
-            play(route, [{ opacity: 0 }, { opacity: 1 }], { duration: 300, easing: 'ease' });
             play(rose, [{ opacity: 0, transform: 'scale(.96)', filter: 'blur(10px)' }, { opacity: 1, transform: 'scale(1)', filter: 'blur(0px)' }], { duration: 600, delay: 80, easing: OUT });
             play(states, [{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: 200, easing: 'ease' });
             // the redaction bar lays down, then lifts off the name
@@ -81,7 +79,6 @@ import PhotoSlide from '../components/PhotoSlide.astro';
     </script>
 
     <PhotoSlide photo="angleton">
-        <span class="route-line">Levenhall / J2 / Intelligence Suite <span class="live">●</span></span>
         <div class="brand-row">
             <img src="/images/angleton-rose.webp" alt="" class="brand-mark" width="56" height="56" aria-hidden="true" />
             <span class="brand-word">Angleton</span>
@@ -141,7 +138,6 @@ import PhotoSlide from '../components/PhotoSlide.astro';
         flex-direction: column;
         gap: 2rem;
     }
-    .intro-route { opacity: 0; }
     .intro-name-row { display: flex; align-items: center; gap: 1.6rem; }
     .intro-rose {
         width: 88px;
