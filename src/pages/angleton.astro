@@ -1,6 +1,5 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import PhotoSlide from '../components/PhotoSlide.astro';
 ---
 
 <BaseLayout title="Angleton | Levenhall" description="Angleton is Levenhall's AI Chief of Intelligence. It sets intelligence requirements, checks what the firm already holds, assesses what comes back and says what it means for the decision.">
@@ -78,24 +77,101 @@ import PhotoSlide from '../components/PhotoSlide.astro';
     })();
     </script>
 
-    <PhotoSlide photo="angleton">
-        <div class="brand-row">
-            <img src="/images/angleton-rose.webp" alt="" class="brand-mark" width="56" height="56" aria-hidden="true" />
-            <span class="brand-word">Angleton</span>
+    <!-- The picture on this tab is the product's own output: a brief in Angleton's house
+         style. It is an example, says so, and states only what its cited source states. -->
+    <section class="slide ang">
+        <div class="slide-main">
+            <div class="slide-inner">
+                <div class="slide-say">
+                    <div class="brand-row">
+                        <img src="/images/angleton-rose.webp" alt="" class="brand-mark" width="56" height="56" aria-hidden="true" />
+                        <span class="brand-word">Angleton</span>
+                    </div>
+                    <h1>Levenhall&rsquo;s AI Chief of Intelligence.</h1>
+                    <p class="slide-lede">It turns a question into a sourced answer. People make the final call.</p>
+                    <p class="powers">Powers <span id="bridger">Bridger</span> · <span id="aigis">AIGIS</span> · <span id="intelligence">Intelligence</span></p>
+                    <div class="slide-acts">
+                        <a href="https://calendly.com/hgad-levenhall/30min" class="btn btn-primary" target="_blank" rel="noopener noreferrer">Request a Briefing</a>
+                        <a href="/griffin" class="mono-link">Griffin, the investigation suite →</a>
+                    </div>
+                </div>
+                <aside class="brief" id="brief" aria-label="An example of an Angleton answer">
+                    <div class="brief-page">
+                        <header class="brief-head">
+                            <span class="brief-id"><img src="/images/angleton-rose.webp" alt="" width="28" height="28" /><span>Angleton</span></span>
+                            <span class="brief-tag">Example</span>
+                        </header>
+                        <span class="brief-k">Question</span>
+                        <p class="brief-q" id="brief-q">We build counter-drone radar in Australia. Does Washington treat us as a foreign supplier?</p>
+                        <ol class="brief-list">
+                            <li class="brief-e">
+                                <span class="brief-l"><i class="bsq bsq-fact"></i>Fact</span>
+                                <p>By statute, Australia is part of the US National Technology and Industrial Base, with the UK, Canada and New Zealand.</p>
+                                <span class="brief-s">Source · 10 U.S.C. § 4801</span>
+                            </li>
+                            <li class="brief-e">
+                                <span class="brief-l"><i class="bsq bsq-inf"></i>Inference</span>
+                                <p>That standing should make the first conversation easier. It does not stand in for a US buyer with a budget.</p>
+                                <span class="brief-s">Basis · The statute defines the base. It awards nothing.</span>
+                            </li>
+                            <li class="brief-e">
+                                <span class="brief-l"><i class="bsq bsq-unk"></i>Unknown</span>
+                                <p>Which office would fund this radar this year. Not yet established from public sources. To be asked, not guessed.</p>
+                            </li>
+                        </ol>
+                        <p class="brief-limits"><span>Limits</span>Public sources only. Not legal advice.</p>
+                    </div>
+                </aside>
+            </div>
         </div>
-        <h1>Levenhall&rsquo;s AI Chief of Intelligence.</h1>
-        <p class="slide-lede">It turns a question into a sourced answer. People make the final call.</p>
-        <p class="powers">Powers <span id="bridger">Bridger</span> · <span id="aigis">AIGIS</span> · <span id="intelligence">Intelligence</span></p>
-        <div class="slide-acts">
-            <a href="https://calendly.com/hgad-levenhall/30min" class="btn btn-primary" target="_blank" rel="noopener noreferrer">Request a Briefing</a>
-            <a href="/griffin" class="mono-link">Griffin, the investigation suite →</a>
-        </div>
-        <ol class="slide-strip strip-mid states" slot="strip" style="--cells: 3">
+        <ol class="slide-strip strip-mid states" style="--cells: 3">
             <li><span class="k"><i class="sq sq-fact"></i>Fact</span><p>Stated with its source.</p></li>
             <li><span class="k"><i class="sq sq-inf"></i>Inference</span><p>Marked as one, with its basis.</p></li>
             <li><span class="k"><i class="sq sq-unk"></i>Unknown</span><p>Said plainly, never filled in.</p></li>
         </ol>
-    </PhotoSlide>
+    </section>
+    <script is:inline>
+    // The brief writes itself: the question arrives word by word, then fact, inference and
+    // unknown in turn. Opacity and transform only. On a desk it holds, clears and runs again. With reduced motion nothing here runs and the whole brief simply shows.
+    (function () {
+        var root = document.documentElement, brief = document.getElementById('brief'), q = document.getElementById('brief-q');
+        if (!brief || !q || matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+        var words = q.textContent.trim().split(/\s+/);
+        q.textContent = '';
+        words.forEach(function (w, i) {
+            var s = document.createElement('span');
+            s.className = 'brief-w'; s.textContent = w;
+            q.appendChild(s);
+            if (i < words.length - 1) q.appendChild(document.createTextNode(' '));
+        });
+        var ws = [].slice.call(q.children), es = [].slice.call(brief.querySelectorAll('.brief-e, .brief-limits'));
+        var timers = [], seen = false, running = false;
+        function at(ms, fn) { timers.push(setTimeout(fn, ms)); }
+        function clear() { timers.forEach(clearTimeout); timers = []; }
+        function run() {
+            clear(); running = true;
+            var t = 250;
+            ws.forEach(function (w) { at(t, function () { w.classList.add('in'); }); t += 55; });
+            t += 450;
+            es.forEach(function (e) { at(t, function () { e.classList.add('in'); }); t += 750; });
+            // a phone writes it once and leaves it; a desk holds it long enough to read, then writes it again
+            if (matchMedia('(max-width: 900px)').matches) return;
+            at(t + 16000, function () {
+                ws.concat(es).forEach(function (n) { n.classList.remove('in'); });
+                at(900, cycle);
+            });
+        }
+        // wait for the opening to finish, and never run where nobody is looking
+        function cycle() {
+            running = false;
+            if (!seen || document.hidden || root.classList.contains('intro-on')) { at(300, cycle); return; }
+            run();
+        }
+        root.classList.add('brief-live');
+        new IntersectionObserver(function (en) { seen = en[0].isIntersecting; }, { threshold: 0.25 }).observe(brief);
+        cycle();
+    })();
+    </script>
 
 </BaseLayout>
 
@@ -214,5 +290,76 @@ import PhotoSlide from '../components/PhotoSlide.astro';
         .brand-word { font-size: 1.5rem; }
         :global(.slide-say) h1 { font-size: clamp(2.2rem, 9.4vw, 3rem); }
         .powers { margin-top: 1rem; white-space: normal; line-height: 1.9; font-size: 0.7rem; letter-spacing: 0.16em; }
+    }
+
+    /* ── THE BRIEF ── a page in the house style of a Levenhall assessment: cream paper, navy
+       ink, burgundy labels. It runs off the bottom of the slide like a page that continues. */
+    .ang .slide-inner { position: relative; }
+    .brief {
+        position: absolute;
+        /* it stands on the strip and is as tall as what it says, never shorter than the statement */
+        right: 0; bottom: -4rem; min-height: calc(100% + 4rem);
+        width: clamp(20rem, calc(100% - 39rem), 30rem);
+        overflow: hidden;
+        background: #fafaf8;
+        color: #0f1f3a;
+    }
+    .brief-page { padding: 1.4rem 2rem 1.4rem; }
+    .brief-head { display: flex; align-items: center; justify-content: space-between; padding-bottom: 0.9rem; margin-bottom: 1.1rem; border-bottom: 1px solid #e2e4e8; }
+    .brief-id { display: flex; align-items: center; gap: 0.7rem; font-family: var(--serif); font-weight: 600; font-size: 1.05rem; letter-spacing: -0.01em; }
+    .brief-id img { width: 28px; height: 28px; display: block; }
+    .brief-tag, .brief-k, .brief-l, .brief-s, .brief-limits span {
+        font-family: var(--mono); font-size: 0.58rem; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; line-height: 1.4;
+    }
+    .brief-tag { color: #8b1538; }
+    .brief-k { display: block; margin-bottom: 0.5rem; color: #4a5568; }
+    .brief-q { font-family: var(--serif); font-weight: 600; font-size: 1.36rem; line-height: 1.24; letter-spacing: -0.015em; color: #0f1f3a; }
+    .brief-list { list-style: none; margin: 1.2rem 0 0; padding: 0; border-top: 1px solid #0f1f3a; }
+    .brief-e { padding: 0.8rem 0 0.85rem; border-bottom: 1px solid #e2e4e8; }
+    .brief-l { display: flex; align-items: center; gap: 0.55rem; margin-bottom: 0.45rem; color: #8b1538; }
+    .brief-e p { font-size: 0.98rem; line-height: 1.48; color: #0f1f3a; }
+    .brief-s { display: block; margin-top: 0.5rem; color: #4a5568; letter-spacing: 0.14em; }
+    .bsq { width: 9px; height: 9px; border: 1px solid #a8863f; display: block; flex-shrink: 0; }
+    .bsq-fact { background: #a8863f; }
+    .bsq-unk { border-color: #4a5568; }
+    .brief-limits { margin-top: 0.9rem; font-size: 0.82rem; line-height: 1.5; color: #4a5568; }
+    .brief-limits span { margin-right: 0.9rem; color: #8b1538; }
+    /* written on, only where the script has said motion is welcome */
+    :global(html.brief-live) .brief-w { opacity: 0; transition: opacity 220ms ease; }
+    :global(html.brief-live) .brief-e, :global(html.brief-live) .brief-limits {
+        opacity: 0; transform: translateY(8px);
+        transition: opacity 260ms ease, transform 260ms ease;
+    }
+    :global(html.brief-live) .brief-w.in { opacity: 1; }
+    :global(html.brief-live) .brief-e.in, :global(html.brief-live) .brief-limits.in {
+        opacity: 1; transform: none;
+        transition: opacity 520ms cubic-bezier(0.23, 1, 0.32, 1), transform 520ms cubic-bezier(0.23, 1, 0.32, 1);
+    }
+    /* narrow desks: the statement gives the page room */
+    @media (min-width: 901px) and (max-width: 1100px) {
+        .ang .slide-say { max-width: 27rem; }
+        .brief { width: calc(100% - 29rem); }
+    }
+    @media (min-width: 901px) and (max-height: 780px) {
+        .brief { bottom: -2.5rem; min-height: calc(100% + 2.5rem); }
+        .brief-page { padding: 1.2rem 1.6rem 1.4rem; }
+        .brief-head { padding-bottom: 0.8rem; margin-bottom: 1rem; }
+        .brief-q { font-size: 1.14rem; }
+        .brief-list { margin-top: 1rem; }
+        .brief-e { padding: 0.7rem 0 0.75rem; }
+        .brief-e p { font-size: 0.88rem; line-height: 1.42; }
+        .brief-s { margin-top: 0.35rem; }
+        .brief-limits { display: none; }
+        .brief-e:last-child { border-bottom: none; }
+    }
+    /* phones: no film band on this tab; the statement comes first and the brief follows it */
+    @media (max-width: 900px) {
+        .ang .slide-main { padding-top: calc(72px + 2rem); padding-bottom: 0; }
+        .ang .slide-say { max-width: 34rem; }
+        .brief { position: static; width: auto; min-height: 0; margin: 2.25rem -1.25rem 0; }
+        .brief-page { padding: 1.5rem 1.25rem 1.75rem; }
+        .brief-q { font-size: 1.3rem; }
+        .brief-tag, .brief-k, .brief-l, .brief-s, .brief-limits span { font-size: 0.66rem; letter-spacing: 0.16em; }
+        .brief-e p { font-size: 1rem; }
     }
 </style>
