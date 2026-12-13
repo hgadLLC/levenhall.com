@@ -1,5 +1,6 @@
 export interface Photo {
-    /** name under /video/<name>.mp4 (the loop) and /images/photo/<name>-1280.webp, -1920.webp (the frame the film starts on) */
+    /** name under /video/<name>.mp4 (the loop) and /images/photo/<name>-1280.webp, -1920.webp (the frame the film starts on);
+     *  <name>-m.mp4 and <name>-m.webp are the phone versions, 1280 wide, with the navy tone in the file */
     file: string;
     alt: string;
     /** where the footage came from; a record, not shown on the page */
@@ -8,7 +9,7 @@ export interface Photo {
     start?: number;
     /** object-position on wide screens, when the centre is not right */
     pos?: string;
-    /** object-position on phones, where only a middle slice of the frame shows */
+    /** object-position on phones, when the centre of the band is not right */
     posPhone?: string;
 }
 
@@ -32,7 +33,7 @@ const ASSAULT = 'US Army. ' + C + 'Swift_Response_25_Air_Assault_Operations_(963
 
 export const photos: Record<string, Photo> = {
     // the opening cut also uses FORMATION and CYBER
-    home: { file: 'home', source: CAPITOL + ' | ' + FORMATION + ' | ' + CYBER, alt: 'The United States Capitol at dawn.', posPhone: '72% 50%' },
+    home: { file: 'home', source: CAPITOL + ' | ' + FORMATION + ' | ' + CYBER, alt: 'The United States Capitol at dawn.' },
     about: { file: 'about', source: CYBER, alt: 'A soldier\u2019s hands at a laptop.' },
     practice: { file: 'practice', source: F35, alt: 'An F-35 taking fuel from a tanker over the sea.' },
     ventures: { file: 'ventures', source: USV, alt: 'An unmanned naval boat running at speed across a harbour.' },

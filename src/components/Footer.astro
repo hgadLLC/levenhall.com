@@ -12,17 +12,17 @@ const year = new Date().getFullYear();
             </div>
             <div class="footer-section">
                 <h4>Company</h4>
-                <a href="/about">About</a>
-                <a href="/team">Team</a>
-                <a href="/partners">Partners</a>
-                <a href="/ventures">Ventures</a>
+                <a href="/about" style="--o: 1">About</a>
+                <a href="/team" style="--o: 5">Team</a>
+                <a href="/partners" style="--o: 6">Partners</a>
+                <a href="/ventures" style="--o: 4">Ventures</a>
             </div>
             <div class="footer-section">
                 <h4>Products</h4>
-                <a href="/griffin">Griffin</a>
-                <a href="/angleton">Angleton</a>
+                <a href="/griffin" style="--o: 2">Griffin</a>
+                <a href="/angleton" style="--o: 3">Angleton</a>
             </div>
-            <div class="footer-section">
+            <div class="footer-section wide-only">
                 <h4>Practice</h4>
                 <a href="/about#market-intelligence">Market Intelligence</a>
                 <a href="/about#advisory">Market Entry</a>
@@ -32,9 +32,9 @@ const year = new Date().getFullYear();
             </div>
             <div class="footer-section">
                 <h4>Connect</h4>
-                <a href="/contact">Contact</a>
-                <a href="https://calendly.com/hgad-levenhall/30min" target="_blank" rel="noopener noreferrer">Schedule Consultation</a>
-                <a href="https://www.linkedin.com/in/adamjpleslie/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                <a href="/contact" style="--o: 7">Contact</a>
+                <a href="https://calendly.com/hgad-levenhall/30min" target="_blank" rel="noopener noreferrer" class="wide-only">Schedule Consultation</a>
+                <a href="https://www.linkedin.com/in/adamjpleslie/" target="_blank" rel="noopener noreferrer" style="--o: 8">LinkedIn</a>
             </div>
         </div>
         <div class="footer-bottom">
@@ -43,7 +43,7 @@ const year = new Date().getFullYear();
                 <span><span class="cred-label">UEI</span> Z4N8GQNVG826</span>
                 <span class="cred-sep">·</span>
                 <span><span class="cred-label">CAGE</span> 20CN1</span>
-                <span class="cred-sep">·</span>
+                <span class="cred-sep cred-sep-end">·</span>
                 <span>&copy; {year} Levenhall LLC. All rights reserved.</span>
             </p>
         </div>
@@ -154,19 +154,28 @@ const year = new Date().getFullYear();
         opacity: 0.5;
     }
 
+    /* Phones: the footer is the header's links again in two short columns, then one
+       line of who we are. The descriptions and the practice list stay on the pages. */
     @media (max-width: 768px) {
+        .footer-inner { padding: 2.25rem 1.25rem 0; }
         .footer-grid {
             grid-template-columns: 1fr 1fr;
-            gap: 2rem;
+            grid-template-rows: auto repeat(4, auto);
+            grid-auto-flow: column;
+            gap: 0 1.5rem;
+            padding-bottom: 1.25rem;
         }
-        .footer-brand {
-            grid-column: 1 / -1;
-        }
+        .footer-brand { grid-column: 1 / -1; grid-row: 1; }
+        .footer-logo { height: 16px; margin-bottom: 1.25rem; display: block; }
+        .footer-description, .footer-section h4, .footer-section.wide-only, .footer-section a.wide-only { display: none; }
+        .footer-section { display: contents; }
+        /* each link is a full-height row for a thumb */
+        .footer-section a { order: var(--o); display: flex; align-items: center; min-height: 44px; margin-bottom: 0; font-size: 0.98rem; color: var(--silver); }
+        .footer-bottom { display: block; padding: 1.25rem 0 calc(1.5rem + env(safe-area-inset-bottom)); }
+        .footer-route { font-size: 0.68rem; letter-spacing: 0.1em; line-height: 1.7; white-space: nowrap; }
+        .footer-credentials { margin-top: 0.6rem !important; font-size: 0.7rem; line-height: 1.9; }
+        .footer-credentials > span:last-child { display: block; }
+        .footer-credentials .cred-sep-end { display: none; }
     }
-
-    @media (max-width: 480px) {
-        .footer-grid {
-            grid-template-columns: 1fr;
-        }
-    }
+    @media (max-width: 370px) { .footer-route { font-size: 0.62rem; letter-spacing: 0.06em; } }
 </style>

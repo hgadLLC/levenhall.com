@@ -154,9 +154,27 @@ const sampleCase = '3d65c0ef618241c1b767b7a5f3d31f1e'; // the sample case in the
             h1, h2 { font-size: 30px; }
             .acts { flex-direction: column; align-items: stretch; gap: 18px; }
             .acts .go { width: 100%; }
-            .acts .text-link { align-self: flex-start; display: inline-flex; align-items: center; min-height: 44px; }
             .shot { max-width: none; }
+            /* each picture is cut to the part its line is about: the first keeps the case and its
+               status, the rest start at the tab that is open */
+            .shot img { width: 100%; aspect-ratio: 780 / 640; object-fit: cover; object-position: 0 71.6%; }
+            .beat:first-child .shot img { aspect-ratio: 4 / 5; object-position: top; }
+            .beat { padding: 40px 0 44px; }
+            .beat:first-child { padding-top: 28px; }
+            .shot { margin-top: 24px; }
+            /* the one action stays in reach down the whole page */
+            .acts { position: sticky; bottom: 0; z-index: 5; margin: 0 calc(var(--edge) * -1); padding: 12px var(--edge) calc(12px + env(safe-area-inset-bottom)); background: var(--bg); border-top: 1px solid var(--hair); }
+            .acts .go { height: 48px; font-size: 15px; }
+            .acts .text-link { display: none; }
+            footer .wrap { display: flex; flex-wrap: wrap; align-items: center; column-gap: 20px; padding-top: 8px; padding-bottom: calc(8px + env(safe-area-inset-bottom)); }
+            footer .wrap > * { display: inline-flex; align-items: center; min-height: 44px; }
+            footer .sep { display: none; }
         }
+        .shot-note { margin-top: 12px; font-size: 13px; line-height: 1.5; color: var(--ink-3); max-width: 44ch; }
+        .beat .shot-note { font-size: 13px; color: var(--ink-3); margin-top: 12px; }
+        .phone-only { display: none; }
+        @media (max-width: 640px) { .phone-only { display: inline-flex; } }
+        @media (min-width: 900px) { html.pin .shot-note { display: none; } }
         @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 
         /* Intro. The crest and the name open the page, then travel to their place
@@ -277,6 +295,7 @@ const sampleCase = '3d65c0ef618241c1b767b7a5f3d31f1e'; // the sample case in the
                             <a class="shot" href="/dco/demo/" aria-label={'Open the demo. Shown: ' + b.alt}>
                                 <img src={'/dco/demo/screens/' + b.shot} width={b.w} height={b.h} alt={b.alt} loading={i === 0 ? 'eager' : 'lazy'} decoding="async">
                             </a>
+                            {i === 0 && <p class="shot-note">Griffin itself, on a sample case. The people and their words are invented.</p>}
                         </section>
                     ))}
                 </div>
@@ -303,7 +322,7 @@ const sampleCase = '3d65c0ef618241c1b767b7a5f3d31f1e'; // the sample case in the
 </main>
 
 <footer>
-    <div class="wrap">&copy; 2026 Levenhall LLC &middot; <a class="text-link" href="/">levenhall.com</a> &middot; <a class="text-link" href="/contact">Contact</a></div>
+    <div class="wrap"><span>&copy; 2026 Levenhall LLC</span> <span class="sep">&middot;</span> <a class="text-link" href="/">levenhall.com</a> <span class="sep">&middot;</span> <a class="text-link" href="/contact">Contact</a> <a class="text-link phone-only" href="mailto:hgad@levenhall.com?subject=Griffin%20briefing">hgad@levenhall.com</a></div>
 </footer>
 
 <script is:inline>

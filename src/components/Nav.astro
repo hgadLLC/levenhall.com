@@ -155,14 +155,15 @@ const inProducts = products.some(p => at(p.href));
         .nav-cta { display: none; }
         .nav-contact-mobile { display: block; }
         .nav-menu {
-            position: fixed; top: 72px; left: 0; right: 0; max-height: calc(100vh - 72px); overflow-y: auto;
-            background: var(--n-ink); border-bottom: 1px solid var(--n-hair);
-            flex-direction: column; align-items: stretch; gap: 0; margin: 0; padding: 0.5rem 1.25rem 1.5rem;
+            position: fixed; top: 72px; left: 0; right: 0; bottom: 0; overflow-y: auto; overscroll-behavior: contain;
+            background: var(--n-ink);
+            flex-direction: column; align-items: stretch; gap: 0; margin: 0; padding: 0.5rem 1.25rem calc(1.5rem + env(safe-area-inset-bottom));
             opacity: 0; visibility: hidden; transform: translateY(-8px);
             transition: opacity 200ms cubic-bezier(0.23, 1, 0.32, 1), transform 200ms cubic-bezier(0.23, 1, 0.32, 1), visibility 0s linear 200ms;
         }
         .nav-menu.open { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
-        .nav-container { padding: 0 1.25rem; }
+        .nav-container { padding: 0 1.25rem; gap: 1rem; }
+        .nav-logo { flex: 0 1 auto; min-width: 0; }
         .nav-link { width: 100%; height: 52px; padding: 0; font-size: 0.8rem; }
         .nav-menu > li + li { border-top: 1px solid rgba(42, 53, 72, 0.55); }
         /* the two products sit open in the list, under their label */
@@ -174,6 +175,10 @@ const inProducts = products.some(p => at(p.href));
         .nav-prod { padding: 0.75rem 0; }
         .nav-prod + .nav-prod { border-top: 0; }
     }
+    /* the wordmark gives way before the menu button does */
+    @media (max-width: 420px) { .nav-logo-img { height: 20px; } }
+    @media (max-width: 380px) { .nav-logo-img { height: 18px; } }
+    @media (max-width: 340px) { .nav-logo-img { height: 16px; } }
     @media (prefers-reduced-motion: reduce) {
         .nav-panel, .nav-menu { transform: none !important; }
     }

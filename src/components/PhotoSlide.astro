@@ -9,12 +9,18 @@ const style = [p.pos && `--pos: ${p.pos}`, p.posPhone && `--pos-phone: ${p.posPh
 ---
 <section class:list={['slide', { 'has-lens': lens, second }]} id={id}>
     <figure class="slide-photo" style={style}>
-        <img class="slide-still" src={`${base}-1920.webp`} srcset={srcset} sizes="100vw" alt={p.alt} fetchpriority={second ? undefined : 'high'} loading={second ? 'lazy' : undefined} decoding="async" />
-        <video class="slide-film" muted loop playsinline preload="none" data-src={`/video/${p.file}.mp4`} data-start={p.start} aria-hidden="true" tabindex="-1"></video>
+        <picture>
+            <source media="(max-width: 900px)" srcset={`${base}-m.webp`} />
+            <img class="slide-still" src={`${base}-1920.webp`} srcset={srcset} sizes="100vw" alt={p.alt} fetchpriority={second ? undefined : 'high'} loading={second ? 'lazy' : undefined} decoding="async" />
+        </picture>
+        <video class="slide-film" muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" data-src={`/video/${p.file}.mp4`} data-src-m={`/video/${p.file}-m.mp4`} data-start={p.start} aria-hidden="true" tabindex="-1"></video>
         {intro && (
             <div class="slide-intro" aria-hidden="true">
-                <img src={`/images/photo/${intro}-1920.webp`} srcset={`/images/photo/${intro}-1280.webp 1280w, /images/photo/${intro}-1920.webp 1920w`} sizes="100vw" alt="" decoding="async" />
-                <video class="slide-intro-film" muted playsinline preload="none" data-src={`/video/${intro}.mp4`} tabindex="-1"></video>
+                <picture>
+                    <source media="(max-width: 900px)" srcset={`/images/photo/${intro}-m.webp`} />
+                    <img src={`/images/photo/${intro}-1920.webp`} srcset={`/images/photo/${intro}-1280.webp 1280w, /images/photo/${intro}-1920.webp 1920w`} sizes="100vw" alt="" decoding="async" />
+                </picture>
+                <video class="slide-intro-film" muted playsinline disablepictureinpicture disableremoteplayback preload="none" data-src={`/video/${intro}.mp4`} data-src-m={`/video/${intro}-m.mp4`} tabindex="-1"></video>
             </div>
         )}
         {lens && <canvas class="slide-lens" aria-hidden="true"></canvas>}
@@ -28,22 +34,33 @@ const style = [p.pos && `--pos: ${p.pos}`, p.posPhone && `--pos-phone: ${p.posPh
 </section>
 
 <script>
-    // Film: plays over the still once it can, on wide screens only, never with reduced
-    // motion or data saver, and pauses whenever its slide is off screen.
+    // Film: plays over the still once it can, never with reduced motion or data saver,
+    // and pauses whenever its slide is off screen. Phones get a smaller file that carries
+    // the navy tone itself, so nothing on a phone depends on a filter or a blend.
     const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const saver = (navigator as any).connection?.saveData === true;
+    const phone = matchMedia('(max-width: 900px)');
     document.querySelectorAll<HTMLVideoElement>('.slide-film').forEach((v) => {
-        if (calm || saver || !matchMedia('(min-width: 901px)').matches) return;
-        const start = () => {
-            v.src = v.dataset.src!;
+        if (calm || saver) return;
+        let seen = false, begun = false;
+        const pick = () => (phone.matches ? v.dataset.srcM : v.dataset.src)!;
+        const load = () => {
+            v.classList.remove('on');
+            v.src = pick();
             // the still is the frame at data-start, so the first pass begins there
             if (v.dataset.start) v.addEventListener('loadedmetadata', () => { v.currentTime = Number(v.dataset.start); }, { once: true });
             v.addEventListener('playing', () => v.classList.add('on'), { once: true });
+        };
+        const start = () => {
+            begun = true; load();
             new IntersectionObserver(([e]) => {
-                if (e.isIntersecting) v.play().catch(() => {});
+                seen = e.isIntersecting;
+                if (seen) v.play().catch(() => {});
                 else v.pause();
             }, { threshold: 0.05 }).observe(v);
         };
+        // a window dragged across the phone width changes file, so the tone is never doubled or missing
+        phone.addEventListener('change', () => { if (!begun) return; load(); if (seen) v.play().catch(() => {}); });
         // while an opening cut plays above it, the loop waits so the cut loads first
         const opening = document.documentElement.classList.contains('film-on') && v.closest('.slide')!.querySelector('.slide-intro');
         if (opening) setTimeout(start, 2500); else start();

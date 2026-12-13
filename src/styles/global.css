@@ -383,7 +383,8 @@ p {
 .slide.second { min-height: calc(100vh - 72px); min-height: calc(100svh - 72px); }
 .slide.second .slide-main { padding-top: 3rem; }
 .slide-photo { position: absolute; inset: 0; z-index: 0; margin: 0; }
-.slide-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.slide-photo picture { display: contents; }
+.slide-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
 .slide-still, .slide-film { object-position: var(--pos, 50% 50%); }
 .slide-film {
     position: absolute; inset: 0; width: 100%; height: 100%;
@@ -515,21 +516,37 @@ a.v { border-bottom: 1px solid var(--hairline); transition: border-color var(--t
     .slide.second .slide-main { padding-top: 1.5rem; }
 }
 
+/* ── PHONES AND NARROW TABLETS ──
+   The film is a band under the header: the whole frame, sharp, and playing. The statement
+   and its one button sit beneath it, and the details follow in a single column. The phone
+   files carry the navy tone themselves, so no filter or blend is asked of a phone. */
 @media (max-width: 900px) {
-    .slide { min-height: 0; }
+    .slide { min-height: 0; --band: clamp(190px, 33vh, 62vw); }
+    @supports (height: 1svh) { .slide { --band: clamp(190px, 33svh, 62vw); } }
+    .slide-photo { inset: 72px 0 auto 0; height: var(--band); }
+    .slide.second .slide-photo { top: 0; }
     .slide-still, .slide-film { object-position: var(--pos-phone, 50% 50%); }
-    .slide-acts .mono-link { display: inline-flex; align-items: center; min-height: 44px; }
-    .slide-main { min-height: 78svh; flex-direction: column; justify-content: flex-end; align-items: stretch; padding: calc(72px + 2rem) 1.25rem 2rem; }
+    .slide-still, .slide-film, .slide-intro img, .slide-intro video { filter: none; }
+    .slide-photo::before { display: none; }
     .slide-photo::after {
-        background:
-            linear-gradient(0deg, rgba(10, 18, 32, 0.94) 0%, rgba(10, 18, 32, 0.66) 45%, rgba(10, 18, 32, 0.12) 100%);
+        background: linear-gradient(0deg, #0a1220 0%, rgba(10, 18, 32, 0.78) 20%, rgba(10, 18, 32, 0.2) 52%, rgba(10, 18, 32, 0) 70%);
     }
-    .slide-say h1, .slide-say h2 { font-size: clamp(2.6rem, 11vw, 3.4rem); }
-    .slide-lede { font-size: 1.08rem; }
-    .slide-acts { margin-top: 2rem; }
+    .slide-main { display: block; min-height: 0; padding: calc(72px + var(--band) - 2.5rem) 1.25rem 2.25rem; }
+    .slide.second .slide-main { padding-top: calc(var(--band) - 2.5rem); }
+    .slide-say { max-width: 34rem; }
+    .slide-say .route-line { margin-bottom: 1rem; }
+    .slide-say h1, .slide-say h2, .slide-say .cap-t { font-size: clamp(2.5rem, 10.5vw, 3.4rem); line-height: 1; }
+    .slide-tag { font-size: 1.3rem; }
+    .slide-lede { margin-top: 1.25rem; font-size: 1.08rem; }
+    .slide-note { font-size: 1rem; }
+    .slide-acts { margin-top: 1.75rem; gap: 0.5rem 2rem; }
     .slide-acts .btn { width: 100%; text-align: center; }
+    .slide-acts .mono-link { display: inline-flex; align-items: center; min-height: 44px; }
     .slide-strip { grid-template-columns: minmax(0, 1fr); background: var(--ink); padding: 0 1.25rem; min-height: 0; }
     .slide.second { min-height: 0; }
     .slide-strip > * { border-right: none; border-bottom: 1px solid var(--hairline); padding: 1.25rem 0 1.4rem; }
     .slide-strip > *:last-child { border-bottom: none; }
+    /* the small capitals are set for a desk; on a phone they come up to a readable size */
+    .route-line, .slide-aside, .mono-link, .slide-strip .k { font-size: 0.7rem; letter-spacing: 0.16em; }
+    .btn { font-size: 0.76rem; padding-top: 1.15rem; padding-bottom: 1.15rem; }
 }

@@ -6,14 +6,14 @@ import PhotoSlide from '../components/PhotoSlide.astro';
 <BaseLayout title="Levenhall | Market Intelligence Consulting" description="Levenhall is a market intelligence consulting firm serving defense, government, and dual-use markets. Intelligence, market entry, ventures, and proprietary products.">
 
     <!-- ── ONE: the firm ── opens on a short film: Washington, defense, intelligence,
-         then the name and the line. Wide screens only, once a visit, never with reduced
-         motion; any click, key, scroll or touch ends it. -->
+         then the name and the line. Once a visit, never with reduced motion or data
+         saver; any click, key, scroll or touch ends it. On a phone it plays in the band. -->
     <script is:inline>
     (function () {
         var nav = performance.getEntriesByType ? performance.getEntriesByType('navigation')[0] : null;
         var seen = false; try { seen = sessionStorage.getItem('lv-home-film') === '1'; } catch (e) {}
         var type = nav ? nav.type : '';
-        if (!matchMedia('(min-width: 901px)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
         if ((navigator.connection && navigator.connection.saveData) || type === 'back_forward' || location.hash || scrollY > 0) return;
         if (seen && type !== 'reload') return;
         document.documentElement.classList.add('film-on');
@@ -28,7 +28,7 @@ import PhotoSlide from '../components/PhotoSlide.astro';
         </div>
         <div class="end">
             <img src="/images/five-eyes-star.png" alt="Levenhall: five allied nations" class="emblem">
-            <span class="route-line">Market Intelligence · Allied Defense &amp; Dual-Use · <span class="live">● Washington, DC</span></span>
+            <span class="route-line">Market Intelligence · <span class="wide-only">Allied Defense &amp; Dual-Use · </span><span class="live">● Washington, DC</span></span>
             <h1>We know how Washington buys.</h1>
             <p class="editorial-italic slide-tag">Structure, not access.</p>
             <div class="slide-acts">
@@ -108,8 +108,11 @@ import PhotoSlide from '../components/PhotoSlide.astro';
         film.addEventListener('error', skip);
         // a slow connection does not hold the page: no film in four seconds, no film
         later(skip, 4000);
+        // phones play the smaller cut; a window dragged across that width ends the film
+        const phone = matchMedia('(max-width: 900px)');
+        phone.addEventListener('change', skip, { once: true });
         film.preload = 'auto';
-        film.src = film.dataset.src!;
+        film.src = (phone.matches ? film.dataset.srcM : film.dataset.src)!;
         film.play().catch(skip);
     }
 </script>
@@ -230,6 +233,26 @@ import PhotoSlide from '../components/PhotoSlide.astro';
         .flagship:hover .flag-link { color: var(--gold); }
         .flagship:hover .flagship-pic img { border-color: var(--gold); }
     }
+
+    /* ── PHONES ── the captions sit under the band, where the statement will */
+    @media (max-width: 900px) {
+        .emblem { width: 52px; margin-bottom: 1.1rem; }
+        .wide-only { display: none; }
+        .route-line .live { white-space: nowrap; }
+        :global(html.film-on) .caps { top: 3.75rem; bottom: auto; }
+        .cap { top: 0; bottom: auto; }
+        .cap-k { margin-bottom: 0.9rem; font-size: 0.7rem; }
+        .cap-name { gap: 1.25rem; }
+        .name-star { width: 56px; }
+        .name-word { height: auto; width: min(100%, 17rem); }
+        :global(html.film-on) .skip { right: 1.25rem; bottom: calc(1rem + env(safe-area-inset-bottom)); font-size: 0.72rem; }
+        .flag-tag, .flag-link { font-size: 0.7rem; letter-spacing: 0.18em; }
+        .flag-link { display: inline-flex; align-items: center; min-height: 44px; margin-top: 0.25rem; }
+        .flagship h2 { font-size: clamp(2.3rem, 9.5vw, 3rem); }
+        .flagship p { font-size: 1.08rem; }
+    }
+
+    @media (max-width: 380px) { :global(.slide-say) .route-line { letter-spacing: 0.11em; } }
 
     @media (max-width: 992px) {
         .flagship { grid-template-columns: 1fr; min-height: 0; padding: 0; }
