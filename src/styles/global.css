@@ -84,7 +84,7 @@
 /* ── BASE ── */
 html {
     scroll-behavior: smooth;
-    scroll-padding-top: 80px;
+    scroll-padding-top: 72px; /* the header's height: an anchored screen lands flush under it */
 }
 
 body {
@@ -363,4 +363,173 @@ p {
 @media (max-width: 480px) {
     .container { padding: 0 1.2rem; }
     .section { padding: 2.75rem 0; }
+}
+
+/* ── ONE SCREEN PER TAB ──
+   Each tab is a slide: a photograph edge to edge, one statement, one action.
+   Where a tab needs details they sit in one strip along the bottom. */
+.slide {
+    position: relative;
+    isolation: isolate;
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    background: var(--ink);
+    border-bottom: 1px solid var(--hairline);
+    overflow: hidden;
+}
+/* a second screen on a page is entered by scrolling, so it is one window less the header */
+.slide.second { min-height: calc(100vh - 72px); min-height: calc(100svh - 72px); }
+.slide.second .slide-main { padding-top: 3rem; }
+.slide-photo { position: absolute; inset: 0; z-index: 0; margin: 0; }
+.slide-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.slide-still, .slide-film { object-position: var(--pos, 50% 50%); }
+.slide-film {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    object-fit: cover; opacity: 0;
+    transition: opacity 400ms ease;
+}
+.slide-film.on { opacity: 1; }
+/* The opening cut (home): a second film above the loop. It is shown only while the page
+   carries film-on, and fades off the loop when the cut ends (film-out). */
+.slide-intro { display: none; position: absolute; inset: 0; }
+.slide-intro img, .slide-intro video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.slide-intro video { opacity: 0; }
+.slide-intro video.on { opacity: 1; }
+html.film-on .slide-intro, html.film-out .slide-intro { display: block; }
+html.film-fade .slide-intro, html.film-out .slide-intro { opacity: 0; transition: opacity 900ms ease; }
+html.film-out.film-skip .slide-intro { transition-duration: 200ms; }
+/* The lens: the picture is held back, the glass shows it whole. */
+.slide-lens { display: none; }
+/* One tone for every picture: the film keeps its own colour in the file and is shown in the
+   site's navy. The lens on the home page is drawn above the tone, in the film's own colour. */
+.slide-still, .slide-film, .slide-intro img, .slide-intro video { filter: grayscale(1) contrast(1.08) brightness(0.8); }
+.slide-photo { isolation: isolate; }
+.slide-photo::before {
+    content: ''; position: absolute; inset: 0; z-index: 1;
+    background: #16284a; mix-blend-mode: color; pointer-events: none;
+}
+.lens-on .slide-lens {
+    display: block;
+    position: absolute; top: 0; left: 0; z-index: 2;
+    width: 320px; height: 320px;
+    border-radius: 50%;
+    border: 1px solid rgba(201, 169, 97, 0.85);
+    box-shadow: 0 0 0 1px rgba(10, 18, 32, 0.55), 0 0 0 7px rgba(201, 169, 97, 0.07);
+    pointer-events: none;
+    will-change: transform;
+}
+/* The photograph keeps its own colour. It is only darkened where type sits:
+   the left, under the nav, and along the bottom edge. */
+.slide-photo::after {
+    z-index: 1;
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(90deg, rgba(10, 18, 32, 0.9) 0%, rgba(10, 18, 32, 0.74) 28%, rgba(10, 18, 32, 0.22) 56%, rgba(10, 18, 32, 0) 78%),
+        linear-gradient(180deg, rgba(10, 18, 32, 0.75) 0%, rgba(10, 18, 32, 0) 22%),
+        linear-gradient(0deg, rgba(10, 18, 32, 0.8) 0%, rgba(10, 18, 32, 0) 26%);
+}
+.slide-main {
+    position: relative;
+    z-index: 1;
+    flex: 1;
+    display: flex;
+    align-items: flex-end;
+    padding: calc(72px + 3rem) 2rem 4rem;
+}
+.slide-inner { width: 100%; max-width: 1136px; margin: 0 auto; }
+.slide-say { position: relative; max-width: 36rem; }
+.slide-say .route-line { display: block; margin-bottom: 1.5rem; color: var(--muted); }
+.slide-say h1, .slide-say h2, .slide-say .cap-t {
+    font-size: clamp(3.2rem, 6.4vw, 6rem);
+    letter-spacing: -0.03em;
+    word-spacing: 0.08em;
+    line-height: 0.98;
+    max-width: 11ch;
+}
+.slide-tag { margin-top: 1rem; font-size: 1.45rem; line-height: 1.3; }
+.slide-lede { margin-top: 1.5rem; max-width: 40ch; font-size: 1.2rem; line-height: 1.5; color: var(--bone); }
+.slide-note { margin-top: 0.75rem; max-width: 44ch; font-size: 1.05rem; line-height: 1.5; color: var(--silver); }
+.slide-acts { margin-top: 2.5rem; display: flex; align-items: center; flex-wrap: wrap; gap: 1rem 2rem; }
+.slide-aside { font-family: var(--mono); font-size: 0.62rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); }
+.slide .btn:active { transform: scale(0.97); }
+
+/* The strip: up to five cells along the bottom of the slide */
+.slide-strip {
+    position: relative;
+    z-index: 1;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(var(--cells, 5), minmax(0, 1fr));
+    border-top: 1px solid var(--hairline);
+    background: var(--ink);
+    padding: 0 max(2rem, calc((100% - 1136px) / 2));
+    /* the same band on every tab, so the statement and its button sit at one height */
+    min-height: 11rem;
+}
+.slide-strip > * {
+    display: flex;
+    flex-direction: column;
+    padding: 1.75rem 1.5rem 2rem;
+    border-right: 1px solid var(--hairline);
+    text-decoration: none;
+    scroll-margin-top: 96px;
+}
+.slide-strip.strip-mid > * { justify-content: center; }
+.slide-strip > *:first-child { padding-left: 0; }
+.slide-strip > *:last-child { border-right: none; padding-right: 0; }
+.slide-strip .n { display: block; margin-bottom: 0.5rem; line-height: 1; font-family: var(--serif); font-style: italic; font-size: 1.05rem; color: var(--gold); }
+.slide-strip h3, .slide-strip .t { font-family: var(--serif); font-weight: 600; font-size: 1.18rem; letter-spacing: -0.01em; line-height: 1.2; color: var(--bone); }
+.slide-strip p, .slide-strip .p { margin-top: 0.5rem; font-size: 0.92rem; line-height: 1.5; color: var(--silver); }
+.slide-strip .k + p { margin-top: 0; }
+.slide-strip dd { margin: 0; }
+@media (pointer: coarse) { .slide-strip a.v { display: inline-flex; align-items: center; min-height: 44px; } }
+.slide-strip .k { display: block; margin-bottom: 0.75rem; line-height: 1.4; font-family: var(--mono); font-size: 0.58rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
+.slide-strip .v { font-size: 1.02rem; color: var(--bone); text-decoration: none; overflow-wrap: anywhere; }
+@media (min-width: 901px) {
+    .slide-strip.five > * { padding-left: 1.25rem; padding-right: 1.25rem; }
+    .slide-strip.five > *:first-child { padding-left: 0; }
+    .slide-strip.five h3 { font-size: 1.08rem; white-space: nowrap; }
+}
+a.v { border-bottom: 1px solid var(--hairline); transition: border-color var(--t-short); }
+.slide-strip a.cell { transition: background var(--t-short); }
+@media (hover: hover) and (pointer: fine) {
+    a.v:hover { border-color: var(--gold); }
+    .slide-strip a.cell:hover { background: var(--ink-panel); }
+}
+
+/* short windows: give the statement its room back */
+@media (min-width: 901px) and (max-height: 780px) {
+    .slide-main { padding-top: calc(72px + 1.5rem); padding-bottom: 2.5rem; }
+    .slide-say .route-line { margin-bottom: 1rem; }
+    .slide-say h1, .slide-say h2, .slide-say .cap-t { font-size: clamp(3rem, 5.2vw, 4.4rem); }
+    .slide-lede { margin-top: 1rem; }
+    .slide-acts { margin-top: 1.75rem; }
+    .slide-strip { min-height: 9rem; }
+    .slide-strip > * { padding-top: 1.25rem; padding-bottom: 1.4rem; }
+    .slide.second .slide-main { padding-top: 1.5rem; }
+}
+
+@media (max-width: 900px) {
+    .slide { min-height: 0; }
+    .slide-still, .slide-film { object-position: var(--pos-phone, 50% 50%); }
+    .slide-acts .mono-link { display: inline-flex; align-items: center; min-height: 44px; }
+    .slide-main { min-height: 78svh; flex-direction: column; justify-content: flex-end; align-items: stretch; padding: calc(72px + 2rem) 1.25rem 2rem; }
+    .slide-photo::after {
+        background:
+            linear-gradient(0deg, rgba(10, 18, 32, 0.94) 0%, rgba(10, 18, 32, 0.66) 45%, rgba(10, 18, 32, 0.12) 100%);
+    }
+    .slide-say h1, .slide-say h2 { font-size: clamp(2.6rem, 11vw, 3.4rem); }
+    .slide-lede { font-size: 1.08rem; }
+    .slide-acts { margin-top: 2rem; }
+    .slide-acts .btn { width: 100%; text-align: center; }
+    .slide-strip { grid-template-columns: minmax(0, 1fr); background: var(--ink); padding: 0 1.25rem; min-height: 0; }
+    .slide.second { min-height: 0; }
+    .slide-strip > * { border-right: none; border-bottom: 1px solid var(--hairline); padding: 1.25rem 0 1.4rem; }
+    .slide-strip > *:last-child { border-bottom: none; }
 }

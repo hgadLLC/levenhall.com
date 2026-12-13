@@ -9,7 +9,7 @@ export const nations: Nation[] = [
     {
         flag: '🇺🇸',
         name: 'United States',
-        tagline: '$1.5T+ Defense Budget',
+        tagline: 'The destination market',
         description: 'The destination market. Levenhall\'s intelligence and federal market entry practices are anchored here — the world\'s largest and most complex defense procurement environment.',
     },
     {

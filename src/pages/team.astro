@@ -1,52 +1,39 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import PageHeader from '../components/PageHeader.astro';
-import CTASection from '../components/CTASection.astro';
-import TeamCard from '../components/TeamCard.astro';
+import PhotoSlide from '../components/PhotoSlide.astro';
 import BioModal from '../components/BioModal.astro';
 import NishankBioModal from '../components/NishankBioModal.astro';
 import HassanBioModal from '../components/HassanBioModal.astro';
 import { team } from '../data/team';
+
+// the bio dialogs are opened by name: openAdamBio(), openHassanBio(), openNishankBio()
+const opener = (name: string) => { const f = name.split(/[\s.]/)[0]; return `open${f.charAt(0).toUpperCase() + f.slice(1).toLowerCase()}Bio()`; };
 ---
 
-<BaseLayout title="Team | Levenhall" description="Former intelligence, military, diplomatic, and government professionals who understand the defense, government, and dual-use markets we cover from inside.">
+<BaseLayout title="Team | Levenhall" description="Levenhall's leadership: former intelligence, military, diplomatic and government professionals.">
 
-    <PageHeader
-        label="Our Leadership"
-        title="The Team"
-        index="02"
-    />
-
-    <!-- ── ROSTER (STONE — editorial passage for bios) ── -->
-    <section class="section section-stone team-section">
-        <div class="container">
-            <div class="team-intro">
-                <span class="route-line team-route">Levenhall / Leadership / Roster</span>
-                <p>Levenhall's leadership brings direct experience from the <strong>intelligence community</strong>, <strong>military service</strong>, <strong>diplomatic engagement</strong>, <strong>government contracting</strong>, and <strong>allied defense markets</strong>. Our market intelligence work is built on what they know, who they know, and how they read the markets we operate in.</p>
-            </div>
-            <div class="team-grid">
-                {team.map(member => (
-                    <TeamCard
-                        name={member.name}
-                        title={member.title}
-                        photo={member.photo}
-                        linkedin={member.linkedin}
-                        summary={member.summary}
-                        isModalTrigger={member.isModalTrigger}
-                        showSummary={true}
-                    />
-                ))}
-            </div>
-            <p class="selective-note editorial-italic">Engagements are selective and subject to conflict and compliance review.</p>
+    <PhotoSlide photo="team">
+        <span class="route-line">Levenhall / Leadership <span class="live">●</span></span>
+        <h1>The team.</h1>
+        <p class="slide-lede">Former intelligence, military, diplomatic and government professionals who know these markets from inside.</p>
+        <div class="slide-acts">
+            <a href="https://calendly.com/hgad-levenhall/30min" class="btn btn-primary" target="_blank" rel="noopener noreferrer">Request a Briefing</a>
         </div>
-    </section>
-
-    <CTASection
-        heading="Work With Us"
-        description="If you need clearer intelligence on the markets that matter most — or you are an allied firm with technology that serves US defense, national security, or dual-use requirements — we should talk."
-        primaryLabel="Schedule Consultation"
-        primaryHref="https://calendly.com/hgad-levenhall/30min"
-    />
+        <ul class="slide-strip people" slot="strip" style="--cells: 3">
+            {team.map(m => (
+                <li>
+                    <button type="button" class="person" onclick={opener(m.name)} aria-label={`${m.name}, ${m.title}. Read bio.`}>
+                        <img src={m.photo} alt="" width="96" height="96" loading="eager" decoding="async">
+                        <span class="person-text">
+                            <span class="t">{m.name}</span>
+                            <span class="k">{m.title}</span>
+                            <span class="person-more">Read bio</span>
+                        </span>
+                    </button>
+                </li>
+            ))}
+        </ul>
+    </PhotoSlide>
 
     <BioModal />
     <NishankBioModal />
@@ -55,50 +42,34 @@ import { team } from '../data/team';
 </BaseLayout>
 
 <style>
-    /* ── ROSTER (STONE) ── */
-    .team-intro {
-        max-width: 760px;
-        margin-bottom: 3rem;
-        border-top: 1px solid var(--hairline-paper);
-        padding-top: 1.4rem;
+    /* The strip holds the three people: portrait, name, role. The whole cell opens the bio. */
+    .people > li { padding: 0; }
+    .person {
+        display: flex; align-items: stretch; gap: 1.25rem; flex: 1;
+        width: 100%; padding: 1.75rem 1.5rem 2rem 0;
+        background: none; border: 0; color: inherit; font: inherit; text-align: left; cursor: pointer;
+        transition: background var(--t-short);
     }
-
-    .team-route {
-        display: block;
-        margin-bottom: 1.4rem;
-        color: var(--text-medium);
+    .people > li + li .person { padding-left: 1.5rem; }
+    .person img { width: 96px; height: 96px; flex: none; object-fit: cover; object-position: 50% 20%; filter: grayscale(1) contrast(1.05); border: 1px solid var(--hairline); display: block; }
+    .person-text { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; min-height: 96px; }
+    .person .t { display: block; }
+    .person .k { margin: 0.5rem 0 0; line-height: 1.6; }
+    .person .t { margin-top: 0.15rem; }
+    .person-more { display: inline-block; margin-top: auto; padding-top: 0.75rem; font-family: var(--mono); font-size: 0.6rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); }
+    .person:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; }
+    .person:active img { transform: scale(0.97); }
+    @media (hover: hover) and (pointer: fine) {
+        .person:hover { background: var(--ink-panel); }
     }
-
-    .team-intro p {
-        font-size: 1.15rem;
-        line-height: 1.75;
-        color: var(--text-medium);
+    @media (min-width: 901px) and (max-height: 780px) {
+        .person { padding-top: 1.25rem; padding-bottom: 1.4rem; }
+        .person img { width: 72px; height: 72px; }
+        .person-text { min-height: 72px; }
+        .person-more { padding-top: 0.5rem; }
     }
-
-    .team-intro strong {
-        color: var(--deep-navy);
-        font-weight: 600;
-    }
-
-    .team-grid {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 1.5rem;
-    }
-
-    .selective-note {
-        font-size: 0.95rem;
-        margin-top: 3rem;
-        padding-top: 1.2rem;
-        border-top: 1px solid var(--hairline-paper);
-        max-width: 760px;
-    }
-
-    @media (max-width: 1024px) {
-        .team-grid { grid-template-columns: repeat(2, 1fr); }
-    }
-
-    @media (max-width: 768px) {
-        .team-grid { grid-template-columns: 1fr; max-width: 420px; }
+    @media (max-width: 900px) {
+        .person, .people > li + li .person { padding: 1rem 0; }
+        .person img { width: 72px; height: 72px; }
     }
 </style>

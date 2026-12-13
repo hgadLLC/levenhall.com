@@ -1,20 +1,42 @@
 ---
+import Nav from '../components/Nav.astro';
 // Griffin's own page, in the product's design language (the product's
 // DESIGN.md and its own landing page): the same charcoal, the same serif and
 // sans, the same button. It does not use the site's BaseLayout, so none of the
-// Levenhall site styles apply here. Head tags mirror BaseLayout's.
+// Levenhall site styles apply here, but it carries the site's header so every
+// tab opens under the same bar. Head tags mirror BaseLayout's.
 const title = 'Griffin by Levenhall: AI that conducts investigative interviews';
 const description = 'Griffin is an AI that conducts investigative interviews by text, voice or video. It tests each account against the documents and the other accounts, and returns one report for a named investigator to sign. Built first for workplace investigations.';
 const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? 'https://levenhall.com');
 const ogImage = new URL('/images/levenhall-logo-full.png', Astro.site ?? 'https://levenhall.com');
 const briefing = 'https://calendly.com/hgad-levenhall/30min';
 
-const steps = [
-    { what: 'Plans who to ask', how: 'From the case and its documents, Griffin works out who knows something and what each person should be asked. Your investigator can change the plan.' },
-    { what: 'Conducts the interviews', how: 'By text, voice or video, at a time the person chooses. Your investigator can conduct any interview and add it to the case.' },
-    { what: 'Tests every account', how: 'Twenty-four specialists work each case. Each account is set against the documents and the other accounts, and every finding names the answer it rests on.' },
-    { what: 'Connects to your case system', how: 'Twenty-six connectors, each built to the vendor\u2019s published interface. Nothing has to be replaced.' },
+// The page is one screen. Five short lines tell the story, and the live
+// product beside them moves to the place each line is about. `leaf` is the
+// product's own address for that place; `tab` is the product's own name for it.
+const beats = [
+    { tab: 'Overview', leaf: '', shot: 'overview-m.webp', w: 780, h: 1560,
+      say: 'AI that conducts investigative interviews.',
+      more: 'A case goes in. A report comes back for your investigator to sign.',
+      alt: 'A sample case in Griffin, with the report ready for review.' },
+    { tab: 'Plan', leaf: 'plan', shot: 'plan-m.jpg', w: 780, h: 1400,
+      say: 'Some answers are in no document. Someone has to ask.',
+      more: 'Griffin works out who knows something, and what to ask each of them.',
+      alt: 'The interview plan for the sample case: four people and what each will be asked.' },
+    { tab: 'Interviews', leaf: 'testimony', shot: 'interviews-m.jpg', w: 780, h: 1400,
+      say: 'Every case gets its interviews.',
+      more: 'By text, voice or video. Each person is told it is an AI before the first question.',
+      alt: 'The interviews on the sample case, question and answer, in order.' },
+    { tab: 'Findings', leaf: 'findings', shot: 'findings-m.jpg', w: 780, h: 1400,
+      say: 'Every account is tested against the others.',
+      more: 'Each finding points to the answer it rests on.',
+      alt: 'The findings on the sample case, each with the answers it rests on.' },
+    { tab: 'Report', leaf: 'memo', shot: 'report-m.jpg', w: 780, h: 1400,
+      say: 'Your investigator decides. Griffin never does.',
+      more: 'One report, ready to review and sign.',
+      alt: 'The draft report on the sample case, waiting for the investigator.' },
 ];
+const sampleCase = '3d65c0ef618241c1b767b7a5f3d31f1e'; // the sample case in the demo export
 ---
 
 <!DOCTYPE html>
@@ -36,6 +58,10 @@ const steps = [
     <meta name="twitter:description" content={description}>
     <meta name="twitter:image" content={ogImage}>
     <link rel="preload" as="image" href="/images/products/griffin-mark.png">
+    <!-- the site header's faces; the page itself is set in its own -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Source+Sans+3:wght@400&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
     <link rel="icon" type="image/x-icon" href="/favicon.ico">
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
@@ -56,89 +82,80 @@ const steps = [
         a { color: inherit; }
         a:focus-visible, .go:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 
-        .wrap { width: 100%; max-width: 1440px; margin: 0 auto; padding: 0 var(--edge); }
+        .wrap { width: 100%; padding: 0 max(var(--edge), calc((100% - 1136px) / 2)); }
         .text-link { color: var(--ink-2); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--hair-bright); transition: color .14s ease; }
         .text-link:hover { color: var(--ink); }
 
-        .top { border-bottom: 1px solid var(--hair); }
-        .top .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; }
-        .top .text-link { font-size: 13.5px; padding: 12px 0; }
-        .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
-        .brand img { width: 30px; height: 30px; object-fit: contain; }
-        .brand .wm { display: block; font: 400 21px/1 var(--serif); }
-        .brand .by { display: block; font: 400 12px/1.3 var(--sans); color: var(--ink-3); margin-top: 2px; }
+        /* the site header is fixed, 72px tall */
+        main { padding-top: 72px; }
+        .where { display: block; font: 500 11px/1.4 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 20px; }
+        .brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; }
+        .brand img { width: 40px; height: 40px; object-fit: contain; }
+        .brand .wm { display: block; font: 400 26px/1 var(--serif); }
+        .brand .by { display: block; font: 400 12px/1.3 var(--sans); color: var(--ink-3); margin-top: 3px; }
+        .lead { padding-top: 40px; }
 
-        /* Headline left, one paragraph right, the product straight under both. */
-        .hero { display: grid; grid-template-columns: 7fr 5fr; column-gap: 48px; align-items: end; padding-top: 80px; }
-        h1 { font: 400 clamp(46px, 4.45vw, 64px)/1.06 var(--serif); max-width: 12em; }
-        .sub { font-size: 20px; line-height: 1.4; color: var(--ink-2); max-width: 46ch; padding-bottom: 8px; }
-        .go.phone { display: none; }
-        .acts { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
+        h1, h2 { font: 400 34px/1.1 var(--serif); text-wrap: balance; }
         .go { display: inline-flex; align-items: center; justify-content: center; height: 44px; padding: 0 22px; border-radius: 4px; background: var(--ink); color: #141312; font: 500 14px/1 var(--sans); text-decoration: none; transition: background .14s ease, transform .14s cubic-bezier(.23, 1, .32, 1); }
         .go:hover { background: #DEDBD4; }
         .go:active { transform: scale(.97); }
+        .acts { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; padding: 8px 0 48px; }
+
+        /* Without room to pin (a phone, or no script): the five lines run down
+           the page, each with a picture of the product at that place. */
+        /* the page keeps the header's two edges */
+        .stage { width: 100%; padding: 0 max(var(--edge), calc((100% - 1136px) / 2)); }
+        .beat { padding: 48px 0 56px; border-top: 1px solid var(--hair); }
+        .beat:first-child { border-top: 0; padding-top: 32px; }
+        .beat p { font-size: 17px; line-height: 1.5; color: var(--ink-2); max-width: 40ch; margin-top: 14px; }
+        .shot { display: block; max-width: 420px; margin-top: 28px; border: 1px solid var(--hair-bright); border-radius: 8px; overflow: hidden; }
+        .tabs, .product { display: none; }
+
+        /* With room: one screen. The lines change in place on the left and the
+           live product on the right moves with them. */
+        @media (min-width: 900px) {
+            html.pin .stage { position: sticky; top: 72px; height: calc(100vh - 72px); display: grid; grid-template-columns: minmax(0, 340fr) minmax(0, 756fr); column-gap: 40px; padding-top: 32px; padding-bottom: 16px; }
+            html.pin .says { display: grid; grid-template-rows: auto minmax(0, 1fr) auto auto; min-height: 0; }
+            html.pin .lead { padding-top: 8px; }
+            html.pin .acts { padding: 0 0 32px; }
+            html.pin .beats { position: relative; }
+            html.pin .beat { position: absolute; left: 0; right: 0; top: 48px; padding: 0; border: 0; opacity: 0; pointer-events: none; transition: opacity .2s ease; }
+            html.pin .beat.on { opacity: 1; pointer-events: auto; }
+            html.pin h1, html.pin h2 { font-size: clamp(34px, 3.2vw, 46px); line-height: 1.08; }
+            html.pin .beat p { font-size: 19px; line-height: 1.45; margin-top: 20px; max-width: 30ch; }
+            html.pin .shot { display: none; }
+            html.pin .tabs { display: flex; flex-wrap: wrap; column-gap: 22px; padding: 12px 0 28px; border-top: 1px solid var(--hair); }
+            html.pin .product { display: flex; flex-direction: column; min-height: 0; }
+        }
+        .tabs button { appearance: none; background: none; border: 0; border-bottom: 1px solid transparent; padding: 12px 0 6px; font: 400 13.5px/1.4 var(--sans); color: var(--ink-3); cursor: pointer; transition: color .14s ease; }
+        .tabs button:hover { color: var(--ink-2); }
+        .tabs button[aria-current] { color: var(--ink); border-bottom-color: var(--ink-3); }
+        .tabs button:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 
         /* The product itself, running on a sample case. */
-        .product { padding-top: 64px; }
-        .frame { position: relative; height: clamp(560px, 80vh, 820px); border: 1px solid var(--hair-bright); border-radius: 8px; overflow: hidden; background: var(--bg); }
-        .frame::before { content: ''; position: absolute; left: 0; right: 0; top: 60px; height: 1px; background: var(--hair); }
-        .frame iframe { position: relative; display: block; width: 100%; height: 100%; border: 0; background: var(--bg); opacity: 0; transition: opacity .2s ease; }
+        .frame { position: relative; flex: 1; min-height: 0; border: 1px solid var(--hair-bright); border-radius: 8px; overflow: hidden; background: var(--bg); }
+        .frame::before { content: ''; position: absolute; left: 0; right: 0; top: 51px; height: 1px; background: var(--hair); }
+        /* the product is drawn at its desktop width and shown a little smaller, so nothing in it is cut short */
+        .frame { --z: .85; }
+        .frame iframe { position: relative; display: block; width: calc(100% / var(--z)); height: calc(100% / var(--z)); transform: scale(var(--z)); transform-origin: 0 0; border: 0; background: var(--bg); opacity: 0; transition: opacity .2s ease; }
         .frame iframe.ready { opacity: 1; }
         .frame iframe:not([src]) { display: none; }
         .frame iframe[src] + .still { display: none; }
         .still { display: block; height: 100%; }
         .still img { width: 100%; height: 100%; object-fit: cover; object-position: top left; }
-        .under { display: flex; justify-content: space-between; gap: 24px; margin-top: 14px; font-size: 13.5px; color: var(--ink-3); }
+        .under { display: flex; justify-content: space-between; gap: 24px; margin-top: 12px; font-size: 13px; color: var(--ink-3); }
         .under a { flex: none; }
-
-        .rows { padding-top: 128px; }
-        .row { display: grid; grid-template-columns: 7fr 5fr; column-gap: 48px; padding: 72px 0; border-top: 1px solid var(--hair); }
-        h2 { font: 400 clamp(32px, 2.8vw, 40px)/1.12 var(--serif); text-wrap: balance; max-width: 16em; }
-        .row p { font-size: 18px; line-height: 1.55; color: var(--ink-2); max-width: 44ch; padding-top: 6px; }
-        .steps { display: grid; gap: 24px; max-width: 44ch; padding-top: 6px; font-size: 16px; }
-        .steps dt { font: 500 16px/1.5 var(--sans); }
-        .steps dd { color: var(--ink-2); }
-
-        .end { padding: 96px 0 128px; border-top: 1px solid var(--hair); }
-        .end h2 { margin-bottom: 32px; }
 
         footer { border-top: 1px solid var(--hair); font-size: 13px; color: var(--ink-3); }
         footer .wrap { padding-top: 20px; padding-bottom: 20px; }
 
-        @media (max-width: 899px) {
-            /* A phone gets a picture of the product and a link to the real thing:
-               a scrolling app inside a scrolling page traps the thumb. */
-            .frame { height: auto; }
-            .hero { grid-template-columns: 1fr; row-gap: 20px; padding-top: 64px; }
-            h1 { font-size: 48px; }
-            .sub { padding-bottom: 0; }
-            .go.phone { display: inline-flex; margin-top: 12px; justify-self: start; }
-            .frame::before { display: none; }
-            .frame iframe { display: none !important; }
-            .frame iframe[src] + .still, .still { display: block; }
-            .still img { height: auto; }
-            .row { grid-template-columns: 1fr; row-gap: 14px; padding: 48px 0; }
-            .row p, .steps { padding-top: 0; }
-            .rows { padding-top: 80px; }
-        }
         @media (max-width: 640px) {
             :root { --edge: 20px; }
-            .hero { padding-top: 48px; }
-            h1 { font-size: 34px; line-height: 1.1; }
-            .sub { font-size: 17px; line-height: 1.6; }
-            h2 { font-size: 26px; line-height: 1.15; }
-            .row { padding: 40px 0; }
-            .steps { font-size: 15px; }
-            .steps dt { font-size: 15px; }
-            .go.phone { display: flex; justify-self: stretch; }
+            h1, h2 { font-size: 30px; }
             .acts { flex-direction: column; align-items: stretch; gap: 18px; }
-            .acts .text-link { align-self: flex-start; }
-            .product { padding-top: 40px; }
-            .frame { max-height: 460px; }
-            .under { flex-direction: column; gap: 6px; }
-            .row p { font-size: 16px; }
-            .end { padding: 56px 0 72px; }
-            .end .go { width: 100%; }
+            .acts .go { width: 100%; }
+            .acts .text-link { align-self: flex-start; display: inline-flex; align-items: center; min-height: 44px; }
+            .shot { max-width: none; }
         }
         @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 
@@ -146,7 +163,7 @@ const steps = [
            in the header while the page comes in. Shown only when the script below
            turns it on: never with reduced motion, never on back or forward. */
         .intro { display: none; }
-        html.intro-on .intro { display: block; position: fixed; inset: 0; z-index: 50; }
+        html.intro-on .intro { display: block; position: fixed; inset: 0; z-index: 2000; }
         .intro-bg { position: absolute; inset: 0; background: var(--bg); }
         .intro-crest, .intro-word { position: absolute; left: 0; top: 0; transform-origin: 0 0; will-change: transform; }
         .intro-crest img { width: 96px; height: 96px; object-fit: contain; opacity: 0; }
@@ -239,79 +256,50 @@ const steps = [
 })();
 </script>
 
-<header class="top">
-    <div class="wrap">
-        <a class="brand" href="/" aria-label="Griffin by Levenhall. Levenhall home.">
-            <img src="/images/products/griffin-mark.png" alt="" width="30" height="30">
-            <span><span class="wm">Griffin</span><span class="by" data-in>by Levenhall</span></span>
-        </a>
-        <a class="text-link" href={briefing} target="_blank" rel="noopener noreferrer" data-in>Request a briefing</a>
-    </div>
-</header>
+<Nav />
 
 <main>
-    <section class="wrap hero">
-        <h1 data-in>AI that conducts investigative interviews.</h1>
-        <p class="sub" data-in>Griffin interviews the people in a case, reads the interviews your investigators conduct themselves, and drafts one report in which every finding points to what was said. A person reviews and signs every report.</p>
-        <a class="go phone" href="/dco/demo/" data-in>Open the demo</a>
-    </section>
+    <div class="story" id="story">
+        <div class="stage">
+            <div class="says">
+                <div class="lead">
+                    <span class="where" data-in>Levenhall / The investigation suite</span>
+                    <a class="brand" href="/griffin" aria-label="Griffin by Levenhall">
+                        <img src="/images/products/griffin-mark.png" alt="" width="40" height="40">
+                        <span><span class="wm">Griffin</span><span class="by" data-in>by Levenhall</span></span>
+                    </a>
+                </div>
+                <div class="beats">
+                    {beats.map((b, i) => (
+                        <section class={i === 0 ? 'beat on' : 'beat'} data-leaf={b.leaf}>
+                            {i === 0 ? <h1 data-in>{b.say}</h1> : <h2>{b.say}</h2>}
+                            <p data-in={i === 0 ? '' : undefined}>{b.more}</p>
+                            <a class="shot" href="/dco/demo/" aria-label={'Open the demo. Shown: ' + b.alt}>
+                                <img src={'/dco/demo/screens/' + b.shot} width={b.w} height={b.h} alt={b.alt} loading={i === 0 ? 'eager' : 'lazy'} decoding="async">
+                            </a>
+                        </section>
+                    ))}
+                </div>
+                <div class="acts" data-in>
+                    <a class="go" href={briefing} target="_blank" rel="noopener noreferrer">Request a briefing</a>
+                    <a class="text-link" href="mailto:hgad@levenhall.com?subject=Griffin%20briefing">hgad@levenhall.com</a>
+                </div>
+                <nav class="tabs" aria-label="The story, one screen each" data-in>
+                    {beats.map((b, i) => <button type="button" aria-current={i === 0 ? 'step' : undefined}>{b.tab}</button>)}
+                </nav>
+            </div>
 
-    <section class="wrap product" aria-label="Griffin, running on a sample case" data-in>
-        <div class="frame">
-            <iframe title="Griffin, running on a sample case" data-src="/dco/demo/app/"></iframe>
-            <a class="still" href="/dco/demo/" aria-label="Open the demo. Shown: a sample case in Griffin, with the report ready for review.">
-                <picture>
-                    <source media="(max-width: 899px)" srcset="/dco/demo/screens/overview-m.webp" width="780" height="1560">
-                    <img src="/dco/demo/screens/overview-d.webp" width="2560" height="1600" alt="A sample case in Griffin: the report is ready for review, with what was reported and the findings beneath." decoding="async">
-                </picture>
-            </a>
-        </div>
-        <p class="under"><span>This is Griffin itself, release 1.15.0, on a sample case. The people and their words are invented. Nothing you do here is saved.</span><a class="text-link" href="/dco/demo/">Open it full screen</a></p>
-    </section>
-
-    <div class="wrap rows">
-        <section class="row">
-            <h2>Some answers are in no document. Someone has to ask.</h2>
-            <p>An investigator has time for a few interviews on each case. Griffin conducts the rest, so everyone who knows something is asked.</p>
-        </section>
-
-        <section class="row">
-            <h2>A case goes in. A report comes back for your investigator to sign.</h2>
-            <dl class="steps">
-                {steps.map(s => (
-                    <div>
-                        <dt>{s.what}</dt>
-                        <dd>{s.how}</dd>
-                    </div>
-                ))}
-            </dl>
-        </section>
-
-        <section class="row">
-            <h2>A named investigator decides. Griffin never does.</h2>
-            <p>Every person hears that it is an AI before the first question, and can ask for a person at any time. Every question and answer stays on the case, in order, on a hash-linked audit trail with a tamper check on every entry. Your sector&rsquo;s rules and your own policy apply at every step.</p>
-        </section>
-
-        <section class="row">
-            <h2>Measured on a sealed benchmark.</h2>
-            <p>Fifteen sealed cases and eight sealed interviews, each with a locked answer key the model never sees. The people in them are simulated. Sending a clean case to a person counts as a failure. The full set was last run on 10 December 2026, and the numbers are shared in a briefing.</p>
-        </section>
-
-        <section class="row">
-            <h2>For employers, law firms and investigation firms.</h2>
-            <p>Internal investigations first. Insurance fraud units next. Then banks.</p>
-        </section>
-    </div>
-
-    <section class="wrap">
-        <div class="end">
-            <h2>See Griffin conduct an interview.</h2>
-            <div class="acts">
-                <a class="go" href={briefing} target="_blank" rel="noopener noreferrer">Request a briefing</a>
-                <a class="text-link" href="mailto:hgad@levenhall.com?subject=Griffin%20briefing">hgad@levenhall.com</a>
+            <div class="product" data-in>
+                <div class="frame">
+                    <iframe title="Griffin, running on a sample case" data-src="/dco/demo/app/index.html" data-case={sampleCase}></iframe>
+                    <a class="still" href="/dco/demo/" aria-label="Open the demo. Shown: a sample case in Griffin, with the report ready for review.">
+                        <img src="/dco/demo/screens/overview-d.webp" width="2560" height="1600" alt="A sample case in Griffin: the report is ready for review, with what was reported and the findings beneath." decoding="async">
+                    </a>
+                </div>
+                <p class="under"><span>This is Griffin itself, on a sample case. The people and their words are invented. Nothing you do here is saved.</span><a class="text-link" href="/dco/demo/">Open it full screen</a></p>
             </div>
         </div>
-    </section>
+    </div>
 </main>
 
 <footer>
@@ -319,19 +307,74 @@ const steps = [
 </footer>
 
 <script is:inline>
-// The live product loads only where there is room to use it. Until a visitor
-// clicks into it, the scroll wheel keeps moving this page, not the panels
-// inside the product, so reading down the page never gets stuck in the frame.
+// One screen, five lines. Scrolling (or the tabs, or the arrow keys) moves to
+// the next line, and the live product is sent to the place that line is about.
+// The product loads only where there is room to use it; until a visitor clicks
+// into it, the scroll wheel keeps moving the story, not the panels inside it.
 (function () {
-    var mq = matchMedia('(min-width: 900px)'), f = document.querySelector('.frame iframe'), inside = false;
-    function on() { if (mq.matches && !f.getAttribute('src')) f.setAttribute('src', f.getAttribute('data-src')); }
+    var root = document.documentElement, mq = matchMedia('(min-width: 900px) and (min-height: 560px)');
+    var story = document.getElementById('story'), stage = story.querySelector('.stage'), f = story.querySelector('iframe');
+    var beats = [].slice.call(story.querySelectorAll('.beat')), tabs = [].slice.call(story.querySelectorAll('.tabs button'));
+    var cur = 0, inside = false, timer;
+
+    function step() { return Math.round(innerHeight * 0.7); }
+    function pinned() { return root.classList.contains('pin'); }
+    function load() { if (mq.matches && !f.getAttribute('src')) f.setAttribute('src', f.getAttribute('data-src')); }
+
+    // Send the product to the place the current line is about.
+    function point() {
+        if (!f.getAttribute('src')) return;
+        try {
+            var w = f.contentWindow, id = (w.location.hash.match(/^#case\/([^/]+)/) || [])[1] || f.getAttribute('data-case');
+            var leaf = beats[cur].getAttribute('data-leaf'), h = '#case/' + id + (leaf ? '/' + leaf : '');
+            if (w.location.hash !== h) w.location.replace(w.location.pathname + w.location.search + h);
+        } catch (err) {}
+    }
+    function show(i) {
+        if (i === cur) return;
+        cur = i;
+        beats.forEach(function (b, k) { b.classList.toggle('on', k === i); });
+        tabs.forEach(function (t, k) { if (k === i) t.setAttribute('aria-current', 'step'); else t.removeAttribute('aria-current'); });
+        clearTimeout(timer); timer = setTimeout(point, 120);
+    }
+    function read() {
+        if (!pinned()) return;
+        show(Math.max(0, Math.min(beats.length - 1, Math.round(scrollY / step()))));
+    }
+    function go(i, smooth) {
+        var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        scrollTo({ top: i * step(), behavior: smooth && !calm ? 'smooth' : 'auto' });
+    }
+    function lay() {
+        var on = mq.matches;
+        root.classList.toggle('pin', on);
+        story.style.height = on ? (innerHeight - 72 + (beats.length - 1) * step()) + 'px' : '';
+        if (on) { load(); read(); } else if (cur) { cur = -1; show(0); }
+    }
+
+    tabs.forEach(function (t, i) { t.addEventListener('click', function () { go(i, true); }); });
+    // A link reached with the Tab key brings its own line on screen.
+    beats.forEach(function (b, i) { b.addEventListener('focusin', function () { if (pinned() && i !== cur) go(i, false); }); });
+    addEventListener('keydown', function (e) {
+        if (!pinned() || e.altKey || e.ctrlKey || e.metaKey) return;
+        var d = (e.key === 'ArrowDown' || e.key === 'PageDown') ? 1 : (e.key === 'ArrowUp' || e.key === 'PageUp') ? -1 : 0;
+        if (!d || (d > 0 && cur === beats.length - 1)) return;
+        e.preventDefault(); go(Math.max(0, cur + d), false);
+    });
+    addEventListener('scroll', read, { passive: true });
+    addEventListener('resize', lay);
+    mq.addEventListener('change', lay);
+
     // The product starts loading as the intro lets go of the screen, not under it.
-    if (window.__introTravel) on(); else document.addEventListener('intro:travel', on, { once: true });
-    mq.addEventListener('change', on);
+    root.classList.toggle('pin', mq.matches);
+    story.style.height = mq.matches ? (innerHeight - 72 + (beats.length - 1) * step()) + 'px' : '';
+    if (window.__introTravel) lay(); else document.addEventListener('intro:travel', lay, { once: true });
+
     f.addEventListener('mouseleave', function () { inside = false; });
     f.addEventListener('load', function () {
         var w = f.contentWindow;
         f.classList.add('ready');
+        setTimeout(point, 400);
         try {
             w.addEventListener('pointerdown', function () { inside = true; }, true);
             w.addEventListener('keydown', function () { inside = true; }, true);

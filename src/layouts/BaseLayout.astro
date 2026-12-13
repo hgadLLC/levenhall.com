@@ -49,14 +49,5 @@ import '../styles/global.css';
     </main>
     <Footer />
 
-    <script>
-        // Nav: hairline sharpens on scroll (no shadows — DESIGN.md)
-        const nav = document.querySelector('nav');
-        if (nav) {
-            window.addEventListener('scroll', () => {
-                nav.classList.toggle('scrolled', window.scrollY > 50);
-            }, { passive: true });
-        }
-    </script>
 </body>
 </html>

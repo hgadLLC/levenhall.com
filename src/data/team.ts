@@ -21,16 +21,6 @@ export const team: TeamMember[] = [
         isModalTrigger: true,
     },
     {
-        name: 'Nishank Motwani, PhD',
-        title: 'Vice President of Technology, Industry, and Strategy',
-        photo: '/images/team/nishank-motwani.jpg',
-        linkedin: 'https://www.linkedin.com/in/nishankmotwani/',
-        email: 'nmotwani@levenhall.com',
-        phone: '',
-        summary: 'Strategic advisor operating at the intersection of global security, emerging technology, and geopolitical risk. Career spans the Quad nations with significant experience in Afghanistan and the Middle East.',
-        isModalTrigger: true,
-    },
-    {
         name: 'Hassan Gad',
         title: 'Director of Business Transformation',
         photo: '/images/team/hassan-gad.jpg',
@@ -38,6 +28,16 @@ export const team: TeamMember[] = [
         email: 'hgad@levenhall.com',
         phone: '',
         summary: 'Business transformation strategist operating at the intersection of artificial intelligence, defense contracting, and emerging market entry. Leads Levenhall\'s AI adoption strategy, federal business development, and market intelligence initiatives.',
+        isModalTrigger: true,
+    },
+    {
+        name: 'Nishank Motwani, PhD',
+        title: 'Vice President of Technology, Industry, and Strategy',
+        photo: '/images/team/nishank-motwani.jpg',
+        linkedin: 'https://www.linkedin.com/in/nishankmotwani/',
+        email: 'nmotwani@levenhall.com',
+        phone: '',
+        summary: 'Strategic advisor operating at the intersection of global security, emerging technology, and geopolitical risk. Career spans the Quad nations with significant experience in Afghanistan and the Middle East.',
         isModalTrigger: true,
     },
 ];
