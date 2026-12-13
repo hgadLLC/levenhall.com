@@ -1,8 +1,8 @@
 ---
 import { photos } from '../data/photos';
-interface Props { photo: string; lens?: boolean; id?: string; second?: boolean; /** an opening cut that plays once above the loop: /video/<intro>.mp4 and its first frame */ intro?: string; }
+interface Props { photo: string; lens?: boolean; id?: string; second?: boolean; }
 const p = photos[Astro.props.photo];
-const { lens = false, id, second = false, intro } = Astro.props;
+const { lens = false, id, second = false } = Astro.props;
 const base = `/images/photo/${p.file}`;
 const srcset = `${base}-1280.webp 1280w, ${base}-1920.webp 1920w`;
 const style = [p.pos && `--pos: ${p.pos}`, p.posPhone && `--pos-phone: ${p.posPhone}`].filter(Boolean).join('; ') || undefined;
@@ -14,15 +14,6 @@ const style = [p.pos && `--pos: ${p.pos}`, p.posPhone && `--pos-phone: ${p.posPh
             <img class="slide-still" src={`${base}-1920.webp`} srcset={srcset} sizes="100vw" alt={p.alt} fetchpriority={second ? undefined : 'high'} loading={second ? 'lazy' : undefined} decoding="async" />
         </picture>
         <video class="slide-film" muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" data-src={`/video/${p.file}.mp4`} data-src-m={`/video/${p.file}-m.mp4`} data-start={p.start} aria-hidden="true" tabindex="-1"></video>
-        {intro && (
-            <div class="slide-intro" aria-hidden="true">
-                <picture>
-                    <source media="(max-width: 900px)" srcset={`/images/photo/${intro}-m.webp`} />
-                    <img src={`/images/photo/${intro}-1920.webp`} srcset={`/images/photo/${intro}-1280.webp 1280w, /images/photo/${intro}-1920.webp 1920w`} sizes="100vw" alt="" decoding="async" />
-                </picture>
-                <video class="slide-intro-film" muted playsinline disablepictureinpicture disableremoteplayback preload="none" data-src={`/video/${intro}.mp4`} data-src-m={`/video/${intro}-m.mp4`} tabindex="-1"></video>
-            </div>
-        )}
         {lens && <canvas class="slide-lens" aria-hidden="true"></canvas>}
     </figure>
     <div class="slide-main">
@@ -61,9 +52,7 @@ const style = [p.pos && `--pos: ${p.pos}`, p.posPhone && `--pos-phone: ${p.posPh
         };
         // a window dragged across the phone width changes file, so the tone is never doubled or missing
         phone.addEventListener('change', () => { if (!begun) return; load(); if (seen) v.play().catch(() => {}); });
-        // while an opening cut plays above it, the loop waits so the cut loads first
-        const opening = document.documentElement.classList.contains('film-on') && v.closest('.slide')!.querySelector('.slide-intro');
-        if (opening) setTimeout(start, 2500); else start();
+        start();
     });
 
     // Lens: the page shows the film in one navy tone; a glass under the cursor shows
@@ -83,8 +72,6 @@ const style = [p.pos && `--pos: ${p.pos}`, p.posPhone && `--pos-phone: ${p.posPh
         // a plain copy of the still: with srcset the page's own <img> reports a density-corrected size
         const plain = new Image();
         let W = 0, H = 0, x = 0, y = 0, tx = 0, ty = 0, shown = 1, want = 1, last = 0, raf = 0, visible = true;
-        // the glass stays away while an opening cut plays, and arrives with the end card
-        let held = document.documentElement.classList.contains('film-on') && !!fig.querySelector('.slide-intro');
         const measure = () => { const r = fig.getBoundingClientRect(); W = r.width; H = r.height; };
         const rest = () => { tx = W * REST[0]; ty = H * REST[1]; };
         const pos = getComputedStyle(still).objectPosition.split(' ').map((t) => parseFloat(t) / 100);
@@ -100,7 +87,7 @@ const style = [p.pos && `--pos: ${p.pos}`, p.posPhone && `--pos-phone: ${p.posPh
             ctx.filter = 'contrast(1.25) saturate(1.35)';
             ctx.drawImage(src, (x - side / 2 - ox) / s, (y - side / 2 - oy) / s, side / s, side / s, 0, 0, c.width, c.height);
             c.style.transform = `translate3d(${x - D / 2}px, ${y - D / 2}px, 0)`;
-            c.style.opacity = String(held ? 0 : shown);
+            c.style.opacity = String(shown);
         }
         function frame(t: number) {
             const dt = Math.min(t - (last || t), 50); last = t;
@@ -128,7 +115,6 @@ const style = [p.pos && `--pos: ${p.pos}`, p.posPhone && `--pos-phone: ${p.posPh
         const ready = () => { plain.onload = kick; plain.src = still.currentSrc || still.src; };
         if (still.complete) ready(); else still.addEventListener('load', ready, { once: true });
         film?.addEventListener('playing', kick);
-        document.addEventListener('lv:film-end', () => { shown = 0; want = 1; setTimeout(() => { held = false; kick(); }, 700); }, { once: true });
         slide.classList.add('lens-on');
     });
 </script>

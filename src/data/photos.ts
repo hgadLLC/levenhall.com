@@ -18,8 +18,8 @@ export interface Photo {
 // tone is applied in CSS; the files keep their own colour, which the home lens shows.
 // One subject per tab, and no aircraft twice: the Capitol, software, a fighter on the
 // tanker, a naval drone, soldiers, allied ships, an air drone, a fighter closing.
-// Home opens on a cut (home-intro): the Capitol at dawn, the allied formation, an analyst's
-// link chart and an operations screen, then rests on the Capitol dome at dawn.
+// Home is one loop of four subjects: the Capitol at dawn, the allied formation, an analyst's
+// link chart and an operations screen, then the Capitol again.
 const C = 'https://commons.wikimedia.org/wiki/File:';
 const CAPITOL = 'Architect of the Capitol. ' + C + 'United_States_Capitol_Dome_Restoration.webm';
 const FORMATION = 'US Air Force. ' + C + 'U_S_Air_Force_B-52s,_F-15_team_up_with_Iraqi_Air_Force_F-16s_in_the_CENTCOM_AOR_(952853).webm';
@@ -32,7 +32,6 @@ const CYBER = 'US Army. ' + C + 'Cyber_Control-_2nd_MDTF_Executes_Joint_Informat
 const ASSAULT = 'US Army. ' + C + 'Swift_Response_25_Air_Assault_Operations_(963493).webm';
 
 export const photos: Record<string, Photo> = {
-    // the opening cut also uses FORMATION and CYBER
     home: { file: 'home', source: CAPITOL + ' | ' + FORMATION + ' | ' + CYBER, alt: 'The United States Capitol at dawn.' },
     about: { file: 'about', source: CYBER, alt: 'A soldier\u2019s hands at a laptop.' },
     practice: { file: 'practice', source: F35, alt: 'An F-35 taking fuel from a tanker over the sea.' },

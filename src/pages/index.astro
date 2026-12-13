@@ -5,37 +5,22 @@ import PhotoSlide from '../components/PhotoSlide.astro';
 
 <BaseLayout title="Levenhall | Market Intelligence Consulting" description="Levenhall is a market intelligence consulting firm serving defense, government, and dual-use markets. Intelligence, market entry, ventures, and proprietary products.">
 
-    <!-- ── ONE: the firm ── opens on a short film: Washington, defense, intelligence,
-         then the name and the line. Once a visit, never with reduced motion or data
-         saver; any click, key, scroll or touch ends it. On a phone it plays in the band. -->
-    <script is:inline>
-    (function () {
-        var nav = performance.getEntriesByType ? performance.getEntriesByType('navigation')[0] : null;
-        var seen = false; try { seen = sessionStorage.getItem('lv-home-film') === '1'; } catch (e) {}
-        var type = nav ? nav.type : '';
-        if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-        if ((navigator.connection && navigator.connection.saveData) || type === 'back_forward' || location.hash || scrollY > 0) return;
-        if (seen && type !== 'reload') return;
-        document.documentElement.classList.add('film-on');
-    })();
-    </script>
-    <PhotoSlide photo="home" lens intro="home-intro">
-        <div class="caps" aria-hidden="true">
-            <p class="cap" data-in="0.35" data-out="4.35"><span class="cap-k">01 / 03</span><span class="cap-t">Washington, DC.</span></p>
-            <p class="cap" data-in="4.9" data-out="7.75"><span class="cap-k">02 / 03</span><span class="cap-t">Defense market entry.</span></p>
-            <p class="cap" data-in="8.3" data-out="11.5"><span class="cap-k">03 / 03</span><span class="cap-t">Market intelligence.</span></p>
-            <p class="cap cap-name"><img src="/images/five-eyes-star.png" alt="" class="name-star"><img src="/images/levenhall-wordmark.png" alt="" class="name-word"></p>
+    <!-- ── ONE: the firm ── the film is the page: Washington, defense, intelligence, on a
+         loop behind the line and its one button. The small line above the headline names
+         the part of the film that is showing. -->
+    <PhotoSlide photo="home" lens>
+        <img src="/images/five-eyes-star.png" alt="Levenhall: five allied nations" class="emblem">
+        <span class="route-line chapters">
+            <span class="ch ch-rest">Market Intelligence · <span class="wide-only">Allied Defense &amp; Dual-Use · </span><span class="live">● Washington, DC</span></span>
+            <span class="ch" data-ch="1" aria-hidden="true"><b>01 / 03</b>Washington, DC</span>
+            <span class="ch" data-ch="2" aria-hidden="true"><b>02 / 03</b>Defense market entry</span>
+            <span class="ch" data-ch="3" aria-hidden="true"><b>03 / 03</b>Market intelligence</span>
+        </span>
+        <h1>We know how Washington buys.</h1>
+        <p class="editorial-italic slide-tag">Structure, not access.</p>
+        <div class="slide-acts">
+            <a href="https://calendly.com/hgad-levenhall/30min" class="btn btn-primary" target="_blank" rel="noopener noreferrer">Request a Briefing</a>
         </div>
-        <div class="end">
-            <img src="/images/five-eyes-star.png" alt="Levenhall: five allied nations" class="emblem">
-            <span class="route-line">Market Intelligence · <span class="wide-only">Allied Defense &amp; Dual-Use · </span><span class="live">● Washington, DC</span></span>
-            <h1>We know how Washington buys.</h1>
-            <p class="editorial-italic slide-tag">Structure, not access.</p>
-            <div class="slide-acts">
-                <a href="https://calendly.com/hgad-levenhall/30min" class="btn btn-primary" target="_blank" rel="noopener noreferrer">Request a Briefing</a>
-            </div>
-        </div>
-        <button type="button" class="skip">Skip</button>
         <nav class="slide-strip" slot="strip" style="--cells: 3" aria-label="The practice">
             <a href="/about#market-intelligence" class="cell"><span class="n">I.</span><span class="t">Market Intelligence</span><span class="p">Sourced, assessed intelligence on defense, government and dual-use markets.</span></a>
             <a href="/about#advisory" class="cell"><span class="n">II.</span><span class="t">US Federal Market Entry</span><span class="p">Who buys, how they buy, and what stands between you and a contract.</span></a>
@@ -63,57 +48,23 @@ import PhotoSlide from '../components/PhotoSlide.astro';
 </BaseLayout>
 
 <script>
-    // The opening film. Its captions follow the film's own clock, so they hold their place
-    // if it buffers. When it has run, it fades to the loop beneath and the name stands
-    // alone for a moment; then the line and the button arrive. A skip goes straight there.
-    const root = document.documentElement;
-    const wrap = document.querySelector<HTMLElement>('.slide-intro');
-    const film = wrap?.querySelector<HTMLVideoElement>('video');
-    if (root.classList.contains('film-on') && wrap && film) {
-        const caps = [...document.querySelectorAll<HTMLElement>('.cap[data-in]')];
-        const name = document.querySelector<HTMLElement>('.cap-name');
-        const END = 11.7, SKIP = ['pointerdown', 'keydown', 'wheel', 'touchstart'];
-        let over = false, named = false, raf = 0;
-        const timers: number[] = [];
-        const later = (fn: () => void, ms: number) => timers.push(window.setTimeout(fn, ms));
-        const reveal = (skipped: boolean) => {
-            if (over) return; over = true;
-            cancelAnimationFrame(raf); timers.forEach(clearTimeout);
-            SKIP.forEach((e) => removeEventListener(e, skip, true));
-            try { sessionStorage.setItem('lv-home-film', '1'); } catch {}
-            caps.forEach((c) => c.classList.remove('on')); name?.classList.remove('on');
-            root.classList.toggle('film-skip', skipped);
-            root.classList.add('film-out'); root.classList.remove('film-on', 'film-fade');
-            document.dispatchEvent(new CustomEvent('lv:film-end'));
-            window.setTimeout(() => { film.pause(); wrap.remove(); root.classList.remove('film-out', 'film-skip'); }, skipped ? 500 : 2200);
+    // The small line above the headline follows the film's own clock: it names the part
+    // that is showing. Where no film plays, the standing line stays.
+    const film = document.querySelector<HTMLVideoElement>('.slide-film');
+    const box = document.querySelector<HTMLElement>('.chapters');
+    if (film && box) {
+        const chs = [...box.querySelectorAll<HTMLElement>('[data-ch]')];
+        let cur = 0;
+        const set = (n: number) => {
+            if (n === cur) return; cur = n;
+            box.classList.toggle('playing', n > 0);
+            chs.forEach((c) => c.classList.toggle('on', Number(c.dataset.ch) === n));
         };
-        const skip = () => reveal(true);
-        const nameBeat = () => {
-            if (named) return; named = true;
-            cancelAnimationFrame(raf);
-            caps.forEach((c) => c.classList.remove('on'));
-            root.classList.add('film-fade');
-            later(() => name?.classList.add('on'), 350);
-            later(() => name?.classList.remove('on'), 2150);
-            later(() => reveal(false), 2450);
-        };
-        const tick = () => {
-            const t = film.currentTime;
-            caps.forEach((c) => c.classList.toggle('on', t >= Number(c.dataset.in) && t < Number(c.dataset.out)));
-            if (t >= END || film.ended) return nameBeat();
-            raf = requestAnimationFrame(tick);
-        };
-        SKIP.forEach((e) => addEventListener(e, skip, { capture: true, passive: true }));
-        film.addEventListener('playing', () => { timers.forEach(clearTimeout); film.classList.add('on'); tick(); }, { once: true });
-        film.addEventListener('error', skip);
-        // a slow connection does not hold the page: no film in four seconds, no film
-        later(skip, 4000);
-        // phones play the smaller cut; a window dragged across that width ends the film
-        const phone = matchMedia('(max-width: 900px)');
-        phone.addEventListener('change', skip, { once: true });
-        film.preload = 'auto';
-        film.src = (phone.matches ? film.dataset.srcM : film.dataset.src)!;
-        film.play().catch(skip);
+        // the loop: Capitol to 3.9s, the formation to 7.3s, the screens to 11s, then the Capitol again
+        const at = () => { if (!film.classList.contains('on')) return set(0); const t = film.currentTime; set(t < 3.9 || t >= 11 ? 1 : t < 7.3 ? 2 : 3); };
+        film.addEventListener('timeupdate', at);
+        film.addEventListener('playing', () => requestAnimationFrame(at));
+        film.addEventListener('emptied', () => set(0));
     }
 </script>
 
@@ -123,59 +74,13 @@ import PhotoSlide from '../components/PhotoSlide.astro';
         .emblem { width: 40px; margin-bottom: 1rem; }
     }
 
-    /* ── THE OPENING FILM ── captions sit where the statement will, one at a time.
-       Opacity and transform only. */
-    .caps, .skip { display: none; }
-    :global(html.film-on) .caps { display: block; position: absolute; left: 0; right: 0; bottom: 0; pointer-events: none; }
-    .cap {
-        position: absolute; left: 0; bottom: 0; margin: 0;
-        opacity: 0; transform: translateY(12px);
-        transition: opacity 320ms ease, transform 320ms ease;
-    }
-    .cap.on {
-        opacity: 1; transform: none;
-        transition: opacity 700ms cubic-bezier(0.23, 1, 0.32, 1), transform 700ms cubic-bezier(0.23, 1, 0.32, 1);
-    }
-    /* the name, on its own, between the film and the line */
-    .cap-name { display: flex; flex-direction: column; align-items: flex-start; gap: 1.75rem; }
-    .name-star { display: block; width: 76px; height: auto; }
-    .name-word { display: block; height: 40px; width: auto; filter: brightness(0) invert(1); opacity: 0.96; }
-    @media (max-height: 780px) {
-        .cap-name { gap: 1.25rem; }
-        .name-star { width: 56px; }
-        .name-word { height: 30px; }
-    }
-    .cap-k {
-        display: block; margin-bottom: 1.25rem;
-        font-family: var(--mono); font-size: 0.62rem; letter-spacing: 0.2em; color: var(--gold);
-    }
-    .cap-t {
-        display: block; max-width: 11ch;
-        font-family: var(--serif); font-weight: 600; color: var(--bone);
-        letter-spacing: -0.03em; word-spacing: 0.08em; line-height: 0.98;
-    }
-    :global(html.film-on) .skip {
-        display: block; position: fixed; z-index: 5;
-        right: max(2rem, calc((100% - 1136px) / 2)); bottom: 2rem;
-        min-height: 44px; padding: 0 0 0 1rem;
-        background: none; border: 0; cursor: pointer;
-        font-family: var(--mono); font-size: 0.62rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--silver);
-    }
-    /* while the film plays the end card and the strip wait, in place */
-    :global(html.film-on) .end > *, :global(html.film-on) .slide-strip { opacity: 0; }
-    :global(html.film-on) .end > * { transform: translateY(10px); }
-    :global(html.film-on) .end, :global(html.film-on) .slide-strip { pointer-events: none; }
-    /* ...and arrive one after another when it ends */
-    :global(html.film-out) .end > * {
-        transition: opacity 700ms cubic-bezier(0.23, 1, 0.32, 1), transform 700ms cubic-bezier(0.23, 1, 0.32, 1);
-        transition-delay: calc(250ms + var(--i, 0) * 80ms);
-    }
-    :global(html.film-out) .end > :nth-child(2) { --i: 1; }
-    :global(html.film-out) .end > :nth-child(3) { --i: 2; }
-    :global(html.film-out) .end > :nth-child(4) { --i: 3; }
-    :global(html.film-out) .end > :nth-child(5) { --i: 4; }
-    :global(html.film-out) .slide-strip { transition: opacity 700ms ease 700ms; }
-    :global(html.film-out.film-skip) .end > *, :global(html.film-out.film-skip) .slide-strip { transition-duration: 200ms; transition-delay: 0ms; }
+    /* ── THE CHAPTER LINE ── the standing line and the three chapter names share one place
+       and change by opacity only */
+    :global(.slide-say) .chapters { display: grid; }
+    .ch { grid-area: 1 / 1; opacity: 0; transition: opacity 500ms ease; }
+    .ch-rest, .ch.on { opacity: 1; }
+    .chapters.playing .ch-rest { opacity: 0; }
+    .ch b { font-weight: 500; color: var(--gold); margin-right: 1.1em; }
 
     /* ── FLAGSHIP: GRIFFIN ── one screen: the line, and the product at full size,
        running off the right edge so its text can be read */
@@ -234,18 +139,11 @@ import PhotoSlide from '../components/PhotoSlide.astro';
         .flagship:hover .flagship-pic img { border-color: var(--gold); }
     }
 
-    /* ── PHONES ── the captions sit under the band, where the statement will */
+    /* ── PHONES ── */
     @media (max-width: 900px) {
         .emblem { width: 52px; margin-bottom: 1.1rem; }
         .wide-only { display: none; }
         .route-line .live { white-space: nowrap; }
-        :global(html.film-on) .caps { top: 3.75rem; bottom: auto; }
-        .cap { top: 0; bottom: auto; }
-        .cap-k { margin-bottom: 0.9rem; font-size: 0.7rem; }
-        .cap-name { gap: 1.25rem; }
-        .name-star { width: 56px; }
-        .name-word { height: auto; width: min(100%, 17rem); }
-        :global(html.film-on) .skip { right: 1.25rem; bottom: calc(1rem + env(safe-area-inset-bottom)); font-size: 0.72rem; }
         .flag-tag, .flag-link { font-size: 0.7rem; letter-spacing: 0.18em; }
         .flag-link { display: inline-flex; align-items: center; min-height: 44px; margin-top: 0.25rem; }
         .flagship h2 { font-size: clamp(2.3rem, 9.5vw, 3rem); }
