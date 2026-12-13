@@ -2,9 +2,114 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PhotoSlide from '../components/PhotoSlide.astro';
 import Lines from '../components/Lines.astro';
+
+// The opening. The emblem is five allied flags around the Levenhall rose; each flag lies in one
+// fifth of it. The fifths light in the order the site lists the nations, which is also the order
+// a five-pointed star is drawn in. Angles are clockwise from the top; the centre is the rose.
+const CX = 50, CY = 53.4, REACH = 130, RATIO = 605 / 591;
+const sector = (deg: number) => {
+    const pt = (a: number) => `${(CX + REACH * Math.sin(a * Math.PI / 180)).toFixed(2)}% ${(CY - REACH * RATIO * Math.cos(a * Math.PI / 180)).toFixed(2)}%`;
+    return `polygon(${CX}% ${CY}%, ${pt(deg - 36.6)}, ${pt(deg + 36.6)})`;
+};
+const five = [
+    { name: 'United States', at: 324 },
+    { name: 'United Kingdom', at: 180 },
+    { name: 'Australia', at: 36 },
+    { name: 'New Zealand', at: 252 },
+    { name: 'Canada', at: 108 },
+];
 ---
 
 <BaseLayout title="Levenhall | Market Intelligence Consulting" description="Levenhall is a market intelligence consulting firm serving defense, government, and dual-use markets. Intelligence, market entry, ventures, and proprietary products.">
+
+    <!-- ── THE OPENING ── a few seconds, once a visit: the five nations light around the rose, the
+         name is written, then the sheet folds up into the header and both marks land where the
+         page keeps them. Any click, key, scroll or touch ends it at once. -->
+    <div class="lv" id="intro" aria-hidden="true">
+        <div class="lv-bg"></div>
+        <div class="lv-col">
+        <div class="lv-lock">
+            <div class="lv-star" id="lv-star">
+                <div class="lv-star-in">
+                    <img class="lv-ghost" src="/images/five-eyes-star.png" alt="" width="605" height="591" />
+                    {five.map(n => <img class="lv-fifth" src="/images/five-eyes-star.png" alt="" width="605" height="591" style={`clip-path: ${sector(n.at)}`} />)}
+                </div>
+            </div>
+            <div class="lv-word" id="lv-word">
+                <img src="/images/levenhall-wordmark.png" alt="" width="2000" height="148" />
+                <i class="lv-rule"></i>
+            </div>
+        </div>
+        <div class="lv-five">{five.map(n => <span>{n.name}</span>)}</div>
+        </div>
+    </div>
+    <script is:inline>
+    (function () {
+        var root = document.documentElement, intro = document.getElementById('intro');
+        var nav = performance.getEntriesByType ? performance.getEntriesByType('navigation')[0] : null;
+        var asked = /[?&]intro=1/.test(location.search), seen = false;
+        try { seen = sessionStorage.getItem('lv-intro') === '1'; } catch (e) {}
+        if (!intro.animate || matchMedia('(prefers-reduced-motion: reduce)').matches || scrollY > 0) return;
+        if (!asked && (seen || (nav && nav.type === 'back_forward'))) return;
+        try { sessionStorage.setItem('lv-intro', '1'); } catch (e) {}
+        root.classList.add('intro-on');
+
+        function q(c) { return intro.querySelector(c); }
+        function all(c) { return [].slice.call(intro.querySelectorAll(c)); }
+        var bg = q('.lv-bg'), star = q('.lv-star'), starIn = q('.lv-star-in'), ghost = q('.lv-ghost'), fifths = all('.lv-fifth'),
+            word = q('.lv-word'), wimg = word.firstElementChild, rule = q('.lv-rule'), names = all('.lv-five span'), line = q('.lv-five');
+        var OUT = 'cubic-bezier(0.23, 1, 0.32, 1)', INOUT = 'cubic-bezier(0.77, 0, 0.175, 1)';
+        var anims = [], timers = [], over = false;
+        var SKIP = ['pointerdown', 'keydown', 'wheel', 'touchstart'];
+        function play(el, frames, opts) { opts.fill = opts.fill || 'both'; var a = el.animate(frames, opts); anims.push(a); return a; }
+        function at(ms, fn) { timers.push(setTimeout(fn, ms)); }
+
+        function finish() {
+            if (over) return; over = true;
+            timers.forEach(clearTimeout);
+            SKIP.forEach(function (e) { removeEventListener(e, finish, true); });
+            root.classList.remove('intro-on');
+            intro.remove();
+            anims.forEach(function (a) { a.cancel(); });
+        }
+        SKIP.forEach(function (e) { addEventListener(e, finish, { capture: true, passive: true }); });
+
+        // where a mark must go to sit exactly on the page's own copy of it
+        function land(el, target) {
+            var a = el.getBoundingClientRect(), b = target.getBoundingClientRect();
+            return 'translate(' + (b.left - a.left) + 'px,' + (b.top - a.top) + 'px) scale(' + (b.width / a.width) + ')';
+        }
+
+        var STEP = 130, FIRST = 260, WORD = FIRST + 5 * STEP - 60, GO = WORD + 620 + 450, TRAVEL = 780;
+        function start() {
+            if (over) return;
+            // the emblem is there faintly, then each nation lights
+            play(starIn, [{ opacity: 0, transform: 'scale(.96)', filter: 'blur(10px)' }, { opacity: 1, transform: 'scale(1)', filter: 'blur(0px)' }], { duration: 600, delay: 60, easing: OUT });
+            play(line, [{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: 160, easing: 'ease' });
+            fifths.forEach(function (f, i) {
+                play(f, [{ opacity: 0 }, { opacity: 1 }], { duration: 240, delay: FIRST + i * STEP, easing: 'ease' });
+                play(names[i], [{ opacity: 0.3 }, { opacity: 1 }], { duration: 200, delay: FIRST + i * STEP, easing: 'ease' });
+            });
+            // the name is written behind a gold rule
+            play(wimg, [{ clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)' }], { duration: 620, delay: WORD, easing: INOUT });
+            play(rule, [{ transform: 'translateX(0)', opacity: 1 }, { transform: 'translateX(' + word.offsetWidth + 'px)', opacity: 1 }], { duration: 620, delay: WORD, easing: INOUT, fill: 'forwards' });
+            play(rule, [{ opacity: 1 }, { opacity: 0 }], { duration: 160, delay: WORD + 620, easing: 'ease', fill: 'forwards' });
+            // then the sheet folds up into the header, and each mark goes to its place on the page
+            at(GO, function () {
+                var em = document.querySelector('main .emblem'), logo = document.querySelector('.nav-logo-img'), bar = document.querySelector('.site-nav');
+                if (!em || !logo || !bar) { finish(); return; }
+                play(line, [{ opacity: 1 }, { opacity: 0 }], { duration: 160, easing: 'ease', fill: 'forwards' });
+                play(star, [{ transform: 'none' }, { transform: land(star, em) }], { duration: TRAVEL, easing: INOUT });
+                play(word, [{ transform: 'none' }, { transform: land(word, logo) }], { duration: TRAVEL, easing: INOUT });
+                play(bg, [{ transform: 'scaleY(1)' }, { transform: 'scaleY(' + (bar.getBoundingClientRect().height / innerHeight) + ')' }], { duration: TRAVEL, easing: INOUT });
+                play(bg, [{ opacity: 1 }, { opacity: 0 }], { duration: 180, delay: TRAVEL, easing: 'ease', fill: 'forwards' });
+            });
+            at(GO + TRAVEL + 200, finish);
+        }
+        function loaded(img) { return img.complete ? Promise.resolve() : new Promise(function (r) { img.addEventListener('load', r, { once: true }); img.addEventListener('error', r, { once: true }); }); }
+        Promise.race([Promise.all([loaded(ghost), loaded(wimg)]), new Promise(function (r) { setTimeout(r, 900); })]).then(start);
+    })();
+    </script>
 
     <!-- ── ONE: the firm ── the film is the page: Washington, defense, intelligence, on a
          loop behind the slogan and its one button. The slogan stands alone: the mark above it,
@@ -42,6 +147,45 @@ import Lines from '../components/Lines.astro';
 </BaseLayout>
 
 <style>
+    /* ── THE OPENING ── shown only when the script turns it on: once a visit, never with reduced
+       motion, never on back or forward. It is the header's own navy, because it becomes the header. */
+    .lv { display: none; }
+    :global(html.intro-on) .lv {
+        display: block; position: fixed; inset: 0; z-index: 2000; overflow: hidden;
+        --star: clamp(72px, 10.5vw, 148px);
+        --gap: clamp(18px, 3vw, 44px);
+        /* if the script stops part-way, the page still appears */
+        animation: lv-gone 1ms 6s forwards;
+    }
+    @keyframes lv-gone { to { visibility: hidden; } }
+    @keyframes lv-show { to { visibility: visible; } }
+    /* the page's own marks wait under the sheet until the opening's copies land on them */
+    :global(html.intro-on) .emblem, :global(html.intro-on .nav-logo-img) { visibility: hidden; animation: lv-show 1ms 6s forwards; }
+    .lv-bg { position: absolute; inset: 0; background: #0a1220; transform-origin: 50% 0; will-change: transform; }
+    /* the page's own column, measured from the sheet and not the window, so a scrollbar cannot shift it */
+    .lv-col { position: absolute; top: 0; bottom: 0; left: 50%; width: min(1136px, calc(100% - 4rem)); transform: translateX(-50%); }
+    .lv-lock { position: absolute; left: 0; right: 0; top: 44%; transform: translateY(-50%); display: flex; align-items: center; gap: var(--gap); }
+    .lv-star { position: relative; flex: none; width: var(--star); aspect-ratio: 605 / 591; transform-origin: 0 0; will-change: transform; }
+    .lv-star-in { position: absolute; inset: 0; opacity: 0; }
+    .lv-star img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
+    .lv-ghost { opacity: 0.16; }
+    .lv-fifth { opacity: 0; }
+    .lv-word { position: relative; flex: none; width: min(540px, calc(100% - var(--star) - var(--gap))); transform-origin: 0 0; will-change: transform; }
+    /* the same white the header gives the wordmark */
+    .lv-word img { display: block; width: 100%; height: auto; max-width: none; clip-path: inset(0 100% 0 0); filter: brightness(0) invert(1); opacity: 0.95; }
+    .lv-rule { position: absolute; left: 0; top: -70%; bottom: -70%; width: 1px; background: #c9a961; opacity: 0; }
+    .lv-five {
+        position: absolute; left: 0; right: 0; top: calc(44% + var(--star) / 2 + 2.25rem);
+        display: flex; flex-wrap: wrap; gap: 0.5rem 1.75rem; opacity: 0;
+        font-family: var(--mono); font-size: 0.62rem; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; white-space: nowrap;
+        color: #fafaf8;
+    }
+    .lv-five span { opacity: 0.3; }
+    @media (max-width: 900px) {
+        .lv-col { width: calc(100% - 2.5rem); }
+        .lv-five { gap: 0.45rem 1.1rem; font-size: 0.6rem; letter-spacing: 0.16em; }
+    }
+
     .emblem { display: block; width: 64px; height: auto; margin-bottom: 1.5rem; }
     /* the slogan runs the full width on one line, so the film is darkened across its band */
     @media (min-width: 901px) {
