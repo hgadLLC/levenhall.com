@@ -18,26 +18,27 @@ const briefing = 'https://calendly.com/hgad-levenhall/30min';
 // large enough to read. The whole product comes last, running, for a visitor who now wants it.
 // `d` and `m` are the capture's size in CSS pixels on a desk and on a phone.
 const beats = [
-    { tab: 'Why', say: 'The answer is not in the file.',
+    { tab: 'Why', slug: 'why', say: 'The answer is not in the file.',
       more: 'It is in what people know. Someone has to ask them. Griffin does.',
       part: 'ask', d: [624, 373], m: [355, 423], mpart: 'ask',
       alt: 'From the sample case: Griffin asks a complainant to take it through a meeting, and she answers.' },
-    { tab: 'Interviews', say: 'Every case gets its interviews.',
+    { tab: 'Interviews', slug: 'interviews', say: 'Every case gets its interviews.',
       more: "By text, voice or video. Each person is told it is an AI first. Your own interviews go in beside Griffin's.",
       part: 'everyone', d: [678, 241], m: [349, 386], mpart: 'everyone',
       alt: 'The four interviews on the sample case: two conducted by Griffin, two by an investigator.' },
-    { tab: 'Accounts', say: 'Every account is tested.',
+    { tab: 'Accounts', slug: 'accounts', say: 'Every account is tested.',
       more: 'Against the documents. Against the other accounts. Where two cannot both hold, you see it.',
       part: 'tested', d: [556, 249], m: [386, 313], mpart: 'tested',
       alt: 'Two accounts of the same meeting, side by side, that cannot both hold.' },
-    { tab: 'Decision', say: 'Your investigator decides.',
+    { tab: 'Decision', slug: 'decision', say: 'Your investigator decides.',
       more: 'Griffin never does. Fact, inference and unknown stay apart. One report to review and sign.',
       part: 'finding', d: [678, 301], m: [390, 175], mpart: 'decide',
       alt: 'A finding on the sample case: the words, the inference, and a note that the investigator decides.' },
-    { tab: 'Try it', live: true, say: 'See it for yourself.',
+    { tab: 'Try it', slug: 'try', live: true, say: 'See it for yourself.',
       more: 'The real product, running. Open any tab. Read any answer.',
       alt: 'A sample case in Griffin, with the report ready for review.' },
 ];
+const sampleNote = 'Griffin itself, on an invented sample case.';
 const sampleCase = '3d65c0ef618241c1b767b7a5f3d31f1e'; // the sample case in the demo export
 ---
 
@@ -121,7 +122,14 @@ const sampleCase = '3d65c0ef618241c1b767b7a5f3d31f1e'; // the sample case in the
         .beat .open { display: inline-flex; align-items: center; min-height: 44px; margin-top: 12px; font-size: 15px; }
         /* the last line is set by hand on a phone, at the size the others are fitted to */
         @media (max-width: 640px) { .beat[data-live] > h2 { font-size: 6.6vw; } }
-        .tabs, .product, .sample { display: none; }
+        .part figcaption { margin-top: 12px; font-size: 13px; line-height: 1.5; color: var(--ink-3); }
+        /* running down the page the note is said once, under the first picture */
+        .beat:not(:first-child) .part figcaption { display: none; }
+        .bar, .product, .acts .next, .acts .back { display: none; }
+        button.go { appearance: none; border: 0; cursor: pointer; white-space: nowrap; }
+        .back { appearance: none; background: none; border: 0; min-height: 44px; padding: 0 4px; font: 400 14px/1 var(--sans); color: var(--ink-2); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--hair-bright); transition: color .14s ease; }
+        .back:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+        @media (hover: hover) and (pointer: fine) { .back:hover { color: var(--ink); } }
 
         /* With room: one screen. The lines change in place on the left and the
            live product on the right moves with them. */
@@ -129,30 +137,43 @@ const sampleCase = '3d65c0ef618241c1b767b7a5f3d31f1e'; // the sample case in the
             /* Three columns. A story line runs the full width; under it the words take the first
                two columns and the piece of the product the third. On the last screen the words
                keep the first column and the running product takes the other two. */
-            html.pin .stage { position: sticky; top: 72px; height: calc(100vh - 72px); display: grid; grid-template-columns: minmax(0, 340fr) minmax(0, 96fr) minmax(0, 660fr); grid-template-rows: auto minmax(0, .42fr) auto auto auto minmax(0, 1fr) auto; column-gap: 40px; padding-top: 28px; padding-bottom: 16px; }
+            html.pin .stage { position: relative; height: calc(100vh - 72px); height: calc(100dvh - 72px); display: grid; grid-template-columns: minmax(0, 340fr) minmax(0, 96fr) minmax(0, 660fr); grid-template-rows: auto minmax(0, .42fr) auto auto auto minmax(0, 1fr) auto; column-gap: 40px; padding-top: 28px; padding-bottom: 16px; }
             html.pin .says, html.pin .beats, html.pin .beat { display: contents; }
             html.pin .lead { grid-column: 1; grid-row: 1; align-self: center; padding: 0; }
             html.pin .beat > h1, html.pin .beat > h2 { grid-column: 1 / -1; grid-row: 3; padding: 0 0 20px; font-size: clamp(40px, 4.6vw, 64px); line-height: 1.08; letter-spacing: -0.012em; }
             html.pin .beat > p { grid-column: 1 / 3; grid-row: 4; align-self: start; font-size: 20px; line-height: 1.5; margin-top: 0; max-width: none; }
             html.pin .acts { grid-column: 1 / 3; grid-row: 5; padding: 28px 0 0; }
-            html.pin .part { grid-column: 3; grid-row: 4 / 7; align-self: start; justify-self: end; margin: 6px 0 0; max-width: none; width: 100%; height: calc(100% - 6px); display: flex; justify-content: flex-end; align-items: flex-start; }
+            /* the picture and, under it, the note that says what it is */
+            html.pin .part { grid-column: 3; grid-row: 4 / 7; align-self: start; justify-self: end; margin: 6px 0 0; max-width: none; width: 100%; height: calc(100% - 6px); display: flex; flex-direction: column; align-items: flex-end; }
             html.pin .part picture { display: contents; }
             /* never larger than the product draws it; smaller only when the window is short */
-            html.pin .part img { width: auto; max-width: min(100%, var(--w)); max-height: 100%; }
-            html.pin .tabs { grid-column: 1 / 3; grid-row: 7; }
-            html.pin .sample { display: block; grid-column: 3; grid-row: 7; align-self: center; justify-self: end; padding-bottom: 16px; font-size: 13px; color: var(--ink-3); transition: opacity .2s ease; }
-            html.pin .product { grid-column: 2 / -1; grid-row: 2 / 7; margin-top: 14px; opacity: 0; pointer-events: none; transition: opacity .2s ease; }
+            html.pin .part img { flex: none; width: auto; max-width: min(100%, var(--w)); max-height: calc(100% - 44px); }
+            html.pin .beat .part figcaption { display: block; flex: none; }
+            /* the foot of the screen: where you are in the story, and the briefing */
+            html.pin .bar { grid-column: 1 / -1; grid-row: 7; display: flex; align-items: center; justify-content: space-between; column-gap: 32px; border-top: 1px solid var(--hair); padding: 6px 0 4px; }
+            html.pin .bar .ask { display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; white-space: nowrap; transition: color .14s ease, opacity .2s ease; }
+            html.pin .stage.live .bar .ask { opacity: 0; pointer-events: none; }
+            /* the story leads with the way on; the last screen leads with the briefing */
+            html.pin .acts .next { display: inline-flex; }
+            html.pin .acts .back { display: inline-flex; align-items: center; }
+            html.pin .acts .brief, html.pin .acts #try { display: none; }
+            html.pin .stage.live .acts .next { display: none; }
+            html.pin .stage.live .acts .brief { display: inline-flex; }
+            html.pin .stage.first .acts .back { visibility: hidden; }
+            html.pin .product { grid-column: 2 / -1; grid-row: 2 / 7; margin-top: 14px; opacity: 0; pointer-events: none; transition: opacity .12s ease; }
             /* the last screen: its line sits beside the mark, above the product it introduces */
             html.pin .beat[data-live] > h2 { grid-column: 2 / -1; grid-row: 1; align-self: center; padding: 0; font-size: clamp(30px, 2.9vw, 40px); line-height: 1.15; letter-spacing: 0; }
             html.pin .beat[data-live] > p { grid-column: 1; }
-            html.pin .stage.live .product { opacity: 1; pointer-events: auto; }
-            html.pin .stage.live .sample { opacity: 0; }
-            html.pin .stage.live .acts .text-link { visibility: hidden; }
-            /* the lines share one place; only the current one shows */
-            html.pin :where(.beat) > * { opacity: 0; pointer-events: none; transition: opacity .2s ease; }
-            html.pin :where(.beat.on) > * { opacity: 1; pointer-events: auto; }
+            html.pin .stage.live .product { opacity: 1; pointer-events: auto; transition: opacity .28s cubic-bezier(.23, 1, .32, 1) .1s; }
+            /* The lines share one place and only the current one shows. The one leaving goes
+               first and quickly; the one arriving follows it in, so the two are never read
+               on top of each other. */
+            html.pin :where(.beat) > * { opacity: 0; transform: translateY(8px); pointer-events: none; transition: opacity .12s ease, transform 0s .12s; }
+            html.pin :where(.beat.on) > * { opacity: 1; transform: none; pointer-events: auto; transition: opacity .28s cubic-bezier(.23, 1, .32, 1) .1s, transform .28s cubic-bezier(.23, 1, .32, 1) .1s; }
+            html.pin :where(.beat.on) > p { transition-delay: .14s; }
+            html.pin :where(.beat.on) > .part { transition-delay: .18s; }
             html.pin .shot, html.pin .beat .open { display: none; }
-            html.pin .tabs { display: flex; flex-wrap: wrap; column-gap: 22px; padding: 12px 0 16px; border-top: 1px solid var(--hair); }
+            html.pin .tabs { display: flex; column-gap: 28px; }
             html.pin .product { display: flex; flex-direction: column; min-height: 0; }
         }
         /* a short window gives the picture the room the space above the line had */
@@ -162,9 +183,13 @@ const sampleCase = '3d65c0ef618241c1b767b7a5f3d31f1e'; // the sample case in the
             html.pin .beat > p { font-size: 18px; }
             html.pin .acts { padding-top: 20px; }
         }
-        .tabs button { appearance: none; background: none; border: 0; border-bottom: 1px solid transparent; padding: 12px 0 6px; font: 400 13.5px/1.4 var(--sans); color: var(--ink-3); cursor: pointer; transition: color .14s ease; }
-        .tabs button:hover { color: var(--ink-2); }
-        .tabs button[aria-current] { color: var(--ink); border-bottom-color: var(--ink-3); }
+        /* each step is a full-height target; the line under the current one is drawn inside it */
+        .tabs button { position: relative; appearance: none; background: none; border: 0; min-height: 44px; padding: 0; font: 400 14px/1 var(--sans); color: var(--ink-3); white-space: nowrap; cursor: pointer; transition: color .14s ease; }
+        .tabs button .n { margin-right: 8px; font-size: 12px; font-variant-numeric: tabular-nums; color: var(--ink-3); }
+        .tabs button::after { content: ''; position: absolute; left: 0; right: 0; bottom: 8px; height: 1px; background: var(--ink-2); opacity: 0; transition: opacity .14s ease; }
+        @media (hover: hover) and (pointer: fine) { .tabs button:hover { color: var(--ink-2); } }
+        .tabs button[aria-current] { color: var(--ink); }
+        .tabs button[aria-current]::after { opacity: 1; }
         .tabs button:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 
         /* The product itself, running on a sample case. */
@@ -189,7 +214,6 @@ const sampleCase = '3d65c0ef618241c1b767b7a5f3d31f1e'; // the sample case in the
             h1, h2 { font-size: 30px; }
             /* the headline is one line here, so the story lines step down to keep it the headline */
             .beat p { font-size: 16px; color: var(--ink-3); margin-top: 10px; }
-            .beat .shot-note { font-size: 13px; }
             .acts { flex-direction: column; align-items: stretch; gap: 18px; }
             .acts .go { width: 100%; }
             .shot { max-width: none; }
@@ -209,11 +233,8 @@ const sampleCase = '3d65c0ef618241c1b767b7a5f3d31f1e'; // the sample case in the
             footer .wrap > * { display: inline-flex; align-items: center; min-height: 44px; }
             footer .sep { display: none; }
         }
-        .shot-note { margin-top: 12px; font-size: 13px; line-height: 1.5; color: var(--ink-3); max-width: 44ch; }
-        .beat .shot-note { font-size: 13px; color: var(--ink-3); margin-top: 12px; }
         .phone-only { display: none; }
         @media (max-width: 640px) { .phone-only { display: inline-flex; } }
-        @media (min-width: 900px) { html.pin .shot-note { display: none; } }
         @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 
         /* Intro. The crest and the name open the page, then travel to their place
@@ -317,7 +338,7 @@ const sampleCase = '3d65c0ef618241c1b767b7a5f3d31f1e'; // the sample case in the
 
 <main>
     <div class="story" id="story">
-        <div class="stage">
+        <div class="stage first">
             <div class="says">
                 <div class="lead">
                     <a class="brand" href="/griffin" aria-label="Griffin by Levenhall">
@@ -327,7 +348,7 @@ const sampleCase = '3d65c0ef618241c1b767b7a5f3d31f1e'; // the sample case in the
                 </div>
                 <div class="beats">
                     {beats.map((b, i) => (
-                        <section class={i === 0 ? 'beat on' : 'beat'} data-live={b.live ? '' : undefined}>
+                        <section class={i === 0 ? 'beat on' : 'beat'} data-slug={b.slug} data-tab={b.tab} data-live={b.live ? '' : undefined}>
                             {i === 0
                                 ? <h1 data-in data-fit=".stage" data-fit-group="say"><Lines text={b.say} /></h1>
                                 : b.live
@@ -347,20 +368,27 @@ const sampleCase = '3d65c0ef618241c1b767b7a5f3d31f1e'; // the sample case in the
                                         <source media="(max-width: 640px)" srcset={'/dco/demo/screens/parts/' + b.mpart + '-m.webp'} width={b.m[0]} height={b.m[1]}>
                                         <img src={'/dco/demo/screens/parts/' + b.part + '-d.webp'} width={b.d[0]} height={b.d[1]} style={'--w: ' + b.d[0] + 'px'} alt={b.alt} loading={i === 0 ? 'eager' : 'lazy'} decoding="async">
                                     </picture>
+                                    <figcaption>{sampleNote}</figcaption>
                                 </figure>
                             )}
-                            {i === 0 && <p class="shot-note">Griffin itself, on an invented sample case.</p>}
                         </section>
                     ))}
                 </div>
+                {/* One action leads each screen. While the story runs it is the next screen, with the
+                    way back beside it; on the last screen, and wherever the page runs down as one
+                    column, it is the briefing. */}
                 <div class="acts" data-in>
-                    <a class="go" href={briefing} target="_blank" rel="noopener noreferrer">Request a briefing</a>
+                    <button type="button" class="go next" id="next"><span>Next: <span id="next-to">{beats[1].tab}</span></span></button>
+                    <a class="go brief" href={briefing} target="_blank" rel="noopener noreferrer">Request a briefing</a>
+                    <button type="button" class="back" id="back">Back</button>
                     <a class="text-link" href="/dco/demo/" id="try">Open the sample case</a>
                 </div>
-                <nav class="tabs" aria-label="The story, one screen each" data-in>
-                    {beats.map((b, i) => <button type="button" aria-current={i === 0 ? 'step' : undefined}>{b.tab}</button>)}
-                </nav>
-                <p class="sample" data-in>Griffin itself, on an invented sample case.</p>
+                <div class="bar" data-in>
+                    <nav class="tabs" aria-label="The story, one screen each">
+                        {beats.map((b, i) => <button type="button" aria-current={i === 0 ? 'step' : undefined}><span class="n" aria-hidden="true">{i + 1}</span>{b.tab}</button>)}
+                    </nav>
+                    <a class="text-link ask" href={briefing} target="_blank" rel="noopener noreferrer">Request a briefing</a>
+                </div>
             </div>
 
             <div class="product" data-in>
@@ -381,19 +409,25 @@ const sampleCase = '3d65c0ef618241c1b767b7a5f3d31f1e'; // the sample case in the
 </footer>
 
 <script is:inline>
-// One screen, five lines. Scrolling (or the tabs, or the arrow keys) moves to
-// the next line, and the live product is sent to the place that line is about.
-// The product loads only where there is room to use it; until a visitor clicks
-// into it, the scroll wheel keeps moving the story, not the panels inside it.
+// One screen at a time, five screens. A move goes exactly one screen: the Next and Back
+// buttons, a numbered step at the foot, the arrow keys, one turn of the wheel or one swipe.
+// The page does not scroll through the story, so a screen never changes because of where a
+// scroll happened to stop, and jumping from the first screen to the last shows nothing between.
+// The address carries the screen (#accounts), so a reload or a shared link opens on it.
 (function () {
     var root = document.documentElement, mq = matchMedia('(min-width: 900px) and (min-height: 560px)');
     var story = document.getElementById('story'), stage = story.querySelector('.stage'), f = story.querySelector('iframe');
     var beats = [].slice.call(story.querySelectorAll('.beat')), tabs = [].slice.call(story.querySelectorAll('.tabs button'));
-    var cur = 0, inside = false, timer;
+    var next = document.getElementById('next'), nextTo = document.getElementById('next-to'), back = document.getElementById('back');
+    var last = beats.length - 1, cur = -1, inside = false, timer;
 
-    function step() { return Math.round(innerHeight * 0.7); }
     function pinned() { return root.classList.contains('pin'); }
     function load() { if (mq.matches && !f.getAttribute('src')) f.setAttribute('src', f.getAttribute('data-src')); }
+    function fromHash() {
+        var h = location.hash.slice(1);
+        for (var i = 0; i < beats.length; i++) if (beats[i].getAttribute('data-slug') === h) return i;
+        return 0;
+    }
 
     // The product opens on the sample case.
     function point() {
@@ -403,49 +437,100 @@ const sampleCase = '3d65c0ef618241c1b767b7a5f3d31f1e'; // the sample case in the
             if (!/^#case\//.test(w.location.hash)) w.location.replace(w.location.pathname + w.location.search + h);
         } catch (err) {}
     }
-    function show(i) {
+    function show(i, keepAddress) {
+        i = Math.max(0, Math.min(last, i));
         if (i === cur) return;
         cur = i;
         beats.forEach(function (b, k) { b.classList.toggle('on', k === i); });
         tabs.forEach(function (t, k) { if (k === i) t.setAttribute('aria-current', 'step'); else t.removeAttribute('aria-current'); });
-        stage.classList.toggle('live', i >= 0 && beats[i].hasAttribute('data-live'));
+        stage.classList.toggle('live', beats[i].hasAttribute('data-live'));
+        stage.classList.toggle('first', i === 0);
+        if (i < last) nextTo.textContent = beats[i + 1].getAttribute('data-tab');
         // the running product is fetched once the story is under way, not before it is wanted
         if (i >= 1) load();
+        if (!keepAddress && pinned() && history.replaceState) {
+            try { history.replaceState(null, '', i ? '#' + beats[i].getAttribute('data-slug') : location.pathname + location.search); } catch (err) {}
+        }
     }
-    function read() {
-        if (!pinned()) return;
-        show(Math.max(0, Math.min(beats.length - 1, Math.round(scrollY / step()))));
-    }
-    function go(i, smooth) {
-        var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-        scrollTo({ top: i * step(), behavior: smooth && !calm ? 'smooth' : 'auto' });
+    // One screen on or back. Past the last screen the page's own foot comes up; from there,
+    // the first move back brings the screen back.
+    function move(d) {
+        if (d > 0 && cur === last) { scrollTo({ top: document.documentElement.scrollHeight, behavior: 'auto' }); return; }
+        if (scrollY > 0) { scrollTo(0, 0); if (d < 0) return; }
+        show(cur + d);
     }
     function lay() {
         var on = mq.matches;
         root.classList.toggle('pin', on);
-        story.style.height = on ? (innerHeight - 72 + (beats.length - 1) * step()) + 'px' : '';
-        if (on) { read(); clearTimeout(timer); timer = setTimeout(load, 6000); } else if (cur) { cur = -1; show(0); }
+        if (on) { cur = -1; show(fromHash(), true); clearTimeout(timer); timer = setTimeout(load, 6000); }
+        else { cur = -1; show(0, true); }
         if (window.__fit) window.__fit();
     }
 
-    tabs.forEach(function (t, i) { t.addEventListener('click', function () { go(i, true); }); });
-    // "Open the sample case": with room, it is the last screen; without, the product's own page.
-    document.getElementById('try').addEventListener('click', function (e) { if (pinned()) { e.preventDefault(); go(beats.length - 1, true); } });
-    // A link reached with the Tab key brings its own line on screen.
-    beats.forEach(function (b, i) { b.addEventListener('focusin', function () { if (pinned() && i !== cur) go(i, false); }); });
+    next.addEventListener('click', function () { move(1); });
+    back.addEventListener('click', function () { move(-1); });
+    tabs.forEach(function (t, i) { t.addEventListener('click', function () { if (scrollY > 0) scrollTo(0, 0); show(i); }); });
+    // "Open the sample case" is shown only where the page runs down as one column.
+    document.getElementById('try').addEventListener('click', function (e) { if (pinned()) { e.preventDefault(); show(last); } });
+    // A link reached with the Tab key brings its own screen on.
+    beats.forEach(function (b, i) { b.addEventListener('focusin', function () { if (pinned() && i !== cur) show(i); }); });
+    addEventListener('hashchange', function () { if (pinned()) show(fromHash(), true); });
+
     addEventListener('keydown', function (e) {
         if (!pinned() || e.altKey || e.ctrlKey || e.metaKey) return;
-        var d = (e.key === 'ArrowDown' || e.key === 'PageDown') ? 1 : (e.key === 'ArrowUp' || e.key === 'PageUp') ? -1 : 0;
-        if (!d || (d > 0 && cur === beats.length - 1)) return;
-        e.preventDefault(); go(Math.max(0, cur + d), false);
+        var k = e.key, t = e.target, typing = t && t.closest && t.closest('input, textarea, select, [contenteditable]');
+        if (typing) return;
+        var onControl = t && t.closest && t.closest('a, button');
+        var d = (k === 'ArrowDown' || k === 'ArrowRight' || k === 'PageDown' || (k === ' ' && !onControl && !e.shiftKey)) ? 1
+              : (k === 'ArrowUp' || k === 'ArrowLeft' || k === 'PageUp' || (k === ' ' && !onControl && e.shiftKey)) ? -1 : 0;
+        if (k === 'Home') { e.preventDefault(); scrollTo(0, 0); show(0); return; }
+        if (k === 'End') { e.preventDefault(); show(last); return; }
+        if (!d) return;
+        e.preventDefault(); move(d);
     });
-    addEventListener('scroll', read, { passive: true });
-    addEventListener('resize', lay);
+
+    // The wheel and the trackpad: one gesture, one screen. After a move the wheel is not
+    // listened to again until the gesture has ended (a pause) or a fresh push begins: the
+    // movement grows again, or a mouse wheel is still being turned (the same large step,
+    // repeated). The glide a trackpad adds after the fingers lift only ever shrinks, so it
+    // cannot carry the story past the next screen, however hard the flick.
+    var armed = true, acc = 0, lastT = 0, lastAbs = 0, moved = 0;
+    function wheel(dy) {
+        var now = performance.now(), a = Math.abs(dy);
+        if (now - lastT > 140) { armed = true; acc = 0; }
+        else if (!armed && now - moved > 650 && (a > lastAbs * 1.15 + 1 || (a >= 60 && a === lastAbs))) { armed = true; acc = 0; }
+        lastT = now; lastAbs = a;
+        if (!armed) return;
+        if (acc && (acc > 0) !== (dy > 0)) acc = 0;
+        acc += dy;
+        if (Math.abs(acc) < 30) return;
+        armed = false; moved = now;
+        move(acc > 0 ? 1 : -1);
+        acc = 0;
+    }
+    function unit(e, w) { return e.deltaMode === 1 ? 32 : e.deltaMode === 2 ? (w || window).innerHeight : 1; }
+    addEventListener('wheel', function (e) {
+        if (!pinned() || e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+        e.preventDefault();
+        wheel(e.deltaY * unit(e));
+    }, { passive: false });
+
+    // A swipe up or down on a touch screen, outside the running product.
+    var ty = null, tx = 0;
+    stage.addEventListener('touchstart', function (e) { if (pinned() && e.touches.length === 1) { ty = e.touches[0].clientY; tx = e.touches[0].clientX; } else ty = null; }, { passive: true });
+    stage.addEventListener('touchmove', function (e) { if (pinned() && ty !== null && e.cancelable) e.preventDefault(); }, { passive: false });
+    stage.addEventListener('touchend', function (e) {
+        if (ty === null) return;
+        var t = e.changedTouches[0], dy = ty - t.clientY, dx = tx - t.clientX; ty = null;
+        if (Math.abs(dy) > 48 && Math.abs(dy) > Math.abs(dx) * 1.2) move(dy > 0 ? 1 : -1);
+    }, { passive: true });
+
+    addEventListener('resize', function () { var was = cur; lay(); if (pinned() && was > 0) show(was, true); });
     mq.addEventListener('change', lay);
 
-    // The product starts loading as the intro lets go of the screen, not under it.
+    // The screen is set before the intro lets go, so the page it uncovers is already right.
     root.classList.toggle('pin', mq.matches);
-    story.style.height = mq.matches ? (innerHeight - 72 + (beats.length - 1) * step()) + 'px' : '';
+    show(mq.matches ? fromHash() : 0, true);
     if (window.__introTravel) lay(); else document.addEventListener('intro:travel', lay, { once: true });
 
     f.addEventListener('mouseleave', function () { inside = false; });
@@ -454,13 +539,13 @@ const sampleCase = '3d65c0ef618241c1b767b7a5f3d31f1e'; // the sample case in the
         f.classList.add('ready');
         setTimeout(point, 400);
         try {
+            // until a visitor clicks into the product, the wheel over it still moves the story
             w.addEventListener('pointerdown', function () { inside = true; }, true);
             w.addEventListener('keydown', function () { inside = true; }, true);
             w.addEventListener('wheel', function (e) {
-                if (inside || e.ctrlKey) return;
+                if (inside || e.ctrlKey || !pinned()) return;
                 e.preventDefault();
-                var k = e.deltaMode === 1 ? 32 : e.deltaMode === 2 ? innerHeight : 1;
-                scrollBy(e.deltaX * k, e.deltaY * k);
+                if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) wheel(e.deltaY * unit(e, w));
             }, { passive: false, capture: true });
         } catch (err) {}
     });
