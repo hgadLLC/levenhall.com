@@ -256,6 +256,7 @@ const sampleCase = '3d65c0ef618241c1b767b7a5f3d31f1e'; // the sample case in the
         /* If the script stops part-way, the page still appears. */
         html.intro-on .intro { animation: intro-gone 1ms 6s forwards; }
         html.intro-on [data-in], html.intro-on .brand img, html.intro-on .brand .wm { animation: intro-show 1ms 6s forwards; }
+        html.intro-on .beat:not(.on) [data-in] { animation: none; }
         @keyframes intro-gone { to { visibility: hidden; } }
         @keyframes intro-show { to { opacity: 1; visibility: visible; } }
     </style>
@@ -272,6 +273,9 @@ const sampleCase = '3d65c0ef618241c1b767b7a5f3d31f1e'; // the sample case in the
 // and opacity only). Any click, key, scroll or touch ends it at once.
 (function () {
     var root = document.documentElement, intro = document.getElementById('intro');
+    // Where there is room for one screen at a time, say so before anything is drawn, so the
+    // page is never painted first as one long column and then rearranged.
+    if (matchMedia('(min-width: 900px) and (min-height: 560px)').matches) root.classList.add('pin');
     var nav = performance.getEntriesByType ? performance.getEntriesByType('navigation')[0] : null;
     function release() { window.__introTravel = true; document.dispatchEvent(new Event('intro:travel')); }
     if (!intro.animate || matchMedia('(prefers-reduced-motion: reduce)').matches || (nav && nav.type === 'back_forward')) { release(); return; }
@@ -317,8 +321,12 @@ const sampleCase = '3d65c0ef618241c1b767b7a5f3d31f1e'; // the sample case in the
             play(crest, [{ transform: from.crest }, { transform: 'translate(' + hi.left + 'px,' + hi.top + 'px) scale(' + s + ')' }], { duration: 760, easing: INOUT });
             play(word, [{ transform: from.word }, { transform: 'translate(' + (hw.left - px * s2) + 'px,' + (hw.top - py * s2) + 'px) scale(' + s2 + ')' }], { duration: 760, easing: INOUT });
             play(bg, [{ opacity: 1 }, { opacity: 0 }], { duration: 520, delay: 220, easing: 'ease' });
-            // the page comes in once the lockup has cleared the headline
-            [].forEach.call(document.querySelectorAll('[data-in]'), function (el, i) {
+            // The page comes in once the lockup has cleared the headline: only what the screen
+            // that is open shows. An element of another screen is left alone, or this would
+            // hold it on screen over the one that is open until the intro ends.
+            [].filter.call(document.querySelectorAll('[data-in]'), function (el) {
+                return !el.closest('.beat:not(.on)');
+            }).forEach(function (el, i) {
                 play(el, [{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'translateY(0)' }], { duration: 560, delay: 460 + i * 60, easing: OUT });
             });
             at(760, function () {
@@ -391,7 +399,7 @@ const sampleCase = '3d65c0ef618241c1b767b7a5f3d31f1e'; // the sample case in the
                 </div>
             </div>
 
-            <div class="product" data-in>
+            <div class="product">
                 <div class="frame">
                     <iframe title="Griffin, running on a sample case" data-src="/dco/demo/app/index.html" data-case={sampleCase}></iframe>
                     <a class="still" href="/dco/demo/" aria-label="Open the demo. Shown: a sample case in Griffin, with the report ready for review.">
