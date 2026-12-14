@@ -8,17 +8,17 @@ import { nations } from '../data/nations';
 const isFlag = (f: string) => /^[\u{1F1E6}-\u{1F1FF}]{2}$/u.test(f);
 
 const serve = [
-    { k: 'Market entry', t: 'Allied firms', p: 'Taking a product into the US federal market.' },
-    { k: 'Market intelligence', t: 'Primes and investors', p: 'A clear picture of an allied market.' },
-    { k: 'Market intelligence', t: 'Program offices', p: 'A clearer picture of the markets they buy from.' },
+    { k: 'Market entry', t: 'Companies', p: 'Taking a product into the US federal market.' },
+    { k: 'Market intelligence', t: 'Investors', p: 'A clear picture before a decision.' },
+    { k: 'Market intelligence', t: 'Institutions', p: 'A clearer picture of the markets they buy from.' },
 ];
 ---
 
-<BaseLayout title="Partners | Levenhall" description="Levenhall serves defense, government technology and dual-use firms from the United States and its closest allies.">
+<BaseLayout title="Partners | Levenhall" description="Levenhall serves companies, investors and institutions in the United States and its closest allies.">
 
     <PhotoSlide photo="partners">
-        <h1 data-fit=".slide-inner">Allied-aligned.</h1>
-        <p class="slide-lede"><Lines text="We serve defense and dual-use firms. From the US and its closest allies." /></p>
+        <h1 data-fit=".slide-inner">Who we serve.</h1>
+        <p class="slide-lede"><Lines text="Companies, investors and institutions. In the US and its closest allies." /></p>
         <ul class="allies">{nations.map(n => <li>{isFlag(n.flag) && <span class="fl" aria-hidden="true">{n.flag}</span>}{n.name}</li>)}</ul>
         <div class="slide-acts">
             <a href="https://calendly.com/hgad-levenhall/30min" class="btn btn-primary" target="_blank" rel="noopener noreferrer">Request a Briefing</a>

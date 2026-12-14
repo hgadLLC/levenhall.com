@@ -6,30 +6,44 @@ import { services } from '../data/services';
 
 const romans = ['I', 'II', 'III', 'IV', 'V'];
 const briefing = 'https://calendly.com/hgad-levenhall/30min';
+
+// Five steps, one short line each: the strip is one row and nothing in it may wrap.
+const method = [
+    { t: 'Define', p: 'What you need to know.' },
+    { t: 'Collect', p: 'People, records, our AI.' },
+    { t: 'Assess', p: 'Fact, then judgment.' },
+    { t: 'Advise', p: 'What it means for you.' },
+    { t: 'Execute', p: 'Alongside you, if asked.' },
+];
 ---
 
-<BaseLayout title="About | Levenhall" description="Levenhall is a Washington, DC defense market entry consulting firm. We take allied defense, government technology and dual-use companies into the US federal market, starting from market intelligence.">
+<BaseLayout title="About | Levenhall" description="Levenhall is a private intelligence and strategic advisory firm in Washington, DC. We bring the disciplines of professional intelligence to commercial decisions for companies, investors and institutions.">
 
     <!-- ── ONE: the firm ── -->
     <PhotoSlide photo="about">
         <h1 data-fit=".slide-inner">Intelligence first.</h1>
-        <p class="slide-lede"><Lines text="Levenhall is a defense market entry firm. We take allied firms into the US market." /></p>
-        <p class="slide-note"><Lines text="First, a sourced picture of the market. Then the structure to act in it." /></p>
+        <p class="slide-lede"><Lines text="Levenhall is a private intelligence firm. We put that discipline to commercial use." /></p>
+        <p class="slide-note"><Lines text="For companies, investors and institutions. We keep fact, inference and unknown apart." /></p>
         <div class="slide-acts">
             <a href={briefing} class="btn btn-primary" target="_blank" rel="noopener noreferrer">Request a Briefing</a>
-            <a href="#practice" class="mono-link">What we do ↓</a>
+            <a href="#practice" class="mono-link">Market entry ↓</a>
         </div>
-        <ul class="slide-strip" slot="strip" style="--cells: 3">
-            <li><span class="k">Where</span><h3>Washington, DC</h3><p>Close to the people who buy.</p></li>
-            <li><span class="k">How</span><h3>Intelligence-led</h3><p><Lines text="Every engagement starts with research. Advice follows from it." /></p></li>
-            <li><span class="k">Who</span><h3>Allied-aligned</h3><p>The United States and its closest allies.</p></li>
-        </ul>
+        <!-- how the work runs, in the order it runs -->
+        <ol class="slide-strip five" slot="strip" id="method">
+            {method.map((m, i) => (
+                <li>
+                    <span class="n">{romans[i]}.</span>
+                    <h3>{m.t}</h3>
+                    <p>{m.p}</p>
+                </li>
+            ))}
+        </ol>
     </PhotoSlide>
 
     <!-- ── TWO: the practice ── -->
     <PhotoSlide photo="practice" id="practice" second>
-        <h2 data-fit=".slide-inner">What we do.</h2>
-        <p class="slide-lede"><Lines text="Market intelligence is the core. Everything else is built on it." /></p>
+        <h2 data-fit=".slide-inner">We know how Washington buys.</h2>
+        <p class="slide-lede"><Lines text="Market entry is one use of the work. US federal buyers are our home ground." /></p>
         <p class="slide-note"><Lines text="Start with one assessment. Or hand us the whole entry." /></p>
         <div class="slide-acts">
             <a href={briefing} class="btn btn-primary" target="_blank" rel="noopener noreferrer">Request a Briefing</a>

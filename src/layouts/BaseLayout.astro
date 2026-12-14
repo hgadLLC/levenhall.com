@@ -4,7 +4,7 @@ interface Props {
     description?: string;
 }
 
-const { title, description = 'Levenhall is a market intelligence consulting firm serving defense, government, and dual-use markets. Intelligence, US federal market entry, ventures, and proprietary products.' } = Astro.props;
+const { title, description = 'Levenhall is a private intelligence and strategic advisory firm in Washington, DC. Market intelligence, strategic advisory, market entry and ventures for companies, investors and institutions.' } = Astro.props;
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? 'https://levenhall.com');
 const ogImage = new URL('/images/levenhall-logo-full.png', Astro.site ?? 'https://levenhall.com');

@@ -512,6 +512,11 @@ html.fit [data-fit] { white-space: nowrap !important; max-width: none !important
 }
 @media (min-width: 901px) and (max-width: 1180px) {
     .slide-strip.five h3 { font-size: 0.92rem; }
+    /* four cells on a narrow laptop: a little less padding and type, so each line stays one line */
+    .slide-strip[style*="--cells: 4"] > * { padding-left: 1.1rem; padding-right: 1.1rem; }
+    .slide-strip[style*="--cells: 4"] > *:first-child { padding-left: 0; }
+    .slide-strip[style*="--cells: 4"] > *:last-child { padding-right: 0; }
+    .slide-strip[style*="--cells: 4"] p, .slide-strip[style*="--cells: 4"] .p { font-size: 0.88rem; }
 }
 a.v { border-bottom: 1px solid var(--hairline); transition: border-color var(--t-short); }
 .slide-strip a.cell { transition: background var(--t-short); }
