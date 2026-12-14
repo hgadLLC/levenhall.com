@@ -4,21 +4,24 @@ import PhotoSlide from '../components/PhotoSlide.astro';
 import Lines from '../components/Lines.astro';
 ---
 
-<BaseLayout title="Ventures | Levenhall" description="Levenhall Ventures takes equity in place of fees. Market intelligence, strategy and US market entry for technology companies from allied nations.">
+<BaseLayout title="Ventures | Levenhall" description="Levenhall Ventures brings technology companies from allied nations to US venture capital and private equity, and does the work of US market entry for equity in place of fees.">
 
+    <!-- The page speaks to the investor first: Levenhall is where US capital finds technology from
+         allied nations. How the firm is paid ("we don't write checks") is a detail, lower down. -->
     <PhotoSlide photo="ventures">
-        <h1 data-fit=".slide-inner">We don&rsquo;t write checks.</h1>
-        <p class="slide-lede"><Lines text="Intelligence, strategy and market entry. We are paid in equity." /></p>
-        <p class="slide-note"><Lines text="No fees and no retainers. We earn when the company does." /></p>
+        <h1 data-fit=".slide-inner">Where US capital finds allied technology.</h1>
+        <p class="slide-lede"><Lines text="We find technology in allied nations. We bring it to US investors." /></p>
+        <p class="slide-note"><Lines text="We do the work of US market entry. We are paid in equity, not fees." /></p>
         <div class="slide-acts">
-            <a href="mailto:hgad@levenhall.com?subject=Levenhall%20Ventures%3A%20partnership" class="btn btn-primary">Apply for Partnership</a>
-            <span class="slide-aside">Applications are open all year.</span>
+            <a href="https://calendly.com/hgad-levenhall/30min" class="btn btn-primary" target="_blank" rel="noopener noreferrer">Request a Briefing</a>
+            <a href="mailto:hgad@levenhall.com?subject=Levenhall%20Ventures%3A%20partnership" class="mono-link">Companies: apply</a>
         </div>
-        <ol class="slide-strip" slot="strip" style="--cells: 4">
-            <li><span class="k">Who it is for</span><p><Lines text="Companies from allied nations. A working product. A customer at home." /></p></li>
-            <li><span class="k">Where we focus</span><p><Lines text="AI, cyber, ISR, logistics. Critical infrastructure. Other dual-use technology." /></p></li>
-            <li><span class="k">What we do</span><p><Lines text="Market intelligence. Entry strategy. The contracting route." /></p></li>
-            <li><span class="k">What we take</span><p><Lines text="Equity in place of fees. We are not a fund. No capital changes hands." /></p></li>
+        <ol class="slide-strip five" slot="strip" style="--cells: 5">
+            <li><span class="k">For investors</span><p><Lines text="Venture capital. Private equity. Deals you have not seen." /></p></li>
+            <li><span class="k">For companies</span><p><Lines text="A working product. A customer at home. A route into the US." /></p></li>
+            <li><span class="k">Where we focus</span><p><Lines text="AI, cyber, ISR, logistics. Critical infrastructure. Dual-use technology." /></p></li>
+            <li><span class="k">How we are paid</span><p><Lines text="Equity in place of fees. No retainers." /></p></li>
+            <li><span class="k">What comes next</span><p><Lines text="Bridge funding. With investor partners." /></p></li>
         </ol>
     </PhotoSlide>
 

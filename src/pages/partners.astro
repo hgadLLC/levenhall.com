@@ -7,24 +7,29 @@ import { nations } from '../data/nations';
 // a nation carries its flag; "Trusted partners" is not one country and carries none
 const isFlag = (f: string) => /^[\u{1F1E6}-\u{1F1FF}]{2}$/u.test(f);
 
-const serve = [
-    { k: 'Market entry', t: 'Companies', p: 'Taking a product into the US federal market.' },
-    { k: 'Market intelligence', t: 'Investors', p: 'A clear picture before a decision.' },
-    { k: 'Market intelligence', t: 'Institutions', p: 'A clearer picture of the markets they buy from.' },
+// The firms Levenhall works with, as the founders named them on 14 December 2026: three strategic
+// partners, and two technology companies whose certified and authorized partner Levenhall is.
+// Names only: a partner's logo or badge goes here only from the file that partner supplies.
+const partners = [
+    { k: 'Legal', t: 'BakerHostetler', p: 'Strategic partner.' },
+    { k: 'Development', t: 'Ross Group', p: 'Strategic partner.' },
+    { k: 'Accounting and tax', t: 'CST Tax', p: 'Strategic partner.' },
+    { k: 'Technology', t: 'Intel', p: 'Certified and authorized.' },
+    { k: 'Technology', t: 'Claude', p: 'Certified and authorized.' },
 ];
 ---
 
-<BaseLayout title="Partners | Levenhall" description="Levenhall serves companies, investors and institutions in the United States and its closest allies.">
+<BaseLayout title="Partners | Levenhall" description="Levenhall works with companies, investors and institutions in the United States and its closest allies, alongside its strategic and technology partners.">
 
     <PhotoSlide photo="partners">
-        <h1 data-fit=".slide-inner">Who we serve.</h1>
+        <h1 data-fit=".slide-inner">Who we work with.</h1>
         <p class="slide-lede"><Lines text="Companies, investors and institutions. In the US and its closest allies." /></p>
         <ul class="allies">{nations.map(n => <li>{isFlag(n.flag) && <span class="fl" aria-hidden="true">{n.flag}</span>}{n.name}</li>)}</ul>
         <div class="slide-acts">
             <a href="https://calendly.com/hgad-levenhall/30min" class="btn btn-primary" target="_blank" rel="noopener noreferrer">Request a Briefing</a>
         </div>
-        <ul class="slide-strip" slot="strip" style="--cells: 3">
-            {serve.map(s => <li><span class="k">{s.k}</span><h3>{s.t}</h3><p>{s.p}</p></li>)}
+        <ul class="slide-strip five" slot="strip" style="--cells: 5" aria-label="Partners">
+            {partners.map(s => <li><span class="k">{s.k}</span><h3>{s.t}</h3><p>{s.p}</p></li>)}
         </ul>
     </PhotoSlide>
 

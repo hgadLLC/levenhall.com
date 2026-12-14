@@ -26,7 +26,7 @@ export const team: TeamMember[] = [
         photo: '/images/team/adam-leslie.jpg',
         linkedin: 'https://www.linkedin.com/in/adamjpleslie/',
         email: 'adam@levenhall.com',
-        phone: '+1 (202) 568-2101',
+        phone: '',
         profile: [
             'Adam Leslie leads Levenhall as Chairman and CEO. His career runs through sovereign intelligence service, diplomatic engagement and military aviation, then executive leadership of a nonprofit and the architecture of US government markets.',
             'He operates in the upper tier of independent national security strategists in Washington, DC. Clients retain him in high-consequence situations for three things: judgment, structural insight and disciplined execution.',

@@ -2,9 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PhotoSlide from '../components/PhotoSlide.astro';
 import Lines from '../components/Lines.astro';
-import { team } from '../data/team';
-
-const lead = team[0];
+const email = 'contact@levenhall.com';
 ---
 
 <BaseLayout title="Contact | Levenhall" description="Request a confidential briefing with Levenhall.">
@@ -15,9 +13,8 @@ const lead = team[0];
         <div class="slide-acts">
             <a href="https://calendly.com/hgad-levenhall/30min" class="btn btn-primary" target="_blank" rel="noopener noreferrer">Book a Time</a>
         </div>
-        <dl class="slide-strip strip-mid" slot="strip">
-            <div><dt class="k">Email</dt><dd><a class="v" href={`mailto:${lead.email}`}>{lead.email}</a></dd></div>
-            <div><dt class="k">Phone</dt><dd><a class="v" href={`tel:${lead.phone.replace(/[\s()-]/g, '')}`}>{lead.phone}</a></dd></div>
+        <dl class="slide-strip strip-mid" slot="strip" style="--cells: 4">
+            <div><dt class="k">Email</dt><dd><a class="v" href={`mailto:${email}`}>{email}</a></dd></div>
             <div><dt class="k">Office</dt><dd class="v">Washington, DC</dd></div>
             <div><dt class="k">UEI</dt><dd class="v">Z4N8GQNVG826</dd></div>
             <div><dt class="k">CAGE</dt><dd class="v">20CN1</dd></div>
