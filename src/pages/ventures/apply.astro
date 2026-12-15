@@ -1,0 +1,418 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Lines from '../../components/Lines.astro';
+import { apply } from '../../data/ventures';
+
+// Four steps, five things or fewer in each. The words a person reads on the
+// form are the labels the two partners read in the email.
+const steps = [
+    { name: 'The company', say: 'Where you are and what you build.' },
+    { name: 'The product', say: 'What works today, and who uses it.' },
+    { name: 'The United States', say: 'What you want here, and what you have.' },
+    { name: 'You', say: 'Who we reply to.' },
+];
+const sectors = ['AI', 'Cyber', 'ISR', 'Logistics', 'Critical infrastructure', 'Dual-use', 'Other'];
+const stages = ['Prototype', 'In pilot', 'In production'];
+const revenue = ['Prefer not to say', 'None yet', 'Under $1m', '$1m to $5m', '$5m to $20m', 'Over $20m'];
+const presence = ['None yet', 'US customers', 'US entity', 'US staff'];
+---
+
+<BaseLayout title="Apply | Levenhall Ventures" description="Apply to Levenhall Ventures: technology companies from allied nations entering the US market.">
+
+    <section class="apply">
+        <div class="apply-inner">
+
+            <header class="apply-head" id="ap-head">
+                <h1 data-fit=".apply-head">Apply to Ventures.</h1>
+                <p class="apply-lede"><Lines text="Four steps. About five minutes." /></p>
+                <ol class="apply-steps" id="ap-steps">
+                    {steps.map((s, i) => (
+                        <li class:list={{ cur: i === 0 }} data-i={i}>
+                            <button type="button" disabled={i !== 0} aria-current={i === 0 ? 'step' : undefined}>
+                                <span class="n">{String(i + 1).padStart(2, '0')}</span>
+                                <span class="t">{s.name}</span>
+                                <span class="s">{s.say}</span>
+                            </button>
+                        </li>
+                    ))}
+                </ol>
+            </header>
+
+            <form class="apply-form" id="ap-form" novalidate data-endpoint={apply.endpoint} data-to={apply.to.join(',')}>
+                <p class="apply-at" id="ap-at" tabindex="-1"><span id="ap-n">1</span> of 4<span class="apply-at-name" id="ap-name">The company</span></p>
+
+                <!-- 1. The company -->
+                <fieldset data-step="0">
+                    <legend>The company</legend>
+                    <div class="f">
+                        <label for="ap-company">Company name</label>
+                        <input id="ap-company" name="Company" type="text" autocomplete="organization" maxlength="120" required data-msg="Enter the company name.">
+                    </div>
+                    <div class="f">
+                        <label for="ap-site">Website</label>
+                        <input id="ap-site" name="Website" type="text" inputmode="url" autocomplete="url" autocapitalize="off" spellcheck="false" maxlength="200" placeholder="company.com" required data-kind="url" data-msg="Enter the company's website.">
+                    </div>
+                    <div class="pair">
+                        <div class="f">
+                            <label for="ap-country">Country</label>
+                            <input id="ap-country" name="Country" type="text" autocomplete="country-name" maxlength="80" required data-msg="Enter the country.">
+                            <p class="hint">Where the head office is.</p>
+                        </div>
+                        <div class="f">
+                            <label for="ap-year">Year founded</label>
+                            <input id="ap-year" name="Year founded" type="text" inputmode="numeric" maxlength="4" placeholder="2019" required data-kind="year" data-msg="Enter a year, like 2019.">
+                        </div>
+                    </div>
+                    <div class="f">
+                        <label for="ap-sector">Sector</label>
+                        <select id="ap-sector" name="Sector" required data-msg="Choose a sector.">
+                            <option value="">Choose one</option>
+                            {sectors.map(s => <option>{s}</option>)}
+                        </select>
+                    </div>
+                </fieldset>
+
+                <!-- 2. The product -->
+                <fieldset data-step="1" hidden>
+                    <legend>The product</legend>
+                    <div class="f">
+                        <label for="ap-what">What it does</label>
+                        <textarea id="ap-what" name="What it does" rows="3" maxlength="600" required data-msg="Say what the product does."></textarea>
+                        <p class="hint">Two or three sentences.</p>
+                    </div>
+                    <div class="pair">
+                        <div class="f">
+                            <label for="ap-stage">Stage</label>
+                            <select id="ap-stage" name="Stage" required data-msg="Choose a stage.">
+                                <option value="">Choose one</option>
+                                {stages.map(s => <option>{s}</option>)}
+                            </select>
+                        </div>
+                        <div class="f">
+                            <label for="ap-team">People on the team</label>
+                            <input id="ap-team" name="People on the team" type="text" inputmode="numeric" maxlength="12" placeholder="12" required data-kind="count" data-msg="Enter a number.">
+                        </div>
+                    </div>
+                    <div class="f">
+                        <label for="ap-customers">Customers today</label>
+                        <textarea id="ap-customers" name="Customers today" rows="2" maxlength="400" required data-msg="Name a customer, or say none."></textarea>
+                        <p class="hint">Name them if you can. Say none if none.</p>
+                    </div>
+                    <div class="f">
+                        <label for="ap-revenue">Revenue last year, in USD <span class="opt">optional</span></label>
+                        <select id="ap-revenue" name="Revenue last year (USD)">
+                            {revenue.map(s => <option>{s}</option>)}
+                        </select>
+                    </div>
+                </fieldset>
+
+                <!-- 3. The United States -->
+                <fieldset data-step="2" hidden>
+                    <legend>The United States</legend>
+                    <div class="f">
+                        <label for="ap-want">What you want from the US</label>
+                        <textarea id="ap-want" name="What they want from the US" rows="3" maxlength="500" required data-msg="Say what you want from the US."></textarea>
+                        <p class="hint">Customers, investors, partners.</p>
+                    </div>
+                    <div class="f">
+                        <label for="ap-presence">US presence today</label>
+                        <select id="ap-presence" name="US presence today" required data-msg="Choose one.">
+                            <option value="">Choose one</option>
+                            {presence.map(s => <option>{s}</option>)}
+                        </select>
+                    </div>
+                    <div class="pair">
+                        <div class="f">
+                            <label for="ap-raised">Capital raised <span class="opt">optional</span></label>
+                            <input id="ap-raised" name="Capital raised to date" type="text" maxlength="60" placeholder="USD 2m">
+                        </div>
+                        <div class="f">
+                            <label for="ap-raising">Raising now</label>
+                            <select id="ap-raising" name="Raising now" required data-msg="Choose yes or no.">
+                                <option value="">Choose one</option>
+                                <option>No</option>
+                                <option>Yes</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="f" id="ap-round-f" hidden>
+                        <label for="ap-round">How much, and by when</label>
+                        <input id="ap-round" name="Round" type="text" maxlength="80" placeholder="USD 5m by June" data-msg="Say how much, and by when.">
+                    </div>
+                </fieldset>
+
+                <!-- 4. You -->
+                <fieldset data-step="3" hidden>
+                    <legend>You</legend>
+                    <div class="pair">
+                        <div class="f">
+                            <label for="ap-person">Your name</label>
+                            <input id="ap-person" name="Name" type="text" autocomplete="name" maxlength="100" required data-msg="Enter your name.">
+                        </div>
+                        <div class="f">
+                            <label for="ap-role">Your role</label>
+                            <input id="ap-role" name="Role" type="text" autocomplete="organization-title" maxlength="80" placeholder="Chief executive" required data-msg="Enter your role.">
+                        </div>
+                    </div>
+                    <div class="pair">
+                        <div class="f">
+                            <label for="ap-email">Work email</label>
+                            <input id="ap-email" name="email" type="text" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="160" required data-kind="email" data-msg="Enter a work email address.">
+                        </div>
+                        <div class="f">
+                            <label for="ap-phone">Phone <span class="opt">optional</span></label>
+                            <input id="ap-phone" name="Phone" type="text" inputmode="tel" autocomplete="tel" maxlength="40" placeholder="+44 20 7946 0000">
+                        </div>
+                    </div>
+                    <div class="f">
+                        <label for="ap-deck">Link to a deck <span class="opt">optional</span></label>
+                        <input id="ap-deck" name="Deck" type="text" inputmode="url" autocapitalize="off" spellcheck="false" maxlength="300" placeholder="A link, not a file" data-kind="url" data-msg="Enter a link, or leave it empty.">
+                    </div>
+                    <p class="apply-note"><Lines text="This goes to Hassan Gad and Adam Leslie. Nothing classified or export-controlled." /></p>
+                </fieldset>
+
+                <!-- left empty by people -->
+                <div class="trap" aria-hidden="true"><label for="ap-fax">Fax</label><input id="ap-fax" name="_gotcha" type="text" tabindex="-1" autocomplete="off"></div>
+
+                <div class="apply-acts">
+                    <button type="submit" class="btn btn-primary" id="ap-next">Next</button>
+                    <button type="button" class="mono-link" id="ap-back" hidden>Back</button>
+                </div>
+                <div class="apply-fail" id="ap-fail" role="alert" hidden>
+                    <p><Lines text="It did not send. Your answers are still here." /></p>
+                    <a class="mono-link" id="ap-mail" href="#">Send it by email instead</a>
+                </div>
+            </form>
+
+            <div class="apply-done" id="ap-done" tabindex="-1" hidden>
+                <h1 data-fit=".apply-done">Application sent.</h1>
+                <p class="apply-lede"><Lines text="It is with Hassan Gad and Adam Leslie." /></p>
+                <div class="apply-acts"><a href="/ventures" class="btn btn-primary">Back to Ventures</a></div>
+            </div>
+
+        </div>
+    </section>
+
+</BaseLayout>
+
+<style>
+    /* One screen: the steps on the left, the step's questions on the right. */
+    .apply [hidden] { display: none !important; }
+    .apply { min-height: 100vh; display: flex; padding: calc(72px + 3.5rem) 2rem 3.5rem; }
+    @supports (height: 1svh) { .apply { min-height: 100svh; } }
+    .apply-inner { width: 100%; max-width: 1136px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 0 5.5rem; align-items: start; }
+    .apply-head h1, .apply-done h1 { font-size: clamp(2.4rem, 4.2vw, 3.6rem); }
+    .apply-lede { margin-top: 1.25rem; font-size: 1.2rem; line-height: 1.5; color: var(--bone); }
+
+    /* The steps, as a ruled list. The one being answered is in black and says what it asks. */
+    .apply-steps { list-style: none; margin-top: 2.5rem; border-top: 1px solid var(--hairline); }
+    .apply-steps li { border-bottom: 1px solid var(--hairline); }
+    .apply-steps button { display: grid; grid-template-columns: 2.75rem minmax(0, 1fr); gap: 0 0.5rem; width: 100%; padding: 0.95rem 0; background: none; border: 0; text-align: left; font: inherit; color: var(--dim); cursor: pointer; transition: color var(--t-short) ease; }
+    .apply-steps button:disabled { cursor: default; }
+    .apply-steps .n { font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.14em; line-height: 1.6rem; font-variant-numeric: tabular-nums; }
+    .apply-steps .t { font-size: 1.05rem; line-height: 1.6rem; }
+    .apply-steps .s { grid-column: 2; display: none; margin-top: 0.15rem; font-size: 1rem; line-height: 1.5; color: var(--muted); }
+    .apply-steps li.done button { color: var(--muted); }
+    .apply-steps li.cur button { color: var(--bone); }
+    .apply-steps li.cur .t { font-weight: 600; }
+    .apply-steps li.cur .s { display: block; }
+    .apply-steps button:focus-visible { outline: 2px solid var(--bone); outline-offset: 2px; }
+    @media (hover: hover) and (pointer: fine) { .apply-steps li.done button:hover { color: var(--bone); } }
+
+    /* The questions. Label to field 8, field to hint 6, field to field 20. */
+    .apply-form { padding-top: 0.5rem; }
+    .apply-at { display: none; }
+    fieldset { border: 0; min-width: 0; }
+    legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    .f { margin-bottom: 20px; min-width: 0; }
+    .pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 20px; }
+    label { display: block; margin-bottom: 8px; font-family: var(--mono); font-size: 0.7rem; font-weight: 500; letter-spacing: 0.14em; line-height: 1.4; text-transform: uppercase; color: var(--silver); white-space: nowrap; }
+    .opt { margin-left: 0.6em; color: var(--muted); font-weight: 400; }
+    input, select, textarea { display: block; width: 100%; font-family: var(--sans); font-size: 1.05rem; line-height: 1.5; color: var(--bone); background: var(--ink-panel); border: 1px solid var(--dim); border-radius: 0; padding: 0.65rem 0.85rem; appearance: none; -webkit-appearance: none; transition: border-color var(--t-micro) ease; }
+    input, select { height: 48px; }
+    textarea { resize: none; }
+    select { padding-right: 2.5rem; background-image: linear-gradient(45deg, transparent 50%, #111 50%), linear-gradient(135deg, #111 50%, transparent 50%); background-position: calc(100% - 20px) 21px, calc(100% - 14px) 21px; background-size: 6px 6px, 6px 6px; background-repeat: no-repeat; }
+    select:has(option[value=""]:checked) { color: var(--muted); }
+    ::placeholder { color: var(--dim); opacity: 1; }
+    input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid var(--bone); outline-offset: 2px; border-color: var(--bone); }
+    .hint, .f :global(.err) { margin-top: 6px; font-size: 0.95rem; line-height: 1.4; color: var(--muted); white-space: nowrap; }
+    .f :global(.err) { color: #a5281b; }
+    .f.bad input, .f.bad select, .f.bad textarea { border-color: #a5281b; }
+    .f.bad .hint { display: none; }
+    .apply-note { margin: 4px 0 0; font-size: 1rem; line-height: 1.5; color: var(--silver); }
+    .trap { position: absolute; left: -200vw; width: 1px; height: 1px; overflow: hidden; }
+
+    /* One filled button. Going back is a text link beside it. */
+    .apply-acts { margin-top: 12px; display: flex; align-items: center; flex-wrap: wrap; gap: 1rem 2rem; }
+    .apply-done .apply-acts { margin-top: 2.5rem; }
+    .apply-acts .btn:active { transform: scale(0.97); }
+    .apply-acts .btn:disabled { background: var(--muted); cursor: default; }
+    .apply-acts button.mono-link { background: none; border-width: 0 0 1px; cursor: pointer; }
+    .apply-acts .mono-link:focus-visible, .apply-fail .mono-link:focus-visible { outline: 2px solid var(--bone); outline-offset: 4px; }
+    .apply-fail { margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid var(--hairline); }
+    .apply-fail p { font-size: 1rem; line-height: 1.5; color: #a5281b; margin-bottom: 0.9rem; }
+    .apply-done { grid-column: 1 / -1; align-self: center; }
+    .apply-done:focus { outline: none; }
+
+    /* A short desk screen keeps the whole step in view. */
+    @media (min-width: 901px) and (max-height: 800px) {
+        .apply { padding-top: calc(72px + 2rem); padding-bottom: 2rem; }
+        .apply-steps { margin-top: 1.5rem; }
+        .apply-steps button { padding: 0.7rem 0; }
+        .f { margin-bottom: 16px; }
+        input, select { height: 44px; }
+    }
+
+    /* Phones: one column. The list of steps gives way to a single line that says where you are. */
+    @media (max-width: 900px) {
+        .apply { display: block; padding: calc(72px + 2rem) 1.25rem 2.5rem; }
+        .apply-inner { display: block; }
+        .apply-head h1, .apply-done h1 { font-size: clamp(2rem, 9vw, 2.4rem); line-height: 1.05; }
+        .apply-lede { margin-top: 1rem; font-size: 1.08rem; }
+        .apply-steps { display: none; }
+        .apply-form { padding-top: 0; }
+        .apply-at { display: flex; gap: 0.9em; margin: 1.75rem 0 1.25rem; padding: 0.9rem 0; border-top: 1px solid var(--hairline); border-bottom: 1px solid var(--hairline); font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+        .apply-at:focus { outline: none; }
+        .apply-at-name { color: var(--bone); font-weight: 500; }
+        .pair { grid-template-columns: minmax(0, 1fr); }
+        label { font-size: 0.72rem; }
+        .apply-acts { margin-top: 16px; gap: 0.5rem 2rem; }
+        .apply-acts .btn { width: 100%; text-align: center; }
+        .apply-acts .mono-link { display: inline-flex; align-items: center; min-height: 44px; }
+        .apply-fail .mono-link { display: inline-flex; align-items: center; min-height: 44px; }
+        .apply-done { padding: 1.5rem 0 3rem; }
+    }
+</style>
+
+<script>
+    // The application form. Answers are kept on this device as they are typed, each step is
+    // checked before the next opens, and what is sent is tidied first: a web address gets its
+    // https, an email loses its spaces and capitals.
+    const form = document.getElementById('ap-form') as HTMLFormElement;
+    const sets = [...form.querySelectorAll<HTMLFieldSetElement>('fieldset')];
+    const rows = [...document.querySelectorAll<HTMLLIElement>('#ap-steps li')];
+    const next = document.getElementById('ap-next') as HTMLButtonElement;
+    const back = document.getElementById('ap-back') as HTMLButtonElement;
+    const fail = document.getElementById('ap-fail')!;
+    const roundF = document.getElementById('ap-round-f')!;
+    const round = document.getElementById('ap-round') as HTMLInputElement;
+    const raising = document.getElementById('ap-raising') as HTMLSelectElement;
+    type Field = HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
+    const fields = () => [...form.querySelectorAll<Field>('fieldset input, fieldset select, fieldset textarea')];
+    const KEY = 'lv-ventures-apply-1';
+    const names = rows.map((li) => li.querySelector('.t')!.textContent!);
+    let at = 0, reached = 0, sending = false;
+
+    const tidy = (el: Field) => {
+        let v = el.value.trim(); if (el.tagName !== 'TEXTAREA') v = v.replace(/\s+/g, ' ');
+        const kind = el.dataset.kind;
+        if (kind === 'url' && v) { v = v.replace(/\s+/g, ''); if (!/^https?:\/\//i.test(v)) v = 'https://' + v.replace(/^\/+/, ''); try { const u = new URL(v); u.hostname = u.hostname.toLowerCase(); v = u.toString().replace(/\/$/, ''); } catch { /* checked below */ } }
+        if (kind === 'email') v = v.replace(/\s+/g, '').toLowerCase();
+        if (kind === 'year' || kind === 'count') v = (v.match(/\d+/) || [''])[0];
+        return v;
+    };
+    const wrong = (el: Field): string => {
+        const v = tidy(el), kind = el.dataset.kind, need = el.required;
+        if (!v) return need ? el.dataset.msg || 'Answer this one.' : '';
+        if (kind === 'url') { try { const u = new URL(v); if (!/\.[a-z]{2,}$/i.test(u.hostname)) throw 0; } catch { return el.dataset.msg!; } }
+        if (kind === 'email' && !/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(v)) return el.dataset.msg!;
+        if (kind === 'year') { const y = +v; if (v.length !== 4 || y < 1900 || y > new Date().getFullYear()) return el.dataset.msg!; }
+        if (kind === 'count' && +v < 1) return el.dataset.msg!;
+        return '';
+    };
+    const mark = (el: Field, msg: string) => {
+        const f = el.closest('.f')!;
+        let e = f.querySelector<HTMLElement>('.err');
+        f.classList.toggle('bad', !!msg);
+        if (msg) { if (!e) { e = document.createElement('p'); e.className = 'err'; e.id = el.id + '-err'; f.appendChild(e); } e.textContent = msg; el.setAttribute('aria-invalid', 'true'); el.setAttribute('aria-describedby', e.id); }
+        else { e?.remove(); el.removeAttribute('aria-invalid'); el.removeAttribute('aria-describedby'); }
+    };
+    const check = (i: number) => {
+        let first: Field | null = null;
+        sets[i].querySelectorAll<Field>('input, select, textarea').forEach((el) => {
+            if (el.closest('[hidden]')) return;
+            const msg = wrong(el); mark(el, msg);
+            if (msg && !first) first = el;
+        });
+        if (first) (first as Field).focus();
+        return !first;
+    };
+
+    const save = () => { try { localStorage.setItem(KEY, JSON.stringify({ at, reached, v: Object.fromEntries(fields().map((el) => [el.id, el.value])) })); } catch { /* private mode: nothing is kept */ } };
+    const round0 = () => { const on = raising.value === 'Yes'; roundF.hidden = !on; round.required = on; if (!on) mark(round, ''); };
+
+    const show = (i: number, focus = true) => {
+        at = i; reached = Math.max(reached, i);
+        sets.forEach((s, k) => { s.hidden = k !== i; });
+        rows.forEach((li, k) => {
+            li.classList.toggle('cur', k === i); li.classList.toggle('done', k !== i && k <= reached);
+            const b = li.querySelector('button')!; b.disabled = k > reached || k === i;
+            if (k === i) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
+        });
+        document.getElementById('ap-n')!.textContent = String(i + 1);
+        document.getElementById('ap-name')!.textContent = names[i];
+        next.textContent = i === sets.length - 1 ? 'Send application' : 'Next';
+        back.hidden = i === 0; fail.hidden = true;
+        save(); if (i > 0) wake();
+        if (!focus) return;
+        if (matchMedia('(pointer: coarse)').matches || innerWidth <= 900) { const a = document.getElementById('ap-at')!; a.focus({ preventScroll: true }); a.scrollIntoView({ block: 'start' }); scrollBy(0, -84); }
+        else sets[i].querySelector<Field>('input, select, textarea')?.focus();
+    };
+
+    // The service sleeps when nobody is applying. A call as the person moves on wakes it, so the send does not wait.
+    const wake = () => { const url = form.dataset.endpoint; if (!url) return; try { fetch(new URL('/healthz', new URL(url, location.href)), { mode: 'no-cors', cache: 'no-store' }).catch(() => {}); } catch { /* the send will say if it is down */ } };
+
+    // What the two partners read: the labels as written on the form, in the form's order.
+    const answers = () => {
+        const out: Record<string, string> = {};
+        fields().forEach((el) => { if (el.closest('.f[hidden]')) return; const v = tidy(el); if (v) out[el.name] = v; });
+        return out;
+    };
+    const mailto = () => {
+        const a = answers(), to = form.dataset.to || '';
+        const body = Object.entries(a).map(([k, v]) => (k === 'email' ? 'Work email' : k) + ': ' + v).join('\n\n');
+        return 'mailto:' + to + '?subject=' + encodeURIComponent('Ventures application: ' + (a.Company || '')) + '&body=' + encodeURIComponent(body);
+    };
+    const done = () => {
+        try { localStorage.removeItem(KEY); } catch { /* nothing kept */ }
+        form.hidden = true; document.getElementById('ap-head')!.hidden = true;
+        const d = document.getElementById('ap-done')!; d.hidden = false;
+        (window as any).__fit?.(); d.focus({ preventScroll: true }); scrollTo(0, 0);
+    };
+    const send = async () => {
+        if (sending) return;
+        const url = form.dataset.endpoint;
+        if (!url) { location.href = mailto(); return; }
+        if ((document.getElementById('ap-fax') as HTMLInputElement).value) { done(); return; }
+        sending = true; next.disabled = true; back.disabled = true; next.textContent = 'Sending…'; fail.hidden = true;
+        try {
+            const a = answers();
+            // long enough for the service to wake and the mail to be taken, short enough not to strand anyone
+            const r = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(a), signal: AbortSignal.timeout(40000) });
+            if (!r.ok) throw new Error(String(r.status));
+            done();
+        } catch {
+            (document.getElementById('ap-mail') as HTMLAnchorElement).href = mailto();
+            fail.hidden = false; next.textContent = 'Try again';
+        } finally { sending = false; next.disabled = false; back.disabled = false; }
+    };
+
+    form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (!check(at)) return;
+        if (at < sets.length - 1) show(at + 1); else send();
+    });
+    back.addEventListener('click', () => show(at - 1));
+    rows.forEach((li, k) => li.querySelector('button')!.addEventListener('click', () => { if (k <= reached && k !== at && (k < at || check(at))) show(k); }));
+    form.addEventListener('input', (e) => { const el = e.target as Field; if (el.closest('.f.bad')) mark(el, wrong(el)); if (el === raising) round0(); save(); });
+    form.addEventListener('change', (e) => { const el = e.target as Field; if (el === raising) round0(); });
+    // a field is tidied when it is left, so the person sees what will be sent
+    form.addEventListener('focusout', (e) => { const el = e.target as Field; if (el.dataset?.kind && el.value.trim()) { const v = tidy(el); if (!wrong(el)) el.value = v; } });
+
+    // pick up where the person left off
+    try {
+        const kept = JSON.parse(localStorage.getItem(KEY) || 'null');
+        if (kept?.v) { fields().forEach((el) => { if (typeof kept.v[el.id] === 'string') el.value = kept.v[el.id]; }); reached = Math.min(+kept.reached || 0, sets.length - 1); round0(); show(Math.min(+kept.at || 0, reached), false); }
+    } catch { /* start fresh */ }
+    round0();
+</script>
