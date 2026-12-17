@@ -20,19 +20,19 @@ const briefing = 'https://calendly.com/hgad-levenhall/30min';
 const beats = [
     { tab: 'Why', slug: 'why', say: 'The answer is not in the file.',
       more: 'It is in what people know. Someone has to ask them. Griffin does.',
-      part: 'ask', d: [624, 374], m: [355, 424], mpart: 'ask',
+      part: 'ask', d: [664, 409], m: [351, 445], mpart: 'ask',
       alt: 'From the sample case: Griffin asks a complainant to take it through a meeting, and she answers.' },
     { tab: 'Interviews', slug: 'interviews', say: 'Every case gets its interviews.',
       more: "By text, voice or video. Each person is told it is an AI first. Your own interviews go in beside Griffin's.",
-      part: 'everyone', d: [678, 282], m: [349, 427], mpart: 'everyone',
+      part: 'everyone', d: [678, 297], m: [349, 447], mpart: 'everyone',
       alt: 'The four interviews on the sample case: two conducted by Griffin, two by an investigator.' },
     { tab: 'Accounts', slug: 'accounts', say: 'Every account is tested.',
       more: 'Against the documents. Against the other accounts. Where two cannot both hold, you see it.',
-      part: 'tested', d: [567, 249], m: [386, 313], mpart: 'tested',
+      part: 'tested', d: [567, 265], m: [385, 375], mpart: 'tested',
       alt: 'Two accounts of the same meeting, side by side, that cannot both hold.' },
     { tab: 'Decision', slug: 'decision', say: 'Your investigator decides.',
       more: 'Griffin never does. Fact, inference and unknown stay apart. One report to review and sign.',
-      part: 'finding', d: [678, 329], m: [390, 241], mpart: 'decide',
+      part: 'finding', d: [678, 341], m: [386, 267], mpart: 'decide',
       alt: 'A finding on the sample case: the words, the inference, and a note that the investigator decides.' },
     { tab: 'Try it', slug: 'try', live: true, say: 'See it for yourself.',
       more: 'The real product, running. Open any tab. Read any answer.',
@@ -116,9 +116,10 @@ const sampleCase = 'f82cc4197b5a4928825f6bada7987b94'; // the sample case in the
         .shot { display: block; max-width: 420px; margin-top: 28px; border: 1px solid var(--hair-bright); border-radius: 8px; overflow: hidden; }
         /* one piece of the product, as the product draws it: its own ground, one hairline */
         .part { margin-top: 28px; max-width: 678px; }
-        .part img { display: block; width: 100%; height: auto; border: 1px solid var(--hair-bright); border-radius: 8px; background: #161514; }
-        .part-ask img, .part-everyone img { padding-top: 14px; }
-        .part-tested img { background: var(--bg); padding: 8px 0 12px; }
+        .part img { display: block; width: 100%; height: auto; border: 1px solid var(--hair-bright); border-radius: 8px; background: #FEFDFA; }
+        /* the accounts sit on the product's pane tone, the decision on its sunk tone */
+        .part-tested img { background: #FAF8F3; }
+        @media (max-width: 640px) { .part-finding img { background: #E9E5DB; } }
         .beat .open { display: inline-flex; align-items: center; min-height: 44px; margin-top: 12px; font-size: 15px; }
         /* the last line is set by hand on a phone, at the size the others are fitted to */
         @media (max-width: 640px) { .beat[data-live] > h2 { font-size: 6.6vw; } }
@@ -221,7 +222,7 @@ const sampleCase = 'f82cc4197b5a4928825f6bada7987b94'; // the sample case in the
                status, the rest start at the tab that is open */
             .shot img { width: 100%; aspect-ratio: 780 / 640; object-fit: cover; object-position: 0 71.6%; }
             /* the product's first screen: the case, its status and the one action */
-            .beat .shot img { aspect-ratio: 4 / 5; object-position: top; }
+            .beat .shot img { aspect-ratio: 780 / 1100; object-position: top; }
             .beat { padding: 40px 0 44px; }
             .beat:first-child { padding-top: 28px; }
             .shot { margin-top: 24px; }
@@ -403,7 +404,7 @@ const sampleCase = 'f82cc4197b5a4928825f6bada7987b94'; // the sample case in the
                 <div class="frame">
                     <iframe title="Griffin, running on a sample case" data-src="/dco/demo/app/index.html" data-case={sampleCase}></iframe>
                     <a class="still" href="/dco/demo/" aria-label="Open the demo. Shown: a sample case in Griffin, with the report ready for review.">
-                        <img src="/dco/demo/screens/overview-d.webp" width="2560" height="1600" alt="A sample case in Griffin: the report is ready for review, with what was reported and the findings beneath." decoding="async">
+                        <img src="/dco/demo/screens/overview-d.webp" width="2560" height="1600" alt="A sample case in Griffin: the report is ready for review, with what Griffin did and where the accounts conflict beneath." decoding="async">
                     </a>
                 </div>
                 <p class="under"><span>This is Griffin itself on an invented sample case, and nothing you do here is saved.</span><a class="text-link" href="/dco/demo/">Open it full screen</a></p>
